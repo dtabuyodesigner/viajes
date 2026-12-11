@@ -396,3 +396,24 @@ La foto de la tarjeta se elige en Crear/Editar → «Foto de portada», separada
 las fotos de los días. Se puede añadir su crédito. Quitarla afecta solo a la
 portada. La copia comprimida viaja con el itinerario y se guarda en el navegador;
 no depende de descargar una imagen externa al abrir sin cobertura.
+
+
+### Preparar el icono del iPhone (v114)
+
+Con conexión, abrir el mismo icono de VIAJES que se usará de viaje, entrar en la
+cuenta autorizada y comprobar que aparece el viaje. En portada, pulsar «Preparar
+sin cobertura» y mantener la app abierta hasta que termine. El botón descarga y
+comprueba portada, visor y editor; además comprueba que haya itinerarios guardados.
+Si algo falla, muestra qué parte no respondió o está incompleta. No borra viajes
+ni sesiones. «Buscar actualización» tampoco borra las copias que ya funcionaban.
+
+«Copia local comprobada» significa que los tres controladores contestaron, tienen
+sus archivos y esta ventana tiene controlador local. El mensaje conserva explícita
+la prueba pendiente: modo avión, wifi apagado, cerrar desde el selector y volver
+a abrir el mismo icono. Comprobar portada, viaje, alojamiento y llegada/salida.
+No borrar el icono ni los datos del navegador para repetir esta prueba. Si falla,
+volver a conexión y comunicar el mensaje de preparación y la versión; la prueba
+de otro navegador no certifica el arranque del iPhone.
+
+El crédito de la foto ya no ocupa la tarjeta. Se consulta dentro del viaje en
+Info → Crédito de la foto, plegado inicialmente. La fuente/licencia se conservan.

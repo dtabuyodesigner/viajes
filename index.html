@@ -9,6 +9,7 @@
 <meta name="theme-color" content="#12181C">
 <title>Viajes</title>
 <link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="img/icono-viajes-192.png">
 <style>
 :root{
   --fondo:#12181C; --fondo-2:#1C252A; --tinta:#EDF1F3; --tinta-dim:#93A3AA;
@@ -50,8 +51,6 @@ main{padding:14px 22px calc(40px + env(safe-area-inset-bottom));max-width:640px;
 .viaje h2{margin:0;font-size:21px;letter-spacing:-.02em}
 .viaje .fechas{font-family:var(--mono);font-size:12px;letter-spacing:.05em;
   color:var(--tinta-dim);margin:5px 0 0}
-.viaje .credito-portada{display:block;color:var(--tinta-dim);font-size:11.5px;
-  line-height:1.5;margin:9px 0 0;overflow-wrap:anywhere;white-space:normal}
 .viaje .estado{display:inline-flex;align-items:center;gap:7px;margin-top:11px;
   font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase}
 .punto{width:7px;height:7px;border-radius:50%;background:currentColor}
@@ -278,7 +277,8 @@ const VIAJES = [
         <path d="M250 104h60l-40-13h62"/></g></svg>` }
 ];
 
-const VERSION = "v113 · 11/12/2026";
+const VERSION = "v114 · 11/12/2026";
+let preparandoSinCobertura = false;
 const MESES = ["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic"];
 const hoy = (() => { const n = new Date();
   return `${n.getFullYear()}-${String(n.getMonth()+1).padStart(2,"0")}-${String(n.getDate()).padStart(2,"0")}`; })();
@@ -307,7 +307,7 @@ function propios(){
     .map(v => ({
     id:v.id, n:v.nombre, ruta:`viaje/?id=${encodeURIComponent(v.id)}`, desde:v.desde||"", hasta:v.hasta||"",
     acento:"#5BC8B4", propio:true, ndias:(v.dias||[]).length,
-    img:fotoDePortada(v), credito:typeof v.fotoPortadaCredito === "string" ? v.fotoPortadaCredito : "",
+    img:fotoDePortada(v),
     art:`<svg viewBox="0 0 400 104" preserveAspectRatio="xMidYMid slice">
       <rect width="400" height="104" fill="#101C22"/>
       <path d="M0 104L120 34l70 42 60-26 150 54z" fill="#1A2A32"/>
@@ -351,7 +351,6 @@ function pintaLista(){
       <span class="cuerpo">
         <h2>${escapaTexto(v.n)}</h2>
         <p class="fechas">${textoFechas(v)}</p>
-        ${v.img && v.credito ? `<span class="credito-portada">${escapaTexto(v.credito)}</span>` : ""}
         <span class="estado"><span class="punto"></span>${txt2}</span>
         <span class="flecha">→</span>
       </span>
@@ -462,6 +461,8 @@ function pintaPie(){
       <button class="estado-linea" id="nube" aria-live="polite"
               aria-expanded="false" aria-controls="estado-detalle">comprobando…</button>
       <div id="estado-detalle" hidden></div>
+      <button class="btn-act" id="btn-preparar-offline">Preparar sin cobertura</button>
+      <p class="nota" id="preparacion-offline" role="status" aria-live="polite" style="margin:10px 0"></p>
       <button class="btn-act" id="btn-actualizar">Buscar actualización</button>
       <button class="btn-act ligero" id="btn-compartir">Compartir la app</button>
       <p class="nota" style="margin-top:10px">Actualiza esta portada y los viajes a la vez.</p>
@@ -494,42 +495,83 @@ function pintaPie(){
     setTimeout(() => { b.textContent = "Compartir la app"; }, 2500);
   });
 
+  document.getElementById("btn-preparar-offline").addEventListener("click", async e => {
+    if (preparandoSinCobertura) return;
+    preparandoSinCobertura = true;
+    const aviso = document.getElementById("preparacion-offline");
+    try {
+      await trabajando(e.currentTarget, "Preparando…", async () => {
+        const r = await preparaArranqueLocal(txt => { aviso.textContent = txt; });
+        aviso.textContent = r.ok
+          ? `Copia local comprobada. ${r.viajes.map(v => v.nombre).join(" · ")}. ${r.modo} · ${r.pagina} · controlador activo · ${r.apps.join(", ")}. Falta comprobar cerrar y abrir en modo avión.`
+          : r.txt;
+        await pintaEstado();
+      }, { fallo:"No se pudo preparar" });
+    } finally { preparandoSinCobertura = false; }
+  });
+
   activaCopiaDeSeguridad();
 
-/* Limpiar puede colgarse: si el service worker no contesta, sin tope el
-   botón se queda en «Limpiando…» para siempre. Y es justo el botón que se
-   pulsa cuando algo ya va mal. Pase lo que pase, se recarga. */
-const TOPE_LIMPIEZA = 4000;
+/* Buscar una versión conserva la copia que ya funciona. Los registros de
+   las cinco carpetas se comprueban en paralelo y con un plazo por app. */
+const TOPE_ACTUALIZACION = 4000;
 
-async function limpiaLoGuardado(){
-  if ("serviceWorker" in navigator){
-    const carpetas = ["./", "eslovenia/", "asturias/", "viaje/", "crear/"];
-    for (const c of carpetas){
-      try {
-        const reg = await navigator.serviceWorker.getRegistration(c);
-        if (reg) await reg.unregister();
-      } catch {}
-    }
-    const regs = await navigator.serviceWorker.getRegistrations();
-    await Promise.all(regs.map(r => r.unregister()));
-  }
-  if (window.caches){
-    const ks = await caches.keys();
-    await Promise.all(ks.map(k => caches.delete(k)));
-  }
+async function actualizaLoGuardado(){
+  const apps = [["la portada", "./"], ["Eslovenia", "eslovenia/"],
+    ["Asturias", "asturias/"], ["el visor", "viaje/"], ["el editor", "crear/"]];
+  return Promise.all(apps.map(([nombre, carpeta]) => {
+    if (!("serviceWorker" in navigator))
+      return { nombre, ok:false, motivo:"este navegador no permite comprobar la app" };
+    if (!navigator.onLine) return { nombre, ok:false, motivo:"sin conexión" };
+    return conTope((async () => {
+      const reg = await navigator.serviceWorker.register(carpeta + "sw.js", { updateViaCache:"none" });
+      if (typeof reg?.update !== "function") throw new Error("no se pudo actualizar el registro de la app");
+      await reg.update();
+      const pendiente = !!(reg.waiting || reg.installing);
+      if (reg.waiting) reg.waiting.postMessage({ tipo:"aplicar" });
+      return { nombre, ok:true, pendiente };
+    })().catch(error => ({ nombre, ok:false, motivo:error?.message || "no se pudo comprobar la versión" })),
+      TOPE_ACTUALIZACION, { nombre, ok:false, motivo:"la comprobación tardó demasiado" });
+  }));
 }
 
   document.getElementById("btn-actualizar").addEventListener("click", async e => {
     const b = e.target;
-    if (b.disabled) return;                    // el segundo toque no relanza la limpieza
+    if (b.disabled) return;
+    let aviso = document.getElementById("estado-actualizacion");
+    if (!aviso){
+      aviso = document.createElement("p"); aviso.id = "estado-actualizacion";
+      aviso.className = "nota"; aviso.setAttribute("aria-live", "polite");
+      b.insertAdjacentElement("afterend", aviso);
+    }
+    if (typeof preparandoSinCobertura !== "undefined" && preparandoSinCobertura){
+      aviso.textContent = "Espera a que termine la preparación sin conexión antes de actualizar.";
+      return;
+    }
     b.disabled = true;
     b.setAttribute("aria-busy", "true");
-    b.textContent = "Limpiando…";
-    // Cada carpeta tiene su propio service worker y getRegistrations() solo
-    // devuelve el de esta. Hay que ir a por los demás uno por uno.
-    await conTope(limpiaLoGuardado().catch(() => {}), TOPE_LIMPIEZA, null);
-    b.textContent = "Recargando…";
-    location.replace(location.pathname + "?v=" + Date.now());
+    b.textContent = "Buscando…";
+    aviso.textContent = "Comprobando las cinco apps sin borrar lo guardado.";
+    let recargando = false;
+    try {
+      const resultado = await actualizaLoGuardado();
+      const faltan = resultado.filter(r => !r.ok), pendientes = resultado.filter(r => r.ok && r.pendiente);
+      if (faltan.length){
+        aviso.textContent = "No se pudo comprobar: " + faltan.map(r => `${r.nombre} (${r.motivo})`).join("; ") + ". La copia que ya tienes se conserva.";
+      } else if (typeof preparandoSinCobertura !== "undefined" && preparandoSinCobertura){
+        aviso.textContent = "Comprobación terminada. Espera a que termine la preparación sin conexión antes de recargar.";
+      } else if (pendientes.length){
+        aviso.textContent = "Actualización solicitada para " + pendientes.map(r => r.nombre).join(", ") + ". Se aplicará cuando termine de guardarse; conserva esta app abierta con conexión.";
+      } else {
+        aviso.textContent = "Las cinco apps se han comprobado. La copia guardada se conserva.";
+        recargando = true; b.textContent = "Recargando…"; location.reload();
+      }
+    } catch (error){
+      aviso.textContent = `No se pudo comprobar la actualización: ${error?.message || "no hay respuesta"}. La copia que ya tienes se conserva.`;
+    } finally {
+      b.removeAttribute("aria-busy");
+      if (!recargando){ b.disabled = false; b.textContent = "Buscar actualización"; }
+    }
   });
 }
 
@@ -677,10 +719,11 @@ activaEstado();
 setTimeout(pintaNube, 300);
 
 if ("serviceWorker" in navigator){
-  window.addEventListener("load", async () => {
+  (async () => {
     try {
-      const reg = await navigator.serviceWorker.register("sw.js", { updateViaCache: "none" });
-      reg.update();
+      const reg = await conTope(navigator.serviceWorker.register("sw.js", { updateViaCache: "none" }), 10000, null);
+      if (!reg) throw new Error("La instalación local no respondió en 10 segundos");
+      reg.update().catch(() => {});
 
       // Si hay una versión nueva esperando, no vale con recargar: el service
       // worker viejo sigue mandando hasta que se cierran todas las pestañas.
@@ -697,12 +740,15 @@ if ("serviceWorker" in navigator){
 
       let recargado = false;
       navigator.serviceWorker.addEventListener("controllerchange", () => {
-        if (recargado) return;
+        if (recargado || preparandoSinCobertura) return;
         recargado = true;
         location.reload();
       });
-    } catch {}
-  });
+    } catch (e){
+      const aviso = document.getElementById("preparacion-offline");
+      if (aviso && !aviso.textContent) aviso.textContent = "No se pudo instalar el arranque local: " + (e.message || "sin respuesta");
+    }
+  })();
 
   function muestraNueva(reg){
     if (document.getElementById("hay-nueva")) return;

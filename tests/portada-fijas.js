@@ -32,7 +32,7 @@ module.exports = async function verificar(comprobar, abrir, esperar){
   comprobar('Fotos: la foto de portada independiente se usa en la tarjeta',t.d.querySelector('a[href="viaje/?id=furgo-ficticia"] img')?.getAttribute('src')===foto);
   comprobar('Fotos: una fuente manipulada no entra como imagen',!t.d.querySelector('a[href="viaje/?id=foto-invalida"] img') && !t.d.querySelector('[onerror]'));
   comprobar('Fotos: una foto del día no se convierte en portada',!t.d.querySelector('a[href="viaje/?id=solo-foto-dia"] img'));
-  comprobar('Fotos: crédito visible como texto sin etiquetas activas',t.d.querySelector('a[href="viaje/?id=furgo-ficticia"] .credito-portada')?.textContent==='Autor ficticio <img onerror="alert(1)">' && !t.d.querySelector('[onerror]'));
+  comprobar('Fotos: la tarjeta conserva foto y oculta el crédito largo',!!t.d.querySelector('a[href="viaje/?id=furgo-ficticia"] img') && !t.d.querySelector('a[href="viaje/?id=furgo-ficticia"]').textContent.includes('Autor ficticio') && !t.d.querySelector('[onerror]'));
   t.d.getElementById('ver-pasados').click();
   let quitar=t.d.querySelector('[data-quitar="eslovenia"]');
   comprobar('Fijas: ofrecen quitar fuera del enlace',!!quitar && !quitar.closest('a'));

@@ -579,7 +579,7 @@ if (window.matchMedia)
    ========================================================= */
 const DIAS_SEM = ["Domingo","Lunes","Martes","Miércoles","Jueves","Viernes","Sábado"];
 const MESES = ["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic"];
-const VERSION = "v111 · 11/12/2026";
+const VERSION = "v112 · 11/12/2026";
 const VIAJE_ID = "eslovenia";
 const VIAJE = viajeEnUso(VIAJE_ID, VIAJE_ORIGINAL);
 const LUGARES = indexaGuia(VIAJE);
@@ -1924,10 +1924,11 @@ if (typeof DIARIO_SYNC !== "undefined"){
 
 /* ---- Funcionamiento sin cobertura ---- */
 if ("serviceWorker" in navigator){
-  window.addEventListener("load", async () => {
+  (async () => {
     try {
-      const reg = await navigator.serviceWorker.register("sw.js", { updateViaCache: "none" });
-      reg.update();                                   // busca versión nueva en cada arranque
+      const reg = await conTope(navigator.serviceWorker.register("sw.js", { updateViaCache: "none" }), 10000, null);
+      if (!reg) throw new Error("La instalación local no respondió en 10 segundos");
+      reg.update().catch(() => {});                                   // busca versión nueva en cada arranque
 
       // Recargar no basta: el service worker viejo sigue mandando hasta que se
       // cierran todas las pestañas. Hay que pedirle al nuevo que tome el mando.
@@ -1945,7 +1946,7 @@ if ("serviceWorker" in navigator){
         location.reload();
       });
     } catch {}
-  });
+  })();
 
   function avisaNueva(reg){
     if (document.getElementById("hay-nueva")) return;

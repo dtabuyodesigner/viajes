@@ -59,6 +59,9 @@ main{padding:0 20px 30px;max-width:640px;margin:0 auto}
 .sec .label{display:block;margin-bottom:2px}
 .sec h2{margin:0;font-size:21px;letter-spacing:-.02em}
 .note{font-size:14px;color:var(--td);line-height:1.55;margin:11px 0 0}
+.credito-foto summary{min-height:48px;padding:12px 0;cursor:pointer;
+  color:var(--t);font-size:14px;line-height:1.5;font-weight:600}
+.credito-foto .texto-credito{white-space:pre-wrap;overflow-wrap:anywhere}
 
 .day{width:100%;text-align:left;display:flex;gap:14px;align-items:baseline;background:none;
   border:0;border-top:1px solid var(--line);padding:15px 2px;color:inherit;font:inherit;cursor:pointer}
@@ -1007,6 +1010,7 @@ function vistaInfo(){
   const op = (g, val, act, t, sub) =>
     `<button class="op${val === act ? " on" : ""}" data-${g}="${val}"><b>${t}</b><small>${sub}</small></button>`;
   const f0 = fechaDe(0), fn = fechaDe(VIAJE.dias.length - 1);
+  const creditoFoto = typeof VIAJE.fotoPortadaCredito === "string" ? VIAJE.fotoPortadaCredito : "";
   document.getElementById("v-info").innerHTML = bloqueEstado() + `
     <div class="sec"><span class="label">El viaje</span><h2>${esc(VIAJE.nombre)}</h2></div>
     <div class="card">
@@ -1016,6 +1020,10 @@ function vistaInfo(){
         ${VIAJE.dias.length} día${VIAJE.dias.length===1?"":"s"}</div>
       <div class="btns"><a class="btn" href="../crear/?id=${esc(ID)}">Editar</a></div>
     </div>
+    ${creditoFoto.trim() ? `<details class="card credito-foto">
+      <summary>Crédito de la foto</summary>
+      <p class="note texto-credito">${esc(creditoFoto)}</p>
+    </details>` : ""}
     ${(VIAJE.normas || []).length ? `
       <div class="sec"><span class="label">Antes de conducir</span><h2>Normas del país</h2></div>
       <div class="card">
@@ -1074,10 +1082,11 @@ if (typeof DIARIO_SYNC !== "undefined"){
 }
 
 if ("serviceWorker" in navigator){
-  window.addEventListener("load", async () => {
+  (async () => {
     try {
-      const reg = await navigator.serviceWorker.register("sw.js", { updateViaCache: "none" });
-      reg.update();
+      const reg = await conTope(navigator.serviceWorker.register("sw.js", { updateViaCache: "none" }), 10000, null);
+      if (!reg) throw new Error("La instalación local no respondió en 10 segundos");
+      reg.update().catch(() => {});
 
       // Recargar no basta: el service worker viejo sigue mandando hasta que se
       // cierran todas las pestañas. Hay que pedirle al nuevo que tome el mando.
@@ -1095,7 +1104,7 @@ if ("serviceWorker" in navigator){
         location.reload();
       });
     } catch {}
-  });
+  })();
 
   function avisaNueva(reg){
     if (document.getElementById("hay-nueva")) return;

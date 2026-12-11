@@ -1314,10 +1314,11 @@ pintaDias();
 pintaReservas();
 setTimeout(pintaAvisoNube, 300);
 if ("serviceWorker" in navigator){
-  window.addEventListener("load", async () => {
+  (async () => {
     try {
-      const reg = await navigator.serviceWorker.register("sw.js", { updateViaCache: "none" });
-      reg.update();
+      const reg = await conTope(navigator.serviceWorker.register("sw.js", { updateViaCache: "none" }), 10000, null);
+      if (!reg) throw new Error("La instalación local no respondió en 10 segundos");
+      reg.update().catch(() => {});
 
       // Recargar no basta: el service worker viejo sigue mandando hasta que se
       // cierran todas las pestañas. Hay que pedirle al nuevo que tome el mando.
@@ -1335,7 +1336,7 @@ if ("serviceWorker" in navigator){
         location.reload();
       });
     } catch {}
-  });
+  })();
 
   function avisaNueva(reg){
     if (document.getElementById("hay-nueva")) return;

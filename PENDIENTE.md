@@ -646,3 +646,12 @@ no se sustituye por pruebas de escritorio.
 - v113: arranque de cinco apps desde la copia de su versión; red con tope de4s
   cuando falta archivo, sin HTML como respuesta a JavaScript. Repetir apertura
   física en frío sin red después de descargar actualización e itinerario.
+
+
+- v114: manifiesto antes inexistente, entrada definida sin query, iconos locales,
+  registro de SW inmediato en cinco apps y preparación explícita de portada/visor/
+  editor con respuesta del propio SW. Buscar actualización sin borrar copias.
+- v114: crédito retirado de tarjeta y conservado en Info, plegado.
+- Pendiente real: repetir arranque físico del icono iPhone tras «Preparar sin
+  cobertura». v113 no superó esa prueba, aunque el ensayo de navegador sí. No se
+  da por resuelto el fallo del teléfono ni por verificados ambos dispositivos.
