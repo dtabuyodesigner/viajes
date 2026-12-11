@@ -118,7 +118,7 @@ function raizDelSitio(){
    entero: los nombres llevan versión y cambian en cada publicación. */
 const APPS_GUARDABLES = [
   { nombre:"la portada", prefijo:"portada-", pagina:"index.html",
-    archivos:["index.html", "sync.js", "img/eslovenia-portada.svg", "img/portada-viajes.webp"] },
+    archivos:["index.html", "sync.js", "manifest.json", "img/icono-viajes-192.png", "img/icono-viajes-512.png", "img/eslovenia-portada.svg", "img/portada-viajes.webp"] },
   { nombre:"Eslovenia", prefijo:"eslovenia26-", pagina:"eslovenia/index.html",
     archivos:["eslovenia/index.html", "eslovenia/datos.js", "sync.js", "assets/app.js"] },
   { nombre:"Asturias", prefijo:"asturias26-", pagina:"asturias/index.html",
@@ -181,6 +181,81 @@ async function listoSinCobertura(){
     if (!completa) faltan.push(app.nombre);
   }
   return { listo: faltan.length === 0, faltan, apps };
+}
+
+/* Preparación explícita desde el mismo icono que se usará de viaje.
+   No borra cachés, datos ni sesión. Un HTML visible no acredita que el
+   service worker esté activo: se exige su respuesta por un canal local. */
+async function preparaArranqueLocal(avisa = () => {}){
+  if (!navigator.serviceWorker || typeof MessageChannel === "undefined")
+    return { ok:false, txt:"Este navegador no permite comprobar la instalación local." };
+  if (!navigator.onLine)
+    return { ok:false, txt:"Conecta wifi o datos para preparar la copia del móvil." };
+  const raiz = raizDelSitio();
+  const necesarias = [
+    { nombre:"portada", carpeta:"", prefijo:"portada-" },
+    { nombre:"visor", carpeta:"viaje/", prefijo:"generico-" },
+    { nombre:"editor", carpeta:"crear/", prefijo:"editor-" }
+  ];
+  const apps = [];
+  try {
+    for (const app of necesarias){
+      avisa(`Preparando ${app.nombre}…`);
+      const reg = await conTope(navigator.serviceWorker.register(
+        new URL(app.carpeta + "sw.js", raiz).href,
+        { scope:new URL(app.carpeta, raiz).href, updateViaCache:"none" }), 10000, null);
+      if (!reg) throw new Error(`No se pudo registrar ${app.nombre} en 10 segundos.`);
+      if (typeof reg.update === "function") await conTope(reg.update().catch(() => null), 4000, null);
+      const activo = await esperaActivacionLocal(reg);
+      if (!activo) throw new Error(`No se activó la copia de ${app.nombre}. Mantén la conexión y vuelve a preparar.`);
+      const respuesta = await sondeaCopiaLocal(activo);
+      if (!respuesta || typeof respuesta.cache !== "string" ||
+          !respuesta.cache.startsWith(app.prefijo) || !Array.isArray(respuesta.faltan))
+        throw new Error(`La comprobación de ${app.nombre} no respondió. Vuelve a preparar con conexión.`);
+      if (respuesta.faltan.length)
+        throw new Error(`La copia de ${app.nombre} está incompleta: ${respuesta.faltan.join(", ")}.`);
+      apps.push(respuesta.cache);
+    }
+    const local = inventarioLocalDeViajes();
+    if (!local?.viajes.length)
+      return { ok:false, apps, txt:"La app está instalada, pero no hay viajes propios descargados. Entra en tu cuenta y abre el viaje con conexión." };
+    const controlada = !!navigator.serviceWorker.controller;
+    if (!controlada)
+      return { ok:false, apps, txt:"La copia está descargada, pero esta ventana todavía no tiene controlador local. Abre otra vez con conexión y vuelve a preparar." };
+    return { ok:true, apps, controlada, viajes:local.viajes,
+      modo:navigator.standalone || window.matchMedia?.("(display-mode: standalone)").matches ? "Icono de inicio" : "Navegador",
+      pagina:location.pathname };
+  } catch (e){ return { ok:false, apps, txt:e.message || "No se pudo preparar la copia del móvil." }; }
+}
+
+function esperaActivacionLocal(reg){
+  return new Promise(ok => {
+    const sw = reg.installing || reg.waiting || reg.active;
+    if (!sw){ ok(null); return; }
+    if (sw.state === "activated"){ ok(sw); return; }
+    let corte;
+    const termina = valor => { clearTimeout(corte); sw.removeEventListener("statechange", mira); ok(valor); };
+    const mira = () => {
+      if (sw.state === "activated") termina(sw);
+      else if (sw.state === "redundant") termina(null);
+      else if (sw.state === "installed") sw.postMessage({ tipo:"aplicar" });
+    };
+    corte = setTimeout(() => termina(null), 12000);
+    sw.addEventListener("statechange", mira);
+    mira();
+  });
+}
+
+function sondeaCopiaLocal(sw){
+  return new Promise(ok => {
+    const canal = new MessageChannel();
+    let corte;
+    const termina = valor => { clearTimeout(corte); canal.port1.close(); ok(valor); };
+    corte = setTimeout(() => termina(null), 3500);
+    canal.port1.onmessage = e => termina(e.data);
+    try { sw.postMessage({ tipo:"comprobar-offline" }, [canal.port2]); }
+    catch { termina(null); }
+  });
 }
 
 /* Esto lee datos reales del almacén de este navegador: una caché de HTML

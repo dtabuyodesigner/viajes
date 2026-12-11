@@ -203,7 +203,7 @@ comprueba que salta. Si pasa igual, la prueba está mal.
 ## Cómo se publica
 
 ```bash
-node tests/probar.js              # las 727 en verde, y LEER el resultado
+node tests/probar.js              # las 788 en verde, y LEER el resultado
 node tests/foto.js comparar       # si has movido código
 # subir VERSION, y el CACHE del sw.js de cada app que toques
 #   (el código común va SIN ?v=: la versión la lleva el service worker)
@@ -215,3 +215,13 @@ git checkout dev && git commit -am "…" && git push origin dev
 Y comprobar que el build de GitHub Pages acaba en `built`. Si sale `errored`,
 suele ser porque dos commits seguidos lanzaron dos builds a la vez: el siguiente
 lo arregla solo. Mirar el historial antes de asustarse.
+
+
+### Aprendizaje de arranque instalado (11/12/2026)
+
+La apertura desde otra pestaña de escritorio no demuestra la reapertura del
+icono iOS. Una fila de cachés no demuestra que su SW esté activo. El manifiesto
+enlazado debe existir; registrar el SW no debe esperar al load de imágenes o
+servicios. Actualizar no debe retirar registros ni borrar las copias válidas.
+Antes de afirmar disponibilidad, comprobar copia del código, itinerario y
+respuesta del controlador, y mantener pendiente la prueba física en cada móvil.

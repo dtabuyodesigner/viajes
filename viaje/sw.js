@@ -1,7 +1,7 @@
 /* Visor de viajes propios — funcionamiento sin cobertura */
 
-const CACHE = "generico-v21";
-const ARCHIVOS = ["../img/portada-viajes.webp", "./", "./index.html", "../sync.js", "../assets/app.js"];
+const CACHE = "generico-v22";
+const ARCHIVOS = ["../manifest.json", "../img/icono-viajes-192.png", "../img/icono-viajes-512.png", "../img/portada-viajes.webp", "./", "./index.html", "../sync.js", "../assets/app.js"];
 
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(ARCHIVOS)).then(() => self.skipWaiting()));
@@ -18,6 +18,16 @@ self.addEventListener("activate", e => {
 // La portada puede pedir que el nuevo tome el mando sin esperar
 self.addEventListener("message", e => {
   if (e.data && e.data.tipo === "aplicar") self.skipWaiting();
+  if (e.data?.tipo === "comprobar-offline" && e.ports?.[0]){
+    e.waitUntil((async () => {
+      try {
+        const c = await caches.open(CACHE);
+        const entradas = await Promise.all(ARCHIVOS.map(async a =>
+          await c.match(new URL(a, self.registration.scope).href) ? null : a));
+        e.ports[0].postMessage({ cache:CACHE, faltan:entradas.filter(Boolean) });
+      } catch { e.ports[0].postMessage({ cache:CACHE, faltan:["almacenamiento no disponible"] }); }
+    })());
+  }
 });
 
 self.addEventListener("fetch", e => {

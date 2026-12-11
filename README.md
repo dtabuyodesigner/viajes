@@ -25,7 +25,7 @@ Los informes anteriores conservan el estado de cada fase. La entrega vigente est
 /assets/app.js        motor común: lo que comparten las apps de viaje
 /sync.js              nube, diario, fotos y documentos
 /sql/                 SQL de las tablas, para pegar en Supabase
-/tests/               727 comprobaciones + fotografías de comportamiento
+/tests/               788 comprobaciones + fotografías de comportamiento
 ```
 
 Cada carpeta es una app sin compilar y sin dependencias en producción. Los dos
@@ -71,7 +71,7 @@ Todo va a `dev`. A `main` solo lo que esté probado y cuando se pida.
 
 ```bash
 npm install            # jsdom y fake-indexeddb, solo para las pruebas
-node tests/probar.js   # las 727 en verde
+node tests/probar.js   # las 788 en verde
 node tests/foto.js comparar
 ```
 
@@ -414,7 +414,7 @@ Ninguno necesita clave.
 
 ## Las pruebas
 
-**`node tests/probar.js`** — 727 comprobaciones: que cada app carga y pinta, que
+**`node tests/probar.js`** — 788 comprobaciones: que cada app carga y pinta, que
 no hay funciones sin definir, que el tema claro no rompe nada, que cada vista
 tiene sus ids, que la ubicación vale en sus dos formatos, que **lo que carga una
 app está en su service worker**, que **la nube no borra bloques del viaje**, que
@@ -465,3 +465,11 @@ Actualización v113: [arranque sin cobertura](OFFLINE_ARRANQUE_2026-12-11.md) y
 portada en campos fotoPortada/fotoPortadaCredito del itinerario, independiente de
 los días, sincronizada por extra. Ocultar fichas incorporadas es preferencia de
 este navegador (viajes_fijos_ocultos), fuera de la copia exportada de viajes.
+
+
+Actualización v114: manifest.json define identidad, alcance y arranque index.html
+del icono; iconos propios en img/icono-viajes-192.png y -512.png. Los cinco SW
+los guardan y contestan a la comprobación local. «Preparar sin cobertura» registra,
+activa y comprueba portada, visor y editor desde el mismo navegador/icono.
+«Buscar actualización» conserva las copias existentes y comunica fallos parciales.
+Ver [preparación y diagnóstico](PREPARACION_IPHONE_2026-12-11.md).

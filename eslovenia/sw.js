@@ -2,8 +2,8 @@
    Abre primero la copia instalada; las actualizaciones llegan con un SW nuevo.
    Sin red: sirve lo último que se guardó en el móvil. */
 
-const CACHE = "eslovenia26-v27";
-const ARCHIVOS = ["../img/portada-viajes.webp", "./", "./index.html", "./datos.js", "../sync.js", "../assets/app.js", "./fotos/bled-osojnica.jpg", "../img/eslovenia-ilustrado.jpg"];
+const CACHE = "eslovenia26-v28";
+const ARCHIVOS = ["../manifest.json", "../img/icono-viajes-192.png", "../img/icono-viajes-512.png", "../img/portada-viajes.webp", "./", "./index.html", "./datos.js", "../sync.js", "../assets/app.js", "./fotos/bled-osojnica.jpg", "../img/eslovenia-ilustrado.jpg"];
 
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(ARCHIVOS)).then(() => self.skipWaiting()));
@@ -20,6 +20,16 @@ self.addEventListener("activate", e => {
 // La portada puede pedir que el nuevo tome el mando sin esperar
 self.addEventListener("message", e => {
   if (e.data && e.data.tipo === "aplicar") self.skipWaiting();
+  if (e.data?.tipo === "comprobar-offline" && e.ports?.[0]){
+    e.waitUntil((async () => {
+      try {
+        const c = await caches.open(CACHE);
+        const entradas = await Promise.all(ARCHIVOS.map(async a =>
+          await c.match(new URL(a, self.registration.scope).href) ? null : a));
+        e.ports[0].postMessage({ cache:CACHE, faltan:entradas.filter(Boolean) });
+      } catch { e.ports[0].postMessage({ cache:CACHE, faltan:["almacenamiento no disponible"] }); }
+    })());
+  }
 });
 
 self.addEventListener("fetch", e => {

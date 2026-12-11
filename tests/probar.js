@@ -1223,8 +1223,12 @@ async function nadaSeQuedaEsperando(){
 
   // El botón de auto-rescate de la portada, con el service worker colgado
   {
+    let retirados = 0, borradas = 0;
+    const sw = swColgado();
+    sw.getRegistration = async () => ({ unregister(){ retirados++; return new Promise(() => {}); } });
     const dom = abrir("index.html", { url:"https://x/", almacen:{}, conexion:true,
-                                      swPropio: swColgado() });
+                                      swPropio: sw });
+    dom.window.caches = { keys:async () => ["portada-valida", "otra-app"], delete:async () => { borradas++; return true; } };
     await esperar(400);
     const d = dom.window.document;
     const b = d.getElementById("btn-actualizar");
@@ -1233,8 +1237,8 @@ async function nadaSeQuedaEsperando(){
 
     b.click();
     await esperar(80);
-    comprobar("mientras limpia, el botón se desactiva",
-              b.disabled === true, "se puede pulsar otra vez y volver a limpiar");
+    comprobar("mientras busca actualización, el botón se desactiva",
+              b.disabled === true, "se puede pulsar otra vez y repetir la búsqueda");
     comprobar("y dice lo que está haciendo a un lector de pantalla",
               b.getAttribute("aria-busy") === "true", "sin aria-busy");
 
@@ -1242,10 +1246,12 @@ async function nadaSeQuedaEsperando(){
     // porque un `const` de un script normal no se cuelga de window, y
     // leerlo de ahí daría NaN y una espera de cero.
     await esperar(4400);
-    comprobar("con el service worker colgado, el botón no se queda en «Limpiando…»",
-              b.textContent !== "Limpiando…", `se quedó en «${b.textContent}»`);
-    comprobar("y llega a recargar de todas formas",
-              b.textContent === "Recargando…", `quedó en «${b.textContent}»`);
+    comprobar("con el service worker colgado, el botón permite reintentar",
+              !b.disabled && b.getAttribute("aria-busy") !== "true", `se quedó en «${b.textContent}»`);
+    comprobar("y explica qué apps no se pudieron comprobar sin recargar",
+              /No se pudo comprobar/.test(d.getElementById("estado-actualizacion")?.textContent || "") && b.textContent !== "Recargando…");
+    comprobar("una actualización colgada no retira workers ni borra cachés",
+              retirados === 0 && borradas === 0, `${retirados} workers y ${borradas} cachés eliminados`);
     comprobar("la portada no dio errores", dom.errores.length === 0, dom.errores[0]);
   }
 
@@ -1418,18 +1424,50 @@ async function nadaSeQuedaEsperando(){
               (JSON.parse(almacen.viajes_propios || "[]")).length === 1, "no se guardó");
   }
 
-  // Y por el camino normal sigue funcionando
+  // Actualizar conserva las copias y solicita aplicar las versiones en espera.
   {
-    const sw = { getRegistration: async () => null, getRegistrations: async () => [],
-                 register: async () => ({ update(){}, addEventListener(){} }),
+    let registros = [], actualizaciones = 0, aplicadas = 0, retirados = 0, borradas = 0;
+    const sw = { getRegistration: async () => ({ unregister:async () => { retirados++; } }), getRegistrations: async () => [],
+                 register: async ruta => { registros.push(ruta); return { update(){ actualizaciones++; }, addEventListener(){},
+                   waiting:{ postMessage(m){ if(m.tipo === "aplicar")aplicadas++; } } }; },
                  addEventListener(){}, controller:null };
     const dom = abrir("index.html", { url:"https://x/", almacen:{}, conexion:true, swPropio: sw });
+    dom.window.caches = { keys:async () => ["portada-valida", "otra-app"], delete:async () => { borradas++; return true; } };
     await esperar(400);
+    registros = []; actualizaciones = 0; aplicadas = 0;
     const b = dom.window.document.getElementById("btn-actualizar");
     b.click();
     await esperar(300);
-    comprobar("sin service workers que limpiar, recarga igual",
-              b.textContent === "Recargando…", `quedó en «${b.textContent}»`);
+    comprobar("actualizar registra las cinco apps por sus rutas",
+              ["./sw.js","eslovenia/sw.js","asturias/sw.js","viaje/sw.js","crear/sw.js"].every(r => registros.includes(r)) && registros.length === 5);
+    comprobar("pide actualizar y aplicar las cinco versiones en espera",actualizaciones === 5 && aplicadas === 5);
+    comprobar("actualizar conserva las cachés y los workers existentes",retirados === 0 && borradas === 0);
+    comprobar("una versión en espera se comunica sin fingir que ya se aplicó",
+              /solicitada/i.test(dom.window.document.getElementById("estado-actualizacion")?.textContent || "") && b.textContent !== "Recargando…");
+    dom.window.eval('if(typeof preparandoSinCobertura === "undefined") window.preparandoSinCobertura = true; else preparandoSinCobertura = true;');
+    const antes = registros.length; b.click(); await esperar(40);
+    comprobar("actualizar espera si se está preparando la copia sin conexión",registros.length === antes && /preparaci[oó]n/.test(dom.window.document.getElementById("estado-actualizacion")?.textContent || ""));
+  }
+  // Un fallo concreto no se esconde detrás de una recarga.
+  {
+    let retirados = 0, borradas = 0;
+    const sw = { getRegistration:async () => ({unregister:async () => {retirados++;}}), getRegistrations:async () => [],
+      register:async ruta => {if(ruta === "crear/sw.js")throw Error("Fallo ficticio del editor");return {update:async () => {},addEventListener(){}};},addEventListener(){},controller:null };
+    const almacen = {viajes_propios:'[{"id":"ficticio","nombre":"Ficticio","dias":[{"paradas":[]}]}]',sesion_ficticia:'conservada'};
+    const anterior = JSON.stringify(almacen);
+    const dom = abrir("index.html",{url:"https://x/",almacen,conexion:true,swPropio:sw});
+    dom.window.caches = {keys:async () => ["portada-valida"],delete:async () => {borradas++;return true;}};
+    await esperar(400);const b = dom.window.document.getElementById("btn-actualizar");b.click();await esperar(200);
+    comprobar("actualización parcial identifica la app y el motivo",/editor/i.test(dom.window.document.getElementById("estado-actualizacion")?.textContent || "") && /Fallo ficticio/.test(dom.window.document.getElementById("estado-actualizacion")?.textContent || ""));
+    comprobar("actualización parcial conserva copia y permite reintentar",retirados === 0 && borradas === 0 && !b.disabled && b.textContent !== "Recargando…");
+    comprobar("actualizar no toca los viajes ni la sesión guardados",JSON.stringify(almacen) === anterior);
+  }
+  // Sin versiones pendientes y con todas las apps comprobadas, se puede recargar.
+  {
+    const sw={register:async () => ({update:async () => {},addEventListener(){}}),addEventListener(){},controller:null};
+    const dom=abrir("index.html",{url:"https://x/",conexion:true,swPropio:sw});await esperar(400);
+    const b=dom.window.document.getElementById("btn-actualizar");b.click();await esperar(100);
+    comprobar("solo recarga al comprobar las cinco apps sin preparación en curso",b.textContent === "Recargando…");
   }
 }
 
@@ -1453,7 +1491,7 @@ function cachesDeMentira(guardado = {}){
 }
 
 const TODAS_GUARDADAS = {
-  "portada-v13":     ["index.html", "sync.js", "img/eslovenia-portada.svg", "img/portada-viajes.webp"].map(a => "https://x/"+a),
+  "portada-v13":     ["index.html", "sync.js", "manifest.json", "img/icono-viajes-192.png", "img/icono-viajes-512.png", "img/eslovenia-portada.svg", "img/portada-viajes.webp"].map(a => "https://x/"+a),
   "eslovenia26-v15": ["eslovenia/index.html", "eslovenia/datos.js", "sync.js", "assets/app.js"].map(a => "https://x/"+a),
   "asturias26-v14":  ["asturias/index.html", "asturias/datos.js", "sync.js", "assets/app.js"].map(a => "https://x/"+a),
   "generico-v9":     ["viaje/index.html", "sync.js", "assets/app.js"].map(a => "https://x/"+a),
@@ -3537,6 +3575,9 @@ async function laPortadaYElEditor(){
   await require("./portada-crear-borrar.js")(comprobar, abrir, esperar);
   await require("./portada-fijas.js")(comprobar, abrir, esperar);
   await require("./editor-foto-portada.js")(comprobar, abrir, esperar);
+  await require("./credito-informacion.js")(comprobar, abrir, esperar);
+  await require("./instalacion-offline.js")(comprobar, abrir, esperar);
+  await require("./manifest-y-sondeo.js")(comprobar);
   await require("./sw-arranque.js")(comprobar);
 
   }
