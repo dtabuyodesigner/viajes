@@ -1,8 +1,8 @@
 /* Asturias occidental — funcionamiento sin cobertura.
-   Con red: trae siempre la versión más reciente y la guarda.
+   Abre primero la copia instalada; las actualizaciones llegan con un SW nuevo.
    Sin red: sirve lo último que se guardó en el móvil. */
 
-const CACHE = "asturias26-v25";
+const CACHE = "asturias26-v26";
 const ARCHIVOS = ["../img/portada-viajes.webp", "./", "./index.html", "./datos.js", "../sync.js", "../assets/app.js"];
 
 self.addEventListener("install", e => {
@@ -25,24 +25,37 @@ self.addEventListener("message", e => {
 self.addEventListener("fetch", e => {
   if (e.request.method !== "GET") return;
   const url = new URL(e.request.url);
-  if (url.origin !== location.origin) return;   // Maps y la web de Wizz van siempre a la red
-
-  e.respondWith(
-    fetch(e.request)
-      .then(res => {
-        if (res && res.ok) {
-          const copia = res.clone();
-          caches.open(CACHE).then(c => c.put(e.request, copia));
-        }
-        return res;
-      })
-      .catch(() => caches.match(e.request).then(g => {
-        if (g) return g;
-        // el respaldo de la página solo vale para páginas: devolver HTML
-        // donde se espera un script rompe la app entera
-        if (e.request.destination === "document" || e.request.mode === "navigate")
-          return caches.match("./index.html");
-        return new Response("", { status: 504, statusText: "sin conexión" });
-      }))
-  );
+  if (url.origin !== location.origin) return;
+  e.respondWith((async () => {
+    // La versión cambia al instalar el SW. La copia de esa versión abre
+    // también en frío, sin esperar una red que iOS puede dejar pendiente.
+    let cache;
+    try {
+      cache = await caches.open(CACHE);
+      const guardado = await cache.match(e.request, { ignoreSearch:true });
+      if (guardado) return guardado;
+    } catch {}
+    const ctrl = new AbortController();
+    let corte;
+    try {
+      const res = await Promise.race([
+        fetch(e.request, { signal:ctrl.signal }),
+        new Promise((_, no) => { corte = setTimeout(() => {
+          ctrl.abort(); no(new Error("La red no responde"));
+        }, 4000); })
+      ]);
+      if (res && res.ok && cache){
+        e.waitUntil(cache.put(e.request, res.clone()).catch(() => {}));
+      }
+      return res;
+    } catch {
+      // Nunca devolver el HTML de la app donde se espera JavaScript.
+      if (e.request.destination === "document" || e.request.mode === "navigate"){
+        let pagina;
+        try { pagina = cache && await cache.match("./index.html"); } catch {}
+        return pagina || new Response("<!doctype html><html lang=es><meta name=viewport content='width=device-width,initial-scale=1'><title>VIAJES sin conexión</title><p>Esta parte de VIAJES todavía no está guardada en este navegador. Abre la app con conexión antes de salir.</p></html>", { status:503, headers:{"Content-Type":"text/html; charset=utf-8"} });
+      }
+      return new Response("", { status:504, statusText:"sin conexión" });
+    } finally { clearTimeout(corte); }
+  })());
 });

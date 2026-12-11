@@ -361,3 +361,38 @@ La descarga debe hacerse en el mismo icono o navegador del iPhone que se usará
 sin red. Con conexión, abre el viaje y comprueba sus días. Después, modo avión y
 wifi apagado: reabre desde ese mismo contenedor y comprueba el itinerario. Una
 prueba en un teléfono no confirma la descarga en el otro.
+
+
+### Acceso a la cuenta desde la portada (v113)
+
+En el detalle del estado, «Entrar con tu cuenta» tiene el mismo tamaño y aspecto
+que las acciones principales. Al tocarlo se abre el formulario y el foco pasa al
+correo, llevando el acceso a la vista. Los campos llevan etiquetas visibles.
+Volver a tocar el acceso o refrescar el estado sin sesión conserva el formulario
+y lo escrito. Cada persona usa su cuenta autorizada habitual; la sesión se
+inicia dentro del mismo icono/navegador que se vaya a usar sin conexión.
+
+
+### Fichas y fotos de portada (v113)
+
+Asturias occidental deja de aparecer en portada; su aplicación y material original
+se conservan. Los viajes propios mantienen «Eliminar» con confirmación y borrado
+sincronizado. Las fichas incorporadas ofrecen «Quitar de la portada»: solo se
+ocultan en ese navegador y no se modifica la nube. Esa preferencia local no forma
+parte de la copia exportada de viajes. La primera foto de día incluida en el viaje
+se muestra también en su tarjeta, sin pedir otra descarga de imagen.
+
+
+### Abrir después de cerrar la app sin cobertura (v113)
+
+La versión instalada abre primero su copia guardada. Si un archivo no está en el
+navegador y tampoco llega la red, no espera indefinidamente: pide abrirlo con
+conexión. Tras actualizar, abrir portada y viaje con red antes de probar modo
+avión. Cerrar y volver a abrir desde el mismo icono; comprobar alojamiento, días
+de llegada/salida y la foto de portada. La prueba debe repetirse en cada iPhone.
+
+
+La foto de la tarjeta se elige en Crear/Editar → «Foto de portada», separada de
+las fotos de los días. Se puede añadir su crédito. Quitarla afecta solo a la
+portada. La copia comprimida viaja con el itinerario y se guarda en el navegador;
+no depende de descargar una imagen externa al abrir sin cobertura.

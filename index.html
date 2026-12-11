@@ -50,6 +50,8 @@ main{padding:14px 22px calc(40px + env(safe-area-inset-bottom));max-width:640px;
 .viaje h2{margin:0;font-size:21px;letter-spacing:-.02em}
 .viaje .fechas{font-family:var(--mono);font-size:12px;letter-spacing:.05em;
   color:var(--tinta-dim);margin:5px 0 0}
+.viaje .credito-portada{display:block;color:var(--tinta-dim);font-size:11.5px;
+  line-height:1.5;margin:9px 0 0;overflow-wrap:anywhere;white-space:normal}
 .viaje .estado{display:inline-flex;align-items:center;gap:7px;margin-top:11px;
   font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase}
 .punto{width:7px;height:7px;border-radius:50%;background:currentColor}
@@ -118,6 +120,7 @@ main{padding:14px 22px calc(40px + env(safe-area-inset-bottom));max-width:640px;
   color:var(--marca);cursor:pointer;text-decoration:underline;text-underline-offset:3px}
 .lnk::after{content:"";position:absolute;inset:-12px -8px}
 .login{margin-top:12px}
+.login label{display:block;margin:10px 0 5px;font-size:13.5px;color:var(--tinta)}
 .login input{width:100%;padding:11px 13px;margin-bottom:8px;border-radius:12px;
   border:1px solid var(--linea);background:var(--fondo);color:var(--tinta);
   font-family:var(--sans);font-size:15px}
@@ -205,7 +208,7 @@ header{position:relative}
   <div class="confirmar-caja">
     <h2 id="titulo-borrado">Eliminar viaje</h2>
     <p id="texto-borrado"></p>
-    <p>Se quitará de este móvil. Si está compartido, el borrado se enviará a la nube cuando sea posible. Las fotos y el diario no se borran con esta acción.</p>
+    <p id="alcance-borrado">Se quitará de este móvil. Si está compartido, el borrado se enviará a la nube cuando sea posible. Las fotos y el diario no se borran con esta acción.</p>
     <p id="error-borrado" role="alert"></p>
     <div class="confirmar-acciones">
       <button class="btn-act ligero" id="cancelar-borrado" type="button">Cancelar</button>
@@ -264,7 +267,7 @@ const VIAJES = [
     img:"img/eslovenia-portada.svg" },
 
   { id:"asturias", n:"Asturias occidental", ruta:"asturias/",
-    desde:"", hasta:"", acento:"#7FB069",
+    desde:"", hasta:"", acento:"#7FB069", enPortada:false,
     art:`<svg viewBox="0 0 400 104" preserveAspectRatio="xMidYMid slice">
       <rect width="400" height="104" fill="#0F1E14"/>
       <path d="M0 104L110 20l70 50 60-36 160 70z" fill="#1A2E20"/>
@@ -275,7 +278,7 @@ const VIAJES = [
         <path d="M250 104h60l-40-13h62"/></g></svg>` }
 ];
 
-const VERSION = "v112 · 11/12/2026";
+const VERSION = "v113 · 11/12/2026";
 const MESES = ["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic"];
 const hoy = (() => { const n = new Date();
   return `${n.getFullYear()}-${String(n.getMonth()+1).padStart(2,"0")}-${String(n.getDate()).padStart(2,"0")}`; })();
@@ -304,6 +307,7 @@ function propios(){
     .map(v => ({
     id:v.id, n:v.nombre, ruta:`viaje/?id=${encodeURIComponent(v.id)}`, desde:v.desde||"", hasta:v.hasta||"",
     acento:"#5BC8B4", propio:true, ndias:(v.dias||[]).length,
+    img:fotoDePortada(v), credito:typeof v.fotoPortadaCredito === "string" ? v.fotoPortadaCredito : "",
     art:`<svg viewBox="0 0 400 104" preserveAspectRatio="xMidYMid slice">
       <rect width="400" height="104" fill="#101C22"/>
       <path d="M0 104L120 34l70 42 60-26 150 54z" fill="#1A2A32"/>
@@ -315,6 +319,18 @@ function propios(){
   catch { return []; }
 }
 
+function fotoDePortada(v){
+  return typeof v.fotoPortada === "string" &&
+    /^data:image\/(?:jpeg|png|webp);base64,[A-Za-z0-9+/]+={0,2}$/.test(v.fotoPortada) ? v.fotoPortada : "";
+}
+
+function fijasOcultas(){
+  try {
+    const lista = JSON.parse(localStorage.getItem("viajes_fijos_ocultos") || "[]");
+    return new Set(Array.isArray(lista) ? lista : []);
+  } catch { return new Set(); }
+}
+
 let TODOS = VIAJES.concat(propios());
 let filtroPortada = "pendientes";
 
@@ -323,26 +339,31 @@ function pintaLista(){
   document.getElementById("ver-por-viajar").setAttribute("aria-pressed", String(!pasados));
   document.getElementById("ver-pasados").setAttribute("aria-pressed", String(pasados));
   document.getElementById("titulo-lista").textContent = pasados ? "Viajes pasados" : "Por viajar";
-  const visibles = TODOS.filter(v => (estado(v)[0] === "hecho") === pasados);
+  const ocultas = fijasOcultas();
+  const visibles = TODOS.filter(v => (v.propio || (v.enPortada !== false && !ocultas.has(v.id))) &&
+    (estado(v)[0] === "hecho") === pasados);
   document.getElementById("lista").innerHTML = visibles.map(v => {
     const [cls, txt] = estado(v);
     const txt2 = v.propio && !v.desde
       ? `${v.ndias} día${v.ndias === 1 ? "" : "s"} · sin fechas` : txt;
     const tarjeta = `<a class="viaje ${cls}" href="${escapaTexto(v.ruta)}" style="--acento:${v.acento}">
-      ${v.img ? `<img class="art" src="${v.img}" alt="${escapaTexto(v.n)}" loading="lazy">` : `<span class="art">${v.art}</span>`}
+      ${v.img ? `<img class="art" src="${escapaTexto(v.img)}" alt="${escapaTexto(v.n)}" loading="lazy">` : `<span class="art">${v.art}</span>`}
       <span class="cuerpo">
         <h2>${escapaTexto(v.n)}</h2>
         <p class="fechas">${textoFechas(v)}</p>
+        ${v.img && v.credito ? `<span class="credito-portada">${escapaTexto(v.credito)}</span>` : ""}
         <span class="estado"><span class="punto"></span>${txt2}</span>
         <span class="flecha">→</span>
       </span>
     </a>`;
-    return v.propio ? `<div class="viaje-propio">${tarjeta}<button type="button"
-      class="borrar-propio" data-borrar="${escapaTexto(v.id)}"
-      aria-label="Eliminar ${escapaTexto(v.n)}">Eliminar</button></div>` : tarjeta;
+    return `<div class="viaje-propio">${tarjeta}<button type="button"
+      class="borrar-propio" ${v.propio ? "data-borrar" : "data-quitar"}="${escapaTexto(v.id)}"
+      aria-label="${v.propio ? "Eliminar" : "Quitar de la portada"} ${escapaTexto(v.n)}">${v.propio ? "Eliminar" : "Quitar de la portada"}</button></div>`;
   }).join("") || `<p class="nota">${pasados ? "Todavía no hay viajes pasados." : "No hay viajes por viajar. Usa Crear un viaje para preparar el siguiente."}</p>`;
   document.querySelectorAll("[data-borrar]").forEach(b =>
     b.addEventListener("click", () => pideBorrarPropio(b.dataset.borrar, b)));
+  document.querySelectorAll("[data-quitar]").forEach(b =>
+    b.addEventListener("click", () => pideBorrarPropio(b.dataset.quitar, b, true)));
 
   const enCurso = TODOS.find(v => estado(v)[0] === "curso");
   document.getElementById("saludo").textContent = enCurso ? "Viaje en curso" : "Viajes";
@@ -353,12 +374,17 @@ document.getElementById("ver-pasados").addEventListener("click", () => { filtroP
 
 let viajeParaBorrar = null, origenDelBorrado = null, borrandoPropio = false;
 
-function pideBorrarPropio(id, origen){
-  // Las fichas incorporadas no se eliminan por este camino.
-  const v = propios().find(v => v.id === id);
+function pideBorrarPropio(id, origen, fija = false){
+  // Quitar una ficha incorporada solo cambia la portada de este navegador.
+  const v = fija ? VIAJES.find(v => v.id === id && v.enPortada !== false) : propios().find(v => v.id === id);
   if (!v || borrandoPropio) return;
-  viajeParaBorrar = v; origenDelBorrado = origen;
-  document.getElementById("texto-borrado").textContent = `¿Eliminar «${v.n}»?`;
+  viajeParaBorrar = { ...v, fija }; origenDelBorrado = origen;
+  document.getElementById("titulo-borrado").textContent = fija ? "Quitar de la portada" : "Eliminar viaje";
+  document.getElementById("texto-borrado").textContent = fija ? `¿Quitar «${v.n}» de la portada?` : `¿Eliminar «${v.n}»?`;
+  document.getElementById("alcance-borrado").textContent = fija
+    ? "Solo se ocultará en este navegador. El viaje original y sus datos se conservan; no se borrará de la nube ni de otros móviles."
+    : "Se quitará de este móvil. Si está compartido, el borrado se enviará a la nube cuando sea posible. Las fotos y el diario no se borran con esta acción.";
+  document.getElementById("aceptar-borrado").textContent = fija ? "Quitar de la portada" : "Eliminar viaje";
   document.getElementById("error-borrado").textContent = "";
   document.getElementById("confirmar-borrado").hidden = false;
   document.querySelector("main").setAttribute("inert", "");
@@ -388,6 +414,19 @@ document.getElementById("confirmar-borrado").addEventListener("keydown", e => {
 document.getElementById("aceptar-borrado").addEventListener("click", async e => {
   if (!viajeParaBorrar || borrandoPropio) return;
   const v = viajeParaBorrar;
+  if (v.fija){
+    try {
+      const lista = JSON.parse(localStorage.getItem("viajes_fijos_ocultos") || "[]");
+      if (!Array.isArray(lista)) throw new Error("La lista de fichas ocultas no es válida.");
+      localStorage.setItem("viajes_fijos_ocultos", JSON.stringify([...new Set([...lista, v.id])]));
+    } catch (error){
+      document.getElementById("error-borrado").textContent =
+        `No se pudo quitar la ficha de este navegador: ${error.message || "almacenamiento no disponible"}.`;
+      return;
+    }
+    document.getElementById("aviso-portada").textContent = `«${v.n}» quitado de la portada de este navegador. El original se conserva.`;
+    pintaLista(); cierraBorradoPropio(); return;
+  }
   if (!propios().some(x => x.id === v.id)){ cierraBorradoPropio(); return; }
   borrandoPropio = true;
   const cancelar = document.getElementById("cancelar-borrado");
@@ -522,6 +561,7 @@ function pintaDetalle(){
   z.innerHTML = detalleEstado(ESTADO_AHORA);
   const b = document.getElementById("est-accion");
   if (!b) return;
+  b.classList.add("btn-act");
   b.addEventListener("click", () => {
     if (b.dataset.accion === "entrar") return pintaLogin();
     trabajando(b, "Reintentando…", async () => {
@@ -548,6 +588,7 @@ function activaEstado(){
 function pintaSalir(e){
   const z = document.getElementById("cuenta");
   if (!z) return;
+  if (!e.ok && document.getElementById("hacer-login")) return;
   z.innerHTML = e.ok && e.correo
     ? `<p class="nota" style="margin:8px 0 0">Conectado como ${e.correo} ·
        <button class="lnk" id="salir">salir</button></p>` : "";
@@ -562,12 +603,17 @@ function pintaSalir(e){
 
 function pintaLogin(){
   const z = document.getElementById("cuenta");
+  const correoAbierto = document.getElementById("correo");
+  if (correoAbierto){ correoAbierto.focus(); return; }
   z.innerHTML = `
     <div class="login">
-      <p class="nota" style="margin:0 0 10px">Entra con la misma cuenta de Gastos compartidos.
+      <p class="nota" style="margin:0 0 10px">Entra con tu cuenta habitual de VIAJES o Gastos compartidos.
+        Cada persona usa su cuenta autorizada.
         En iOS, cada app de la pantalla de inicio guarda su sesión aparte.</p>
+      <label for="correo">Correo</label>
       <input type="email" id="correo" placeholder="tu@correo.com" autocomplete="username"
              autocapitalize="none" spellcheck="false">
+      <label for="clave">Contraseña</label>
       <input type="password" id="clave" placeholder="Contraseña" autocomplete="current-password">
       <button class="btn-act" id="hacer-login">Entrar</button>
       <p class="nota" id="err-login" style="margin:9px 0 0"></p>
@@ -597,6 +643,7 @@ function pintaLogin(){
   document.getElementById("clave").addEventListener("keydown", ev => {
     if (ev.key === "Enter") document.getElementById("hacer-login").click();
   });
+  document.getElementById("correo").focus();
 }
 
 async function pintaNube(){
