@@ -325,14 +325,16 @@ function detalleEstado(e){
     : !local.viajes.length
       ? "No hay viajes propios descargados. Tener la app guardada no descarga los viajes de la cuenta."
       : local.viajes.map(v => `${v.nombre}: ${v.dias} día${v.dias === 1 ? "" : "s"}`).join(" · ")]);
-  if (local?.incompletos.length)
+  if (local?.incompletos.length && !local.actual)
     filas.push(["Revisar datos", `Viajes incompletos: ${local.incompletos.join(", ")}. Abre o importa su copia antes de salir.`]);
   const visor = e.offline?.apps?.["generico-"];
   filas.push(["Viajes propios sin conexión", !local || typeof visor !== "boolean"
     ? "No se puede confirmar. Abre el viaje y comprueba su copia antes de salir."
-    : visor && local.viajes.length && !local.incompletos.length &&
-      (!local.actual || local.viajes.some(v => v.id === local.actual))
-      ? "Listos para leer: visor e itinerarios guardados en este navegador. Alojamiento y horarios incluidos si forman parte del viaje."
+    : visor && local.viajes.length && (local.actual
+      ? local.viajes.some(v => v.id === local.actual) : !local.incompletos.length)
+      ? local.actual
+        ? "Este viaje listo para leer: visor e itinerario guardados en este navegador. Alojamiento y horarios incluidos si forman parte del viaje."
+        : "Listos para leer: visor e itinerarios guardados en este navegador. Alojamiento y horarios incluidos si forman parte del viaje."
       : "Falta el visor completo o algún itinerario. Abre o importa el viaje con conexión y vuelve a comprobarlo."]);
   filas.push(["Editar sin conexión", e.offline?.apps?.["editor-"]
     ? "Editor guardado. Los cambios se guardan en este navegador."

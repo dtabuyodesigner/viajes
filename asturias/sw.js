@@ -2,7 +2,7 @@
    Con red: trae siempre la versión más reciente y la guarda.
    Sin red: sirve lo último que se guardó en el móvil. */
 
-const CACHE = "asturias26-v24";
+const CACHE = "asturias26-v25";
 const ARCHIVOS = ["../img/portada-viajes.webp", "./", "./index.html", "./datos.js", "../sync.js", "../assets/app.js"];
 
 self.addEventListener("install", e => {

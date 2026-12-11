@@ -621,3 +621,13 @@ La autorización de publicación es expresa. Integración por PR dev→main; se
 comprueba el build y la web antes de darla por publicada. Datos y subida de
 viajes personales quedan fuera de esta entrega. Los estados de fase anteriores
 son históricos; ver ENTREGA_2026-12-11.md.
+
+
+## Estado offline por viaje · v112
+
+Corregido localmente el aviso que invalidaba un itinerario válido por existir
+otros borradores incompletos. Información comprueba el ID actual; portada sigue
+mostrando el inventario general. Prueba nueva falla antes y pasa después.
+`node tests/probar.js`: código0,671 comprobaciones. Se prepara la publicación de
+esta corrección; la prueba física en los teléfonos se registra privadamente y
+no se sustituye por pruebas de escritorio.
