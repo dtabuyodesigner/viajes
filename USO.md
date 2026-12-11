@@ -213,7 +213,9 @@ Los localizadores y teléfonos van en **Reservas**, abajo del todo.
 ## Sincronizar con el otro móvil
 
 Hace falta iniciar sesión **una vez en cada teléfono**: portada → *entrar*, con
-la misma cuenta de Gastos compartidos.
+la cuenta existente autorizada de cada persona. Si ya la usáis en Gastos, cada
+persona utiliza la suya; no es necesario compartir una contraseña ni registrar
+otra cuenta. Las cuentas autorizadas del grupo tienen acceso a los mismos viajes.
 
 En iOS cada app de la pantalla de inicio guarda su sesión aparte, así que
 entrar en Gastos no vale para Viajes.
@@ -346,3 +348,16 @@ tiene *web*. Si tampoco, será que no hay cobertura.
 
 **Sigue sin ir** → en Safari, abre la dirección con `?v=1` al final. Eso salta
 cualquier copia guardada.
+
+
+## Comprobar un viaje concreto sin cobertura
+
+En Información, abre la línea de estado. «Este viaje listo para leer» comprueba
+el visor y los datos del ID que estás consultando. Otros borradores incompletos
+no invalidan ese resultado. El estado global de la portada sigue separando el
+inventario completo; fotos, documentos y mapas tienen sus propias condiciones.
+
+La descarga debe hacerse en el mismo icono o navegador del iPhone que se usará
+sin red. Con conexión, abre el viaje y comprueba sus días. Después, modo avión y
+wifi apagado: reabre desde ese mismo contenedor y comprueba el itinerario. Una
+prueba en un teléfono no confirma la descarga en el otro.

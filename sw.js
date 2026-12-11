@@ -1,6 +1,6 @@
 /* Portada de viajes — funcionamiento sin cobertura */
 
-const CACHE = "portada-v23";
+const CACHE = "portada-v24";
 const ARCHIVOS = ["./", "./index.html", "./sync.js", "./img/eslovenia-portada.svg", "./img/portada-viajes.webp"];
 
 self.addEventListener("install", e => {

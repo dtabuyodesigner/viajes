@@ -40,6 +40,9 @@ async function verificar(comprobar, abrir, esperar, cachesDeMentira, todas){
   dom=await nuevo({viajes_propios:JSON.stringify([viaje])},'?id=ausente');w=dom.window;e=await w.comoEstaTodo();
   comprobar('Sin red: otro viaje guardado no acredita el ID solicitado', !w.detalleEstado(e).includes('Listos para leer:'));
   dom.window.close();
+  dom=await nuevo({viajes_propios:JSON.stringify([viaje,{id:'antiguo-incompleto',nombre:'Borrador ficticio',dias:[]}])},'?id=ficticio');w=dom.window;e=await w.comoEstaTodo();
+  comprobar('Sin red: otros borradores incompletos no bloquean el viaje actual válido', w.detalleEstado(e).includes('Este viaje listo para leer:') && !w.detalleEstado(e).includes('Listos para leer:'));
+  dom.window.close();
 }
 module.exports=verificar;
 if(require.main===module){

@@ -1,6 +1,6 @@
 /* Visor de viajes propios — funcionamiento sin cobertura */
 
-const CACHE = "generico-v19";
+const CACHE = "generico-v20";
 const ARCHIVOS = ["../img/portada-viajes.webp", "./", "./index.html", "../sync.js", "../assets/app.js"];
 
 self.addEventListener("install", e => {

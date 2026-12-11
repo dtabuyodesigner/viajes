@@ -25,7 +25,7 @@ Los informes anteriores conservan el estado de cada fase. La entrega vigente est
 /assets/app.js        motor común: lo que comparten las apps de viaje
 /sync.js              nube, diario, fotos y documentos
 /sql/                 SQL de las tablas, para pegar en Supabase
-/tests/               670 comprobaciones + fotografías de comportamiento
+/tests/               671 comprobaciones + fotografías de comportamiento
 ```
 
 Cada carpeta es una app sin compilar y sin dependencias en producción. Los dos
@@ -71,7 +71,7 @@ Todo va a `dev`. A `main` solo lo que esté probado y cuando se pida.
 
 ```bash
 npm install            # jsdom y fake-indexeddb, solo para las pruebas
-node tests/probar.js   # las 670 en verde
+node tests/probar.js   # las 671 en verde
 node tests/foto.js comparar
 ```
 
@@ -414,7 +414,7 @@ Ninguno necesita clave.
 
 ## Las pruebas
 
-**`node tests/probar.js`** — 670 comprobaciones: que cada app carga y pinta, que
+**`node tests/probar.js`** — 671 comprobaciones: que cada app carga y pinta, que
 no hay funciones sin definir, que el tema claro no rompe nada, que cada vista
 tiene sus ids, que la ubicación vale en sus dos formatos, que **lo que carga una
 app está en su service worker**, que **la nube no borra bloques del viaje**, que
@@ -447,3 +447,14 @@ reintroduce el fallo y comprueba que salta.
 
 Ver `PENDIENTE.md`. `AGENTS.md` si quien toca esto es una IA. `USO.md` para
 usarla sin saber programar.
+
+
+### Estado offline del viaje actual · v112
+
+La comprobación de Información responde por el ID consultado: un borrador de
+otro viaje no bloquea la lectura de un itinerario válido guardado. Regresión
+incluida en tests/offline-inventario.js. Los scripts SQL iniciales son ejemplos
+históricos: antes de ejecutarlos en una instalación existente, cotejar sus
+políticas vigentes para no ampliar accidentalmente acceso con una política
+permisiva adicional. La revisión de datos y permisos personales se documenta
+fuera del repositorio.

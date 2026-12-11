@@ -1,6 +1,6 @@
 /* Editor de viajes — funcionamiento sin cobertura */
 
-const CACHE = "editor-v17";
+const CACHE = "editor-v18";
 const ARCHIVOS = ["../img/portada-viajes.webp", "./", "./index.html", "../sync.js"];
 
 self.addEventListener("install", e => {
