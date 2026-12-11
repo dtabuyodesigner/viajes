@@ -117,11 +117,16 @@ function raizDelSitio(){
 /* Las cinco apps, con el prefijo de su caché. El prefijo, no el nombre
    entero: los nombres llevan versión y cambian en cada publicación. */
 const APPS_GUARDABLES = [
-  { nombre:"la portada", prefijo:"portada-",     pagina:"index.html" },
-  { nombre:"Eslovenia",  prefijo:"eslovenia26-", pagina:"eslovenia/index.html" },
-  { nombre:"Asturias",   prefijo:"asturias26-",  pagina:"asturias/index.html" },
-  { nombre:"el visor",   prefijo:"generico-",    pagina:"viaje/index.html" },
-  { nombre:"el editor",  prefijo:"editor-",      pagina:"crear/index.html" }
+  { nombre:"la portada", prefijo:"portada-", pagina:"index.html",
+    archivos:["index.html", "sync.js", "img/eslovenia-portada.svg", "img/portada-viajes.webp"] },
+  { nombre:"Eslovenia", prefijo:"eslovenia26-", pagina:"eslovenia/index.html",
+    archivos:["eslovenia/index.html", "eslovenia/datos.js", "sync.js", "assets/app.js"] },
+  { nombre:"Asturias", prefijo:"asturias26-", pagina:"asturias/index.html",
+    archivos:["asturias/index.html", "asturias/datos.js", "sync.js", "assets/app.js"] },
+  { nombre:"el visor", prefijo:"generico-", pagina:"viaje/index.html",
+    archivos:["viaje/index.html", "sync.js", "assets/app.js"] },
+  { nombre:"el editor", prefijo:"editor-", pagina:"crear/index.html",
+    archivos:["crear/index.html", "sync.js"] }
 ];
 
 /* ¿Este móvil deja guardar? En modo privado de iOS, localStorage
@@ -147,7 +152,7 @@ function loQueFaltaPorSubir(){
 /* ¿Está guardado lo justo para abrir cada app sin cobertura?
 
    Se afirma con lo que se puede comprobar de verdad: que existe la
-   caché de esa app y que dentro está su página. No promete que estén
+   caché de esa app y que dentro están su página y sus dependencias. No promete que estén
    todas las fotos ni todas las vistas: eso solo se guarda cuando se
    visitan con red, y decir lo contrario sería mentir.
 
@@ -159,19 +164,46 @@ async function listoSinCobertura(){
   if (!nombres) return null;
 
   const raiz = raizDelSitio();
-  const faltan = [];
+  const faltan = [], apps = {};
   for (const app of APPS_GUARDABLES){
-    const clave = nombres.find(n => n.startsWith(app.prefijo));
-    if (!clave){ faltan.push(app.nombre); continue; }
-    try {
-      // Se abre solo una que ya existe: caches.open() crearía una vacía
-      // y daría por buena una app que no está guardada.
-      const c = await caches.open(clave);
-      const hay = await c.match(new URL(app.pagina, raiz).href);
-      if (!hay) faltan.push(app.nombre);
-    } catch { faltan.push(app.nombre); }
+    let completa = false;
+    for (const clave of nombres.filter(n => n.startsWith(app.prefijo))){
+      try {
+        // Solo se abren cachés que ya existen. HTML sin motor no es una app.
+        const c = await conTope(caches.open(clave), 2000, null);
+        if (!c) continue;
+        const guardados = await conTope(Promise.all(app.archivos.map(a =>
+          c.match(new URL(a, raiz).href))), 2000, null);
+        if (guardados && guardados.every(Boolean)){ completa = true; break; }
+      } catch {}
+    }
+    apps[app.prefijo] = completa;
+    if (!completa) faltan.push(app.nombre);
   }
-  return { listo: faltan.length === 0, faltan };
+  return { listo: faltan.length === 0, faltan, apps };
+}
+
+/* Esto lee datos reales del almacén de este navegador: una caché de HTML
+   no prueba que un viaje se haya descargado. No consulta la nube ni enumera
+   claves de sesión. null significa que no se pudo comprobar. */
+function inventarioLocalDeViajes(){
+  try {
+    const crudo = localStorage.getItem("viajes_propios");
+    const lista = crudo === null ? [] : JSON.parse(crudo);
+    if (!Array.isArray(lista)) return null;
+    const viajes = [], incompletos = [];
+    for (const v of lista){
+      const nombre = typeof v?.nombre === "string" && v.nombre.trim()
+        ? v.nombre : "Viaje sin nombre";
+      if (!v || typeof v.id !== "string" || !v.id || typeof v.nombre !== "string" ||
+          !v.nombre.trim() || !Array.isArray(v.dias) ||
+          !v.dias.length || !v.dias.every(d => d && Array.isArray(d.paradas))){
+        incompletos.push(nombre); continue;
+      }
+      viajes.push({ id:v.id, nombre, dias:v.dias.length });
+    }
+    return { viajes, incompletos, actual: new URLSearchParams(location.search).get("id") };
+  } catch { return null; }
 }
 
 /* Cómo está todo, en un objeto. Nunca lanza: si algo no se puede
@@ -191,7 +223,8 @@ async function comoEstaTodo(){
   }
 
   const total = porSubir.viajes + porSubir.borrados + porSubir.fotos;
-  return { guarda, porSubir, total, nube, offline: await listoSinCobertura() };
+  return { guarda, porSubir, total, nube, offline: await listoSinCobertura(),
+           local: inventarioLocalDeViajes() };
 }
 
 /* El resumen de una línea. Glifo + texto: nunca solo el color, que con
@@ -261,7 +294,7 @@ function detalleEstado(e){
   const filas = [];
 
   filas.push(["En este móvil", e.guarda
-    ? "Guardado. Se abre sin cobertura."
+    ? "Este navegador permite guardar. Consulta abajo qué está disponible sin red."
     : "No se puede guardar. Si vas en modo privado, ciérralo."]);
 
   const p = e.porSubir;
@@ -283,15 +316,36 @@ function detalleEstado(e){
   filas.push(["Sin cobertura", !e.offline
     ? "No se puede comprobar en este móvil."
     : e.offline.listo
-      ? "Todo guardado para abrirlo sin red."
+      ? "Las páginas y el código de las cinco apps están guardados. Los viajes y archivos se comprueban aparte."
       : `Abre con wifi antes de salir: ${e.offline.faltan.join(", ")}.`]);
+
+  const local = e.local;
+  filas.push(["Itinerarios de este navegador", !local
+    ? "No se ha podido comprobar el almacén de viajes."
+    : !local.viajes.length
+      ? "No hay viajes propios descargados. Tener la app guardada no descarga los viajes de la cuenta."
+      : local.viajes.map(v => `${v.nombre}: ${v.dias} día${v.dias === 1 ? "" : "s"}`).join(" · ")]);
+  if (local?.incompletos.length)
+    filas.push(["Revisar datos", `Viajes incompletos: ${local.incompletos.join(", ")}. Abre o importa su copia antes de salir.`]);
+  const visor = e.offline?.apps?.["generico-"];
+  filas.push(["Viajes propios sin conexión", !local || typeof visor !== "boolean"
+    ? "No se puede confirmar. Abre el viaje y comprueba su copia antes de salir."
+    : visor && local.viajes.length && !local.incompletos.length &&
+      (!local.actual || local.viajes.some(v => v.id === local.actual))
+      ? "Listos para leer: visor e itinerarios guardados en este navegador. Alojamiento y horarios incluidos si forman parte del viaje."
+      : "Falta el visor completo o algún itinerario. Abre o importa el viaje con conexión y vuelve a comprobarlo."]);
+  filas.push(["Editar sin conexión", e.offline?.apps?.["editor-"]
+    ? "Editor guardado. Los cambios se guardan en este navegador."
+    : "Abre el editor con conexión antes de salir; todavía no está comprobado."]);
+  filas.push(["Fotos y documentos", "Solo se abren sin red los archivos ya guardados en este navegador. No se ha comprobado que estén todos: abre los que necesites antes de salir."]);
+  filas.push(["Mapas y búsquedas", "Los mapas externos, el tiempo y los servicios necesitan red. Esta app no descarga mapas de zona; prepara una app de mapas sin conexión aparte."]);
 
   const accion = r.accion
     ? `<div class="btns"><button class="btn solid" id="est-accion" data-accion="${r.accion}">${ACCIONES[r.accion]}</button></div>`
     : "";
 
   return `<div class="est-detalle">
-    ${filas.map(([a, b]) => `<div class="row"><span class="k">${escapaTexto(a)}</span><span class="v">${escapaTexto(b)}</span></div>`).join("")}
+    ${filas.map(([a, b]) => `<div class="row" style="display:block"><span class="k" style="display:block;overflow-wrap:anywhere">${escapaTexto(a)}</span><span class="v" style="display:block;text-align:left;overflow-wrap:anywhere">${escapaTexto(b)}</span></div>`).join("")}
     ${accion}
     <p class="note">Los viajes y las fotos que queden pendientes suben solos en cuanto vuelva
        la línea, sin esperar aquí. Del diario no queda constancia: se guarda siempre en este

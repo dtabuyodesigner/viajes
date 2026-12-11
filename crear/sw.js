@@ -1,7 +1,7 @@
 /* Editor de viajes — funcionamiento sin cobertura */
 
-const CACHE = "editor-v14";
-const ARCHIVOS = ["./", "./index.html", "../sync.js"];
+const CACHE = "editor-v17";
+const ARCHIVOS = ["../img/portada-viajes.webp", "./", "./index.html", "../sync.js"];
 
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(ARCHIVOS)).then(() => self.skipWaiting()));
@@ -10,7 +10,7 @@ self.addEventListener("install", e => {
 self.addEventListener("activate", e => {
   e.waitUntil(
     caches.keys()
-      .then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k))))
+      .then(ks => Promise.all(ks.filter(k => k.startsWith("editor-") && k !== CACHE).map(k => caches.delete(k))))
       .then(() => self.clients.claim())
   );
 });

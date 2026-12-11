@@ -227,7 +227,7 @@ async function nubeAguanta(){
     const estado = d.getElementById("nube")?.textContent || "";
     comprobar(`${caso}: la portada resuelve el estado`,
               estado.length > 0 && !estado.startsWith("comprobando"), estado);
-    comprobar(`${caso}: la lista sigue usable`, d.querySelectorAll(".viaje").length >= 3);
+    comprobar(`${caso}: la lista sigue usable`, d.querySelectorAll(".viaje").length >= 2 && !!d.querySelector('a[href="viaje/?id=x"]'));
   }
 }
 
@@ -874,7 +874,9 @@ async function portadaSinRepetidos(){
   const dom = abrir("index.html", { url:"https://x/", almacen, conexion:false });
   await esperar(500);
   const d = dom.window.document;
-  const enlaces = [...d.querySelectorAll("#lista a")].map(a => a.getAttribute("href"));
+  const pendientes = [...d.querySelectorAll("#lista a")].map(a => a.getAttribute("href"));
+  d.getElementById("ver-pasados").click();
+  const enlaces = pendientes.concat([...d.querySelectorAll("#lista a")].map(a => a.getAttribute("href")));
 
   comprobar("Eslovenia aparece una sola vez",
             enlaces.filter(h => /eslovenia/.test(h)).length === 1,
@@ -1451,11 +1453,11 @@ function cachesDeMentira(guardado = {}){
 }
 
 const TODAS_GUARDADAS = {
-  "portada-v13":     ["https://x/index.html"],
-  "eslovenia26-v15": ["https://x/eslovenia/index.html"],
-  "asturias26-v14":  ["https://x/asturias/index.html"],
-  "generico-v9":     ["https://x/viaje/index.html"],
-  "editor-v9":       ["https://x/crear/index.html"]
+  "portada-v13":     ["index.html", "sync.js", "img/eslovenia-portada.svg", "img/portada-viajes.webp"].map(a => "https://x/"+a),
+  "eslovenia26-v15": ["eslovenia/index.html", "eslovenia/datos.js", "sync.js", "assets/app.js"].map(a => "https://x/"+a),
+  "asturias26-v14":  ["asturias/index.html", "asturias/datos.js", "sync.js", "assets/app.js"].map(a => "https://x/"+a),
+  "generico-v9":     ["viaje/index.html", "sync.js", "assets/app.js"].map(a => "https://x/"+a),
+  "editor-v9":       ["crear/index.html", "sync.js"].map(a => "https://x/"+a)
 };
 
 async function elEstadoSeSabeDeVerdad(){
@@ -3451,6 +3453,32 @@ async function laPortadaYElEditor(){
 
 /* ═══ Ejecutar ═══ */
 (async () => {
+  const bloque = process.argv.find(a => a.startsWith("--bloque="))?.split("=")[1];
+  if (!bloque){
+    // Cada bloque usa navegadores y almacenes simulados propios. Ejecutarlos
+    // en procesos aislados evita que el entorno corte una prueba larga.
+    const { spawn } = require("child_process");
+    const resultados = await Promise.all(["1", "2", "3"].map(n => new Promise(ok => {
+      const hijo = spawn(process.execPath, [__filename, "--bloque=" + n], { stdio:["ignore", "pipe", "pipe"] });
+      let salida = "";
+      hijo.stdout.on("data", d => { salida += d; });
+      hijo.stderr.on("data", d => { salida += d; });
+      hijo.on("error", e => ok({ codigo:1, salida:e.message, resultado:null }));
+      hijo.on("close", codigo => {
+        const marca = salida.match(/^RESULTADO_BLOQUE (.+)$/m);
+        let resultado = null;
+        try { resultado = marca ? JSON.parse(marca[1]) : null; } catch {}
+        ok({ codigo, salida, resultado });
+      });
+    })));
+    for (const r of resultados) console.log(r.salida);
+    const completas = resultados.every(r => r.codigo === 0 && r.resultado?.fallos === 0 && r.resultado?.pruebas > 0);
+    const total = resultados.reduce((n,r) => n + (r.resultado?.pruebas || 0), 0);
+    console.log(completas ? `Todo correcto · ${total} comprobaciones · 3 bloques aislados`
+                         : "Verificación incompleta o con fallos: revisar los bloques anteriores.");
+    process.exit(completas ? 0 : 1);
+  }
+  if (!["1", "2", "3"].includes(bloque)){ console.error("Bloque no válido"); process.exit(2); }
   console.log("\n" + gris("═".repeat(52)));
   console.log("  Pruebas de las apps de viajes");
   console.log(gris("═".repeat(52)));
@@ -3462,6 +3490,7 @@ async function laPortadaYElEditor(){
                coche:{empresa:"Rent",reserva:"R1",recogida:"",devolucion:"",telefono:"+34600000000"},
                telefonos:[{q:"Hotel",n:"+34611111111"}] } }]);
 
+  if (bloque === "1"){
   await appCargaYPinta("Portada",   "index.html", "https://x/");
   await appCargaYPinta("Eslovenia", "eslovenia/index.html", "https://x/eslovenia/",
                        { fecha:"2026-07-25T12:00:00" });
@@ -3484,6 +3513,8 @@ async function laPortadaYElEditor(){
   await viajesAMedidaEditables();
   await portadaSinRepetidos();
   await copiaIncompletaNoBorraBloques();
+  }
+  if (bloque === "2"){
   await nadaSeQuedaEsperando();
   await elEstadoSeSabeDeVerdad();
   await elCentroDeEstado();
@@ -3491,6 +3522,8 @@ async function laPortadaYElEditor(){
   await nadaPrometeDeMas();
   await elMotorDeBusqueda();
   await buscarDesdeLaPantalla();
+  }
+  if (bloque === "3"){
   await unaTandaCadaVez();
   await traspasoComprobado();
   await elBorradoNoResucita();
@@ -3498,7 +3531,13 @@ async function laPortadaYElEditor(){
   await laCopiaDeSeguridad();
   await lasDecisionesVisuales();
   await laPortadaYElEditor();
+  console.log("\n── Regresiones del editor y cachés independientes");
+  await require("./regresiones-editor-cache.js")(comprobar);
+  await require("./offline-inventario.js")(comprobar, abrir, esperar, cachesDeMentira, TODAS_GUARDADAS);
+  await require("./portada-crear-borrar.js")(comprobar, abrir, esperar);
 
+  }
+  console.log("RESULTADO_BLOQUE " + JSON.stringify({ bloque, pruebas, fallos }));
   console.log("\n" + gris("─".repeat(52)));
   if (fallos === 0) console.log(`  ${verde("Todo correcto")} · ${pruebas} comprobaciones\n`);
   else console.log(`  ${rojo(fallos + " fallo(s)")} de ${pruebas} comprobaciones\n`);
