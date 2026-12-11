@@ -1,7 +1,7 @@
 /* Portada de viajes — funcionamiento sin cobertura */
 
-const CACHE = "portada-v18";
-const ARCHIVOS = ["./", "./index.html", "./sync.js", "./img/eslovenia-portada.svg"];
+const CACHE = "portada-v23";
+const ARCHIVOS = ["./", "./index.html", "./sync.js", "./img/eslovenia-portada.svg", "./img/portada-viajes.webp"];
 
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(ARCHIVOS)).then(() => self.skipWaiting()));
@@ -10,7 +10,7 @@ self.addEventListener("install", e => {
 self.addEventListener("activate", e => {
   e.waitUntil(
     caches.keys()
-      .then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k))))
+      .then(ks => Promise.all(ks.filter(k => k.startsWith("portada-") && k !== CACHE).map(k => caches.delete(k))))
       .then(() => self.clients.claim())
   );
 });

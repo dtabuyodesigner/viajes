@@ -2,8 +2,8 @@
    Con red: trae siempre la versión más reciente y la guarda.
    Sin red: sirve lo último que se guardó en el móvil. */
 
-const CACHE = "eslovenia26-v22";
-const ARCHIVOS = ["./", "./index.html", "./datos.js", "../sync.js", "../assets/app.js", "./fotos/bled-osojnica.jpg", "../img/eslovenia-ilustrado.jpg"];
+const CACHE = "eslovenia26-v25";
+const ARCHIVOS = ["../img/portada-viajes.webp", "./", "./index.html", "./datos.js", "../sync.js", "../assets/app.js", "./fotos/bled-osojnica.jpg", "../img/eslovenia-ilustrado.jpg"];
 
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(ARCHIVOS)).then(() => self.skipWaiting()));
@@ -12,7 +12,7 @@ self.addEventListener("install", e => {
 self.addEventListener("activate", e => {
   e.waitUntil(
     caches.keys()
-      .then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k))))
+      .then(ks => Promise.all(ks.filter(k => k.startsWith("eslovenia26-") && k !== CACHE).map(k => caches.delete(k))))
       .then(() => self.clients.claim())
   );
 });

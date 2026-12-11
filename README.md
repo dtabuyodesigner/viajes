@@ -9,6 +9,11 @@ conduce por sitios donde no hay línea.
 
 ## Qué hay
 
+Revisión y correcciones locales de diciembre: [REVISION_2026-12-11.md](REVISION_2026-12-11.md).
+Balance y verificación sin servidor: [BALANCE_VIAJES_2026-12-11.md](BALANCE_VIAJES_2026-12-11.md).
+Portada con Crear primero y borrado de propios: [PORTADA_2026-12-11.md](PORTADA_2026-12-11.md).
+Los informes anteriores conservan el estado de cada fase. La entrega vigente está en [ENTREGA_2026-12-11.md](ENTREGA_2026-12-11.md); los viajes personales se conservan fuera del repositorio.
+
 ```
 /                     portada: elige viaje, sincroniza, actualiza, comparte
 /eslovenia/           Eslovenia y Venecia, 18–29 julio 2026
@@ -20,7 +25,7 @@ conduce por sitios donde no hay línea.
 /assets/app.js        motor común: lo que comparten las apps de viaje
 /sync.js              nube, diario, fotos y documentos
 /sql/                 SQL de las tablas, para pegar en Supabase
-/tests/               615 comprobaciones + fotografías de comportamiento
+/tests/               670 comprobaciones + fotografías de comportamiento
 ```
 
 Cada carpeta es una app sin compilar y sin dependencias en producción. Los dos
@@ -66,7 +71,7 @@ Todo va a `dev`. A `main` solo lo que esté probado y cuando se pida.
 
 ```bash
 npm install            # jsdom y fake-indexeddb, solo para las pruebas
-node tests/probar.js   # las 615 en verde
+node tests/probar.js   # las 670 en verde
 node tests/foto.js comparar
 ```
 
@@ -345,10 +350,12 @@ texto visible de las cinco apps buscando garantías de más.
 Tampoco hay hora de última sincronización: la marca `actualizado` la pone siempre
 el propio móvil antes de mandar, y no existe ninguna confirmada por el servidor.
 
-**«Preparado sin cobertura» se afirma con evidencia.** Se comprueba que existe la
-caché de cada app y que dentro está su página, buscando por prefijo porque los
-nombres llevan versión. `caches` es por origen, así que la portada las ve las
-cinco. No promete que estén todas las fotos: eso solo se guarda al visitarlas.
+**«Preparado sin cobertura» se afirma con evidencia.** Se comprueba la página
+y las dependencias de cada app en su caché. Los itinerarios del almacén local
+se comprueban aparte: tener el visor guardado no descarga los viajes de la cuenta.
+El detalle distingue visor, editor, datos, archivos y servicios de red. `caches`
+es por origen, así que la portada ve las cinco. No promete que estén todas las
+fotos o documentos, ni que haya mapas de zona descargados.
 
 **Las búsquedas tienen plazo y se pueden parar.** Un solo plazo desde el toque
 —`PRESUPUESTO_BUSQUEDA`, 30 s— que cubre GPS y servidores de mapas hasta los
@@ -407,7 +414,7 @@ Ninguno necesita clave.
 
 ## Las pruebas
 
-**`node tests/probar.js`** — 615 comprobaciones: que cada app carga y pinta, que
+**`node tests/probar.js`** — 670 comprobaciones: que cada app carga y pinta, que
 no hay funciones sin definir, que el tema claro no rompe nada, que cada vista
 tiene sus ids, que la ubicación vale en sus dos formatos, que **lo que carga una
 app está en su service worker**, que **la nube no borra bloques del viaje**, que

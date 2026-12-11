@@ -189,6 +189,7 @@ Están aquí para que no se repitan:
 | Un lector de estado que devolvía `false` cuando no podía leer | El modo conducción pregunta qué paradas están hechas. Si el diario no se puede consultar, «ninguna hecha» y «no se sabe» llevan a sitios distintos: la primera respuesta haría empezar por una parada que igual ya está hecha | Cuando el que pregunta tiene que actuar distinto sin dato, el lector devuelve `null`, no el valor por defecto. `marcasDeParadas()` lo hace así |
 | `.focus()` en un elemento que aún no estaba en la página | El panel se pintaba y se enfocaba antes del `appendChild`. No daba error: el foco simplemente no se movía, y con teclado no se llegaba a nada | Meter en el DOM primero y pintar después. Un `focus()` que falla no avisa |
 | Las pestañas Info y Reservas reventaban con un viaje editado | Un viaje creado en el editor no trae `info`, ni `vuelos`, ni `seguros`. El código los daba por seguros | Todo bloque que no tengan los dos viajes es opcional: `(VIAJE.x \|\| [])`, y el bloque vacío no se pinta |
+| Actualizar una app podía borrar la copia offline de las demás | Los cinco workers borraban toda caché distinta de la suya; CacheStorage se comparte por origen | Eliminar solo versiones anteriores del prefijo propio y probar la activación con cachés de otras apps presentes |
 
 El patrón se repite: **dar algo por bueno sin ejecutarlo**. Por eso existen las
 pruebas.
@@ -202,7 +203,7 @@ comprueba que salta. Si pasa igual, la prueba está mal.
 ## Cómo se publica
 
 ```bash
-node tests/probar.js              # las 615 en verde, y LEER el resultado
+node tests/probar.js              # las 670 en verde, y LEER el resultado
 node tests/foto.js comparar       # si has movido código
 # subir VERSION, y el CACHE del sw.js de cada app que toques
 #   (el código común va SIN ?v=: la versión la lleva el service worker)

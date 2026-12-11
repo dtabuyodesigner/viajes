@@ -1171,16 +1171,23 @@ document.getElementById("importar").addEventListener("click", () => {
   }
   const paradas = v.dias.reduce((n,d) => n + d.paradas.length, 0);
   if (!confirm(`Voy a importar «${v.nombre}»: ${v.dias.length} días y ${paradas} paradas.\n\n¿Lo añado?`)) return;
-  const todos = leerTodos(); todos.push(v); guardarTodos(todos);
+  const todos = leerTodos(); todos.push(v);
+  if (!guardarTodos(todos)){
+    alert("No se pudo importar en este móvil. No se ha enviado a la nube.");
+    return;
+  }
   if (typeof SYNC !== "undefined") SYNC.subir(v).catch(()=>{});
   location.href = "?id=" + v.id;
 });
 
-document.getElementById("eliminar").addEventListener("click", async () => {
+document.getElementById("eliminar").addEventListener("click", async e => {
   if (!confirm("¿Eliminar este viaje del móvil? No se puede deshacer.")) return;
   // Se borra primero en el móvil: eso manda y es inmediato. Lo de la nube
   // puede tardar, y si no hay cobertura queda apuntado para más tarde.
-  guardarTodos(leerTodos().filter(v => v.id !== viaje.id));
+  if (!guardarTodos(leerTodos().filter(v => v.id !== viaje.id))){
+    alert("No se pudo eliminar en este móvil. El viaje sigue guardado y no se ha borrado de la nube.");
+    return;
+  }
   pendiente = false;                       // ya no hay nada que avisar al salir
   await trabajando(e.target, "Eliminando…", async () => {
     if (typeof SYNC !== "undefined") await conTope(SYNC.borrar(viaje.id), 8000, null);

@@ -1,5 +1,47 @@
 # Cómo se usa
 
+## Entrega vigente · v111
+
+La portada tiene una panorámica de montaña y tres accesos: **Crear un viaje**,
+**Por viajar** (futuros, en curso y sin fecha) y **Viajes pasados** (terminados).
+Oscuro es la opción inicial si no habías guardado otra preferencia; puedes
+seguir eligiendo claro o automático. La foto queda guardada sin conexión.
+
+Para recibir esta entrega publicada, abre la portada y pulsa **Buscar
+actualización** o el aviso de versión nueva. Los apartados siguientes de
+preparación en dev conservan la historia previa a esta entrega.
+
+## Portada preparada en dev · 11/12/2026
+
+«Crear un viaje» aparece primero y después los viajes guardados, conservando
+sus fechas y estados. En cada viaje propio hay un botón **Eliminar** separado
+del enlace de apertura. Pide confirmar el nombre; **Cancelar** conserva el viaje.
+Las dos fichas incorporadas no ofrecen borrado desde la portada.
+
+Al confirmar, primero debe poder guardarse el borrado en este móvil. Después se
+envía a la nube: el aviso distingue confirmación de servidor o borrado pendiente.
+Las fotos y el diario no se eliminan con esta acción. Este cambio sigue local;
+todavía no aparece en la portada pública v106.
+
+## Cambios locales preparados · 11/12/2026
+
+Pendientes de publicación: actualizar una parte de la app conserva las copias
+sin cobertura de las demás. Si el móvil no deja guardar, importar o eliminar
+se detiene con un aviso antes de cambiar nada en la nube.
+Estas correcciones están en `dev`; aún no están disponibles en la web pública.
+
+También queda preparado un detalle más preciso para viajar sin cobertura:
+comprueba las páginas y el código de la app, enumera los itinerarios propios
+guardados y distingue si están preparados el visor y el editor. Fotos,
+documentos y mapas se explican aparte: abrir la portada no descarga todo.
+
+El circuito compartido actual usa la web y Supabase; el NAS no tiene que estar
+encendido para releer un viaje ya guardado en el teléfono. En cada iPhone hay
+que entrar en VIAJES con la cuenta existente de Gastos compartidos y abrir el
+viaje en el mismo navegador o icono que se usará después. El estado de una app
+instalada no se deduce del estado de Safari. La comprobación física con ambos
+iPhone y la recuperación de sesión siguen pendientes.
+
 Guía corta para Dani y Pilar. No hace falta saber nada de programación.
 
 ---

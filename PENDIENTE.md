@@ -1,5 +1,35 @@
 # Lo que falta
 
+## Portada · cambio local posterior
+
+Crear primero, borrado confirmado solo para viajes propios y protección de
+fichas fijas: implementado localmente, sin publicar. Ver
+[PORTADA_2026-12-11.md](PORTADA_2026-12-11.md) para vista previa y comprobaciones.
+
+## Revisión actual · 11/12/2026
+
+Ver [REVISION_2026-12-11.md](REVISION_2026-12-11.md) para evidencia y límites.
+Balance de producto y ensayos sin servidor:
+[BALANCE_VIAJES_2026-12-11.md](BALANCE_VIAJES_2026-12-11.md).
+Se han reproducido en aislamiento tres defectos y corregido localmente en dev: los
+service workers eliminan cachés de otras apps; eliminar en el editor usa `e`
+sin declararla; importar continúa aunque no se haya podido guardar localmente.
+También se propone asegurar la cola del diario, comprobar el ámbito real de
+acceso a datos y facilitar importaciones con vista previa y sin duplicados.
+La suite inicial pasó sus 615 comprobaciones. Con las 14 regresiones añadidas,
+la suite completa del código corregido pasa sus 629 comprobaciones. No se han publicado
+correcciones; los viajes personales quedan fuera
+del repositorio público. Las estimaciones históricas de precio/esfuerzo de este
+documento no han sido verificadas y no deben tomarse como presupuesto vigente.
+
+Segunda actuación: indicador offline mejorado localmente, separando las páginas
+y dependencias de la app de los datos reales del viaje; 13 regresiones nuevas y
+reapertura/edición/exportación con un viaje ficticio y servidor detenido.
+Se comprobó la recuperación al restaurarlo, sin sincronización real de cuenta.
+Pendientes: recuperar la sesión existente de los dos iPhone, verificar el ámbito
+compartido, cola persistente del diario, edición completa de alojamiento/horarios,
+próximo viaje e importación con vista previa y detección de duplicados.
+
 Ordenado por lo que más cambia las cosas, no por lo que más cuesta.
 
 ---
@@ -556,3 +586,38 @@ el nombre del viaje dentro del motor, ese trozo no era común.
 - **No hacerlo con alguien usando la app en carretera.** Trabaja en `dev` y
   mezcla a `main` cuando `probar` y `comparar` estén los dos en verde.
 - **No mover cinco bloques y luego comparar.** Uno cada vez.
+
+
+### Resultado del indicador offline y recuperación · 11/12/2026
+
+El balance posterior registra 642 comprobaciones únicas correctas por bloques.
+La ejecución larga fue terminada externamente (143); se completaron los bloques
+pendientes con las funciones originales, sin acelerar los relojes. Antes de
+publicar queda recoger el cierre de la suite monolítica en un entorno adecuado.
+El viaje ficticio se reabrió en una pestaña nueva con el servidor de ensayo
+parado, se editó/guardó/exportó y conservó la edición al restaurarlo.
+Argos informó de acceso recuperado a la cuenta existente en su navegador;
+privacidad del grupo y sincronización en los dos iPhone siguen sin verificar.
+No se han subido datos personales por esa sesión ni se han cambiado permisos.
+
+
+### Resultado de portada · posterior al balance
+
+Portada local v109/cache portada-v21: Crear primero y borrado propio confirmado.
+15 regresiones específicas y ensayo real con datos ficticios. Cobertura general:
+657 comprobaciones únicas correctas por bloques; la ejecución monolítica sigue
+pendiente de cierre en un entorno que permita su duración. No publicado ni
+integrado en main. La vista previa se ejecuta manualmente en este ordenador.
+
+
+## Entrega autorizada · portada v111
+
+Crear, Por viajar y Viajes pasados, foto panorámica local (WebP, unos56KB),
+oscuro inicial respetando preferencias y borrado confirmado de propios.
+`node tests/probar.js` termina código0 con670 comprobaciones. El runner ejecuta
+las mismas pruebas en tres procesos aislados paralelos, sin alterar sus relojes
+ni aserciones; resuelve la interrupción de las ejecuciones largas de esta sesión.
+La autorización de publicación es expresa. Integración por PR dev→main; se
+comprueba el build y la web antes de darla por publicada. Datos y subida de
+viajes personales quedan fuera de esta entrega. Los estados de fase anteriores
+son históricos; ver ENTREGA_2026-12-11.md.

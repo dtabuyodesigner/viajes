@@ -92,6 +92,28 @@ main{padding:14px 22px calc(40px + env(safe-area-inset-bottom));max-width:640px;
   border:1px solid var(--linea);color:var(--marca);font-size:20px;display:grid;place-items:center}
 .crear b{display:block;font-size:15.5px}
 .crear small{display:block;font-size:12.5px;color:var(--tinta-dim);margin-top:2px}
+ .filtros-viajes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:22px}
+.filtro-viajes{min-height:54px;padding:12px 8px;border:1px solid var(--linea);border-radius:14px;
+  background:var(--fondo-2);color:var(--tinta);font:inherit;font-size:14px;font-weight:600;cursor:pointer}
+.filtro-viajes[aria-pressed="true"]{border:2px solid var(--marca);color:var(--marca)}
+.titulo-lista{font-size:20px;margin:0 0 14px}
+.viaje-propio{margin-bottom:18px}
+.viaje-propio .viaje{margin-bottom:6px}
+.borrar-propio{min-height:44px;padding:8px 14px;border:1px solid var(--rojo-txt);
+  border-radius:12px;background:transparent;color:var(--rojo-txt);font:inherit;cursor:pointer}
+.aviso-portada{margin:0 0 14px;color:var(--tinta);font-size:14px;overflow-wrap:anywhere}
+.aviso-portada:empty{display:none}
+.confirmar-borrado[hidden]{display:none}
+.confirmar-borrado{position:fixed;inset:0;z-index:100;display:grid;place-items:center;
+  padding:18px;background:rgba(0,0,0,.65);overflow:auto}
+.confirmar-caja{width:100%;max-width:440px;box-sizing:border-box;padding:22px;
+  border:1px solid var(--linea);border-radius:18px;background:var(--fondo);color:var(--tinta);
+  overflow-wrap:anywhere;max-height:calc(100dvh - 36px);overflow:auto}
+.confirmar-caja h2{margin:0;font-size:23px}
+.confirmar-acciones{display:flex;flex-wrap:wrap;gap:10px}
+.confirmar-acciones button{flex:1 1 140px;margin:0;min-height:48px}
+.confirmar-acciones .borrar{background:var(--rojo-txt);color:var(--fondo);border:2px solid currentColor}
+#error-borrado{color:var(--rojo-txt)}
 .lnk{position:relative;background:none;border:0;padding:0;font:inherit;
   color:var(--marca);cursor:pointer;text-decoration:underline;text-underline-offset:3px}
 .lnk::after{content:"";position:absolute;inset:-12px -8px}
@@ -127,6 +149,17 @@ body.claro{--fondo:#F4F6F7;--fondo-2:#FFFFFF;--fondo-3:#EEF1F2;
 
 /* Selector de color, arriba a la derecha */
 header{position:relative}
+.cabecera-viajes{--foto-tinta:#F6FAFB;isolation:isolate;overflow:hidden;
+  width:calc(100% - 44px);max-width:596px;min-height:250px;margin:18px auto 0;
+  padding:78px 22px 24px;border-radius:22px;display:flex;flex-direction:column;justify-content:flex-end;
+  color:var(--foto-tinta);background:var(--fondo-2)}
+.foto-portada{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;z-index:-2}
+.cabecera-viajes::after{content:"";position:absolute;inset:0;z-index:-1;
+  background:linear-gradient(180deg,rgba(5,15,20,.12),rgba(5,15,20,.78))}
+.cabecera-viajes .eyebrow{color:var(--foto-tinta)}
+.cabecera-viajes .tema-mini{color:var(--foto-tinta);background:rgba(5,15,20,.45)}
+@media (min-width:600px){.cabecera-viajes{min-height:300px}.cabecera-viajes h1{font-size:42px}}
+
 .tema-mini{position:absolute;top:calc(12px + env(safe-area-inset-top));right:18px;
   display:flex;gap:2px;padding:2px;border-radius:999px;z-index:2}
 .tm{position:relative;width:30px;height:30px;border-radius:50%;border:0;
@@ -148,19 +181,45 @@ header{position:relative}
 </style>
 </head>
 <body>
-<header>
+<header class="cabecera-viajes">
+  <img class="foto-portada" src="img/portada-viajes.webp" alt="" aria-hidden="true" decoding="async" fetchpriority="high">
   <div id="tema-zona"></div>
   <p class="eyebrow" id="saludo">Viajes</p>
   <h1>¿A dónde<br>vamos?</h1>
 </header>
-<main><div id="lista"></div><div id="pie"></div></main>
+<main>
+  <a class="crear" href="crear/">
+    <span class="mas">+</span>
+    <span><b>Crear un viaje</b><small>Días, paradas y navegación, montado por ti</small></span>
+  </a>
+  <div class="filtros-viajes" role="group" aria-label="Ver viajes guardados">
+    <button type="button" class="filtro-viajes" id="ver-por-viajar" aria-pressed="true">Por viajar</button>
+    <button type="button" class="filtro-viajes" id="ver-pasados" aria-pressed="false">Viajes pasados</button>
+  </div>
+  <h2 class="titulo-lista" id="titulo-lista">Por viajar</h2>
+  <p id="aviso-portada" class="aviso-portada" role="status" aria-live="polite"></p>
+  <div id="lista"></div><div id="pie"></div>
+</main>
+<div id="confirmar-borrado" class="confirmar-borrado" role="dialog" aria-modal="true"
+     aria-labelledby="titulo-borrado" aria-describedby="texto-borrado" hidden>
+  <div class="confirmar-caja">
+    <h2 id="titulo-borrado">Eliminar viaje</h2>
+    <p id="texto-borrado"></p>
+    <p>Se quitará de este móvil. Si está compartido, el borrado se enviará a la nube cuando sea posible. Las fotos y el diario no se borran con esta acción.</p>
+    <p id="error-borrado" role="alert"></p>
+    <div class="confirmar-acciones">
+      <button class="btn-act ligero" id="cancelar-borrado" type="button">Cancelar</button>
+      <button class="btn-act borrar" id="aceptar-borrado" type="button">Eliminar viaje</button>
+    </div>
+  </div>
+</div>
 
 <script src="sync.js"></script>
 <script>
 
 /* ---- Modo de color, compartido por todas las apps ---- */
 const TEMA = {
-  get valor(){ try { return localStorage.getItem("tema_viajes") || "auto"; } catch { return "auto"; } },
+  get valor(){ try { return localStorage.getItem("tema_viajes") || "oscuro"; } catch { return "oscuro"; } },
   set valor(v){ try { localStorage.setItem("tema_viajes", v); } catch {}; this.aplica(); },
   pintaMini(){
     const z = document.getElementById("tema-zona");
@@ -216,7 +275,7 @@ const VIAJES = [
         <path d="M250 104h60l-40-13h62"/></g></svg>` }
 ];
 
-const VERSION = "v106 · 25/08 12:40";
+const VERSION = "v111 · 11/12/2026";
 const MESES = ["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic"];
 const hoy = (() => { const n = new Date();
   return `${n.getFullYear()}-${String(n.getMonth()+1).padStart(2,"0")}-${String(n.getDate()).padStart(2,"0")}`; })();
@@ -243,7 +302,7 @@ function propios(){
   try { return (JSON.parse(localStorage.getItem("viajes_propios")) || [])
     .filter(v => v && !conAppPropia.has(v.id))
     .map(v => ({
-    id:v.id, n:v.nombre, ruta:`viaje/?id=${v.id}`, desde:v.desde||"", hasta:v.hasta||"",
+    id:v.id, n:v.nombre, ruta:`viaje/?id=${encodeURIComponent(v.id)}`, desde:v.desde||"", hasta:v.hasta||"",
     acento:"#5BC8B4", propio:true, ndias:(v.dias||[]).length,
     art:`<svg viewBox="0 0 400 104" preserveAspectRatio="xMidYMid slice">
       <rect width="400" height="104" fill="#101C22"/>
@@ -257,33 +316,108 @@ function propios(){
 }
 
 let TODOS = VIAJES.concat(propios());
+let filtroPortada = "pendientes";
 
 function pintaLista(){
-  document.getElementById("lista").innerHTML = TODOS.map(v => {
+  const pasados = filtroPortada === "pasados";
+  document.getElementById("ver-por-viajar").setAttribute("aria-pressed", String(!pasados));
+  document.getElementById("ver-pasados").setAttribute("aria-pressed", String(pasados));
+  document.getElementById("titulo-lista").textContent = pasados ? "Viajes pasados" : "Por viajar";
+  const visibles = TODOS.filter(v => (estado(v)[0] === "hecho") === pasados);
+  document.getElementById("lista").innerHTML = visibles.map(v => {
     const [cls, txt] = estado(v);
     const txt2 = v.propio && !v.desde
       ? `${v.ndias} día${v.ndias === 1 ? "" : "s"} · sin fechas` : txt;
-    return `<a class="viaje ${cls}" href="${v.ruta}" style="--acento:${v.acento}">
-      ${v.img ? `<img class="art" src="${v.img}" alt="${v.n}" loading="lazy">` : `<span class="art">${v.art}</span>`}
+    const tarjeta = `<a class="viaje ${cls}" href="${escapaTexto(v.ruta)}" style="--acento:${v.acento}">
+      ${v.img ? `<img class="art" src="${v.img}" alt="${escapaTexto(v.n)}" loading="lazy">` : `<span class="art">${v.art}</span>`}
       <span class="cuerpo">
-        <h2>${v.n}</h2>
+        <h2>${escapaTexto(v.n)}</h2>
         <p class="fechas">${textoFechas(v)}</p>
         <span class="estado"><span class="punto"></span>${txt2}</span>
         <span class="flecha">→</span>
       </span>
     </a>`;
-  }).join("");
+    return v.propio ? `<div class="viaje-propio">${tarjeta}<button type="button"
+      class="borrar-propio" data-borrar="${escapaTexto(v.id)}"
+      aria-label="Eliminar ${escapaTexto(v.n)}">Eliminar</button></div>` : tarjeta;
+  }).join("") || `<p class="nota">${pasados ? "Todavía no hay viajes pasados." : "No hay viajes por viajar. Usa Crear un viaje para preparar el siguiente."}</p>`;
+  document.querySelectorAll("[data-borrar]").forEach(b =>
+    b.addEventListener("click", () => pideBorrarPropio(b.dataset.borrar, b)));
 
   const enCurso = TODOS.find(v => estado(v)[0] === "curso");
   document.getElementById("saludo").textContent = enCurso ? "Viaje en curso" : "Viajes";
 }
 
+document.getElementById("ver-por-viajar").addEventListener("click", () => { filtroPortada = "pendientes"; pintaLista(); });
+document.getElementById("ver-pasados").addEventListener("click", () => { filtroPortada = "pasados"; pintaLista(); });
+
+let viajeParaBorrar = null, origenDelBorrado = null, borrandoPropio = false;
+
+function pideBorrarPropio(id, origen){
+  // Las fichas incorporadas no se eliminan por este camino.
+  const v = propios().find(v => v.id === id);
+  if (!v || borrandoPropio) return;
+  viajeParaBorrar = v; origenDelBorrado = origen;
+  document.getElementById("texto-borrado").textContent = `¿Eliminar «${v.n}»?`;
+  document.getElementById("error-borrado").textContent = "";
+  document.getElementById("confirmar-borrado").hidden = false;
+  document.querySelector("main").setAttribute("inert", "");
+  document.querySelector("header").setAttribute("inert", "");
+  document.getElementById("cancelar-borrado").focus();
+}
+function cierraBorradoPropio(){
+  if (borrandoPropio) return;
+  document.getElementById("confirmar-borrado").hidden = true;
+  document.querySelector("main").removeAttribute("inert");
+  document.querySelector("header").removeAttribute("inert");
+  viajeParaBorrar = null;
+  const foco = origenDelBorrado?.isConnected ? origenDelBorrado : document.querySelector("a.crear");
+  foco?.focus();
+}
+document.getElementById("cancelar-borrado").addEventListener("click", cierraBorradoPropio);
+document.getElementById("confirmar-borrado").addEventListener("keydown", e => {
+  if (e.key === "Escape"){ e.preventDefault(); cierraBorradoPropio(); }
+  if (e.key === "Tab"){
+    const botones = [...e.currentTarget.querySelectorAll("button:not(:disabled)")];
+    if (!botones.length){ e.preventDefault(); return; }
+    const primero = botones[0], ultimo = botones[botones.length - 1];
+    if (e.shiftKey && document.activeElement === primero){ e.preventDefault(); ultimo?.focus(); }
+    else if (!e.shiftKey && document.activeElement === ultimo){ e.preventDefault(); primero?.focus(); }
+  }
+});
+document.getElementById("aceptar-borrado").addEventListener("click", async e => {
+  if (!viajeParaBorrar || borrandoPropio) return;
+  const v = viajeParaBorrar;
+  if (!propios().some(x => x.id === v.id)){ cierraBorradoPropio(); return; }
+  borrandoPropio = true;
+  const cancelar = document.getElementById("cancelar-borrado");
+  cancelar.disabled = true;
+  await trabajando(e.target, "Eliminando…", async () => {
+    try {
+      const lista = JSON.parse(localStorage.getItem("viajes_propios"));
+      if (!Array.isArray(lista)) throw new Error("El almacén de viajes no es una lista válida.");
+      localStorage.setItem("viajes_propios", JSON.stringify(lista.filter(x => x?.id !== v.id)));
+    } catch (error){
+      document.getElementById("error-borrado").textContent =
+        `No se pudo guardar el borrado en este móvil: ${error.message || "almacenamiento no disponible"}. No se ha borrado de la nube.`;
+      return;
+    }
+    let confirmado = false;
+    try { confirmado = await conTope(SYNC.borrar(v.id), 8000, false); } catch {}
+    const pendiente = SYNC.borrados().includes(v.id);
+    document.getElementById("aviso-portada").textContent = confirmado
+      ? `«${v.n}» eliminado de este móvil. Borrado confirmado en la nube.`
+      : pendiente ? `«${v.n}» eliminado de este móvil; borrado pendiente en la nube.`
+      : `«${v.n}» eliminado de este móvil. No se pudo guardar el borrado pendiente; podría reaparecer al sincronizar.`;
+    TODOS = VIAJES.concat(propios()); pintaLista();
+    borrandoPropio = false; cierraBorradoPropio();
+    await pintaEstado();
+  }, { fallo:"No se pudo completar el borrado" });
+  borrandoPropio = false; cancelar.disabled = false;
+});
+
 function pintaPie(){
   document.getElementById("pie").innerHTML = `
-    <a class="crear" href="crear/">
-      <span class="mas">+</span>
-      <span><b>Crear un viaje</b><small>Días, paradas y navegación, montado por ti</small></span>
-    </a>
     <div class="mantenimiento">
       <p class="ver">Versión ${VERSION}</p>
       <button class="estado-linea" id="nube" aria-live="polite"
