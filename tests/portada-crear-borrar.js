@@ -14,6 +14,17 @@ module.exports=async function verificar(comprobar,abrir,esperar){
   return {dom,w:dom.window,d:dom.window.document,almacen,escrituras:()=>llamadas};
  }
  let t=await montar();
+ t.w.eval('SYNC.estado = async () => ({ok:false,login:true,txt:"Sin sesión"})');
+ await t.w.pintaEstado(); t.d.getElementById('nube').click();
+ const acceso=t.d.getElementById('est-accion');
+ comprobar('Portada: acceso de cuenta con aspecto de acción principal',acceso?.classList.contains('btn-act') && !acceso.disabled);
+ acceso.click();
+ comprobar('Portada: entrar lleva el foco al correo del formulario',t.d.activeElement?.id==='correo');
+ comprobar('Portada: campos de acceso con etiquetas visibles',t.d.querySelector('label[for="correo"]')?.textContent.includes('Correo') && t.d.querySelector('label[for="clave"]')?.textContent.includes('Contraseña'));
+ t.d.getElementById('correo').value='persona@example.invalid'; acceso.click();
+ comprobar('Portada: volver a pulsar el acceso conserva lo escrito',t.d.getElementById('correo').value==='persona@example.invalid');
+ t.w.ponEstado({ok:false,login:true,txt:'Sin sesión'});
+ comprobar('Portada: refrescar estado no borra el formulario abierto',!!t.d.getElementById('correo'));
  comprobar('Portada: foto local decorativa en la cabecera',t.d.querySelector('header img')?.getAttribute('src')==='img/portada-viajes.webp');
  comprobar('Portada: oscuro inicial sin sobrescribir preferencias',t.w.eval('TEMA.valor')==='oscuro');
  t.w.localStorage.setItem('tema_viajes','claro');t.w.eval('TEMA.aplica()');
@@ -28,7 +39,7 @@ module.exports=async function verificar(comprobar,abrir,esperar){
  comprobar('Portada: Viajes pasados conserva estado Terminado',t.d.querySelector('a.hecho')?.textContent.includes('Terminado') && !t.d.querySelector('a.futuro'));
  comprobar('Portada: las fichas fijas pasadas no tienen borrado',!t.d.querySelector('[data-borrar]'));
  t.d.getElementById('ver-por-viajar').click();
- comprobar('Portada: volver a Por viajar conserva Por planear',t.d.querySelector('a.futuro')?.textContent.includes('Por planear'));
+ comprobar('Portada: volver a Por viajar conserva el estado del viaje propio',t.d.querySelector('a.futuro')?.textContent.includes('Próximamente'));
 
  const botones=t.d.querySelectorAll('[data-borrar]');
  comprobar('Portada: solo el viaje propio ofrece borrar',botones.length===1 && botones[0].dataset.borrar===viaje.id);
@@ -42,7 +53,7 @@ module.exports=async function verificar(comprobar,abrir,esperar){
  comprobar('Portada: cancelar conserva el viaje y cierra',dialogo.hidden && JSON.parse(t.almacen.viajes_propios).length===1 && !t.w.__borrado);
  t.d.querySelector('[data-borrar]').click();t.d.getElementById('aceptar-borrado').click();await esperar(100);
  comprobar('Portada: confirmar quita solo el propio y solicita el borrado seguro',JSON.parse(t.almacen.viajes_propios).length===0 && t.w.__borrado===viaje.id);
- comprobar('Portada: ficha fija futura intacta tras borrar',t.d.querySelectorAll('a.viaje').length===1 && !t.d.querySelector('[data-borrar]'));
+ comprobar('Portada: Asturias occidental no reaparece al borrar el propio',t.d.querySelectorAll('a.viaje').length===0 && !t.d.querySelector('[data-borrar]'));
  t.d.getElementById('ver-pasados').click();
  comprobar('Portada: ficha fija pasada intacta tras borrar',!!t.d.querySelector('a.hecho') && !t.d.querySelector('[data-borrar]'));
  t.d.getElementById('ver-por-viajar').click();

@@ -104,6 +104,9 @@ input::placeholder,textarea::placeholder{color:var(--tinta-dim)}
 .subir{display:block;text-align:center;padding:16px;border:1px dashed var(--linea);
   border-radius:12px;color:var(--acento);font-size:14px;cursor:pointer}
 .foto-zona img{display:block;width:100%;border-radius:12px;margin-bottom:8px}
+.portada-editor .btn{min-height:48px}
+.portada-editor img{display:block;width:100%;max-height:230px;object-fit:cover;border-radius:12px;margin:12px 0}
+#error-foto-portada{color:var(--rojo);overflow-wrap:anywhere}
 .buscador-zona{margin-top:10px}
 .fuentes{display:flex;gap:6px;margin-top:8px}
 .fuente{flex:1;padding:8px 10px;border-radius:10px;border:1px solid var(--linea);
@@ -211,6 +214,17 @@ header{position:relative}
     <span>Punto de partida</span>
     <input type="text" id="salida" placeholder="San Miguel de las Dueñas" autocomplete="off">
   </label>
+
+  <section class="portada-editor" aria-labelledby="titulo-foto-portada">
+    <h2 class="sec" id="titulo-foto-portada">Foto de portada</h2>
+    <p class="nota" id="aviso-foto-portada">Solo aparece en la tarjeta de este viaje. Las fotos de los días se guardan aparte.</p>
+    <div id="foto-portada-editor"></div>
+    <label class="campo" style="margin-top:16px">
+      <span>Crédito de la foto de portada</span>
+      <input type="text" id="foto-portada-credito" maxlength="500" placeholder="Autor y licencia o procedencia" autocomplete="off">
+    </label>
+    <p class="nota" id="error-foto-portada" role="status" aria-live="polite"></p>
+  </section>
 
   <p class="sec">Los días</p>
   <div id="dias"></div>
@@ -565,6 +579,54 @@ function comprimir(archivo, maxLado = 900, calidad = 0.72){
     lector.readAsDataURL(archivo);
   });
 }
+
+function fotoPortadaValida(foto){
+  return typeof foto === "string" && /^data:image\/(?:jpeg|png|webp);base64,[A-Za-z0-9+/]+={0,2}$/.test(foto);
+}
+
+function pintaFotoPortada(){
+  const zona = document.getElementById("foto-portada-editor");
+  zona.innerHTML = `${fotoPortadaValida(viaje.fotoPortada) ? `<img src="${esc(viaje.fotoPortada)}" alt="Foto de portada del viaje">` : ""}
+    <div class="btns">
+      <button class="btn solid" type="button" id="elegir-foto-portada">${viaje.fotoPortada ? "Cambiar foto de portada" : "Elegir foto de portada"}</button>
+      ${viaje.fotoPortada ? '<button class="btn borrar" type="button" id="quitar-foto-portada">Quitar foto de portada</button>' : ""}
+    </div>
+    <input type="file" id="foto-portada-archivo" accept="image/jpeg,image/png,image/webp" aria-label="Archivo de foto de portada" hidden>`;
+  const archivo = document.getElementById("foto-portada-archivo");
+  const elegir = document.getElementById("elegir-foto-portada");
+  const mensaje = document.getElementById("error-foto-portada");
+  const credito = document.getElementById("foto-portada-credito");
+  credito.value = typeof viaje.fotoPortadaCredito === "string" ? viaje.fotoPortadaCredito : "";
+  elegir.addEventListener("click", () => archivo.click());
+  archivo.addEventListener("change", async () => {
+    const foto = archivo.files?.[0];
+    if (!foto) return;
+    mensaje.textContent = "";
+    if (foto.type && !/^image\/(?:jpeg|png|webp)$/.test(foto.type)){
+      mensaje.textContent = "Elige una imagen JPEG, PNG o WebP."; archivo.value = ""; return;
+    }
+    elegir.disabled = true; archivo.disabled = true; elegir.textContent = "Preparando la foto…";
+    try {
+      const datos = await conTope(comprimir(foto), 12000, null);
+      if (!fotoPortadaValida(datos)) throw new Error("No se pudo leer o comprimir la imagen. Prueba con otra foto.");
+      if (datos.length * 0.75 / 1024 > 600) throw new Error("La foto pesa demasiado incluso comprimida. Prueba con otra más pequeña.");
+      viaje.fotoPortada = datos;
+      pintaFotoPortada(); sucio();
+    } catch (error){ mensaje.textContent = error.message || "No se pudo preparar la foto. Prueba con otra imagen."; }
+    finally {
+      elegir.disabled = false; archivo.disabled = false; archivo.value = "";
+      elegir.textContent = viaje.fotoPortada ? "Cambiar foto de portada" : "Elegir foto de portada";
+    }
+  });
+  document.getElementById("quitar-foto-portada")?.addEventListener("click", () => {
+    delete viaje.fotoPortada; delete viaje.fotoPortadaCredito;
+    mensaje.textContent = ""; pintaFotoPortada(); sucio();
+  });
+}
+
+document.getElementById("foto-portada-credito").addEventListener("input", e => {
+  viaje.fotoPortadaCredito = e.target.value; sucio();
+});
 
 function enganchaFotos(){
   document.querySelectorAll("[data-foto]").forEach(inp => {
@@ -1247,6 +1309,7 @@ async function pintaAvisoNubeViejo(){
 }
 TEMA.aplica();
 TEMA.pintaMini();
+pintaFotoPortada();
 pintaDias();
 pintaReservas();
 setTimeout(pintaAvisoNube, 300);

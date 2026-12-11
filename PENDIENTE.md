@@ -631,3 +631,18 @@ mostrando el inventario general. Prueba nueva falla antes y pasa después.
 `node tests/probar.js`: código0,671 comprobaciones. Se prepara la publicación de
 esta corrección; la prueba física en los teléfonos se registra privadamente y
 no se sustituye por pruebas de escritorio.
+
+
+- v113: acceso de cuenta de la portada con aspecto de acción principal, foco en
+  correo y campos etiquetados. Se conserva el formulario si se repinta el estado
+  o se vuelve a tocar el acceso. Cinco regresiones observadas fallar antes del
+  cambio y pasar después; comprobación física de recepción/offline por dispositivo
+  sigue siendo necesaria.
+
+- v113: Asturias occidental retirada de portada conservando originales; fichas
+  fijas con «Quitar de la portada» de alcance local y viajes propios con
+  «Eliminar» sincronizado. Primera foto del itinerario en la tarjeta.
+
+- v113: arranque de cinco apps desde la copia de su versión; red con tope de4s
+  cuando falta archivo, sin HTML como respuesta a JavaScript. Repetir apertura
+  física en frío sin red después de descargar actualización e itinerario.

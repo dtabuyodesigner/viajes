@@ -227,7 +227,7 @@ async function nubeAguanta(){
     const estado = d.getElementById("nube")?.textContent || "";
     comprobar(`${caso}: la portada resuelve el estado`,
               estado.length > 0 && !estado.startsWith("comprobando"), estado);
-    comprobar(`${caso}: la lista sigue usable`, d.querySelectorAll(".viaje").length >= 2 && !!d.querySelector('a[href="viaje/?id=x"]'));
+    comprobar(`${caso}: la lista sigue usable`, d.querySelectorAll(".viaje").length === 1 && !!d.querySelector('a[href="viaje/?id=x"]'));
   }
 }
 
@@ -3338,7 +3338,7 @@ async function laPortadaYElEditor(){
     // Lo que no puede desaparecer de la portada
     const debe = [["#nube", "centro de estado"], ["#btn-copia", "descargar copia"],
                   ["#btn-restaurar", "restaurar copia"], [".crear", "crear un viaje"],
-                  ["#btn-actualizar", "buscar actualización"], [".viaje", "tarjetas de viaje"]];
+                  ["#btn-actualizar", "buscar actualización"], ["#lista", "lista de viajes"]];
     const faltan = debe.filter(([s]) => !d.querySelector(s)).map(([, q]) => q);
     comprobar("portada: el estado y la copia siguen a la vista, sin menús",
               faltan.length === 0, "faltan: " + faltan.join(", "));
@@ -3535,6 +3535,9 @@ async function laPortadaYElEditor(){
   await require("./regresiones-editor-cache.js")(comprobar);
   await require("./offline-inventario.js")(comprobar, abrir, esperar, cachesDeMentira, TODAS_GUARDADAS);
   await require("./portada-crear-borrar.js")(comprobar, abrir, esperar);
+  await require("./portada-fijas.js")(comprobar, abrir, esperar);
+  await require("./editor-foto-portada.js")(comprobar, abrir, esperar);
+  await require("./sw-arranque.js")(comprobar);
 
   }
   console.log("RESULTADO_BLOQUE " + JSON.stringify({ bloque, pruebas, fallos }));
