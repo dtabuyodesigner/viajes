@@ -6,34 +6,39 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Viajes">
-<meta name="theme-color" content="#12181C">
+<meta name="theme-color" content="#0B314D">
 <title>Viajes</title>
 <link rel="manifest" href="manifest.json">
-<link rel="apple-touch-icon" href="img/icono-viajes-192.png">
+<link rel="apple-touch-icon" href="img/icono-viajes-180.png" sizes="180x180">
 <style>
 :root{
-  --fondo:#12181C; --fondo-2:#1C252A; --tinta:#EDF1F3; --tinta-dim:#93A3AA;
-  --linea:rgba(237,241,243,.12);
+  --fondo:#0B314D; --fondo-2:#103C58; --tinta:#F4FBFF; --tinta-dim:#BED9E8;
+  --linea:rgba(190,225,242,.28);
+  --crear-fondo:#FFD166;--crear-tinta:#102E43;--crear-secundaria:#344A54;
+  --activo-fondo:#67E5D7;--activo-tinta:#073B43;--titulo-foto:#F4FBFF;
   /* El rojo de los mensajes de error cambia con el tema: el de fondo
      oscuro sobre fondo claro daba 2,4 de contraste y no se leía al sol. */
-  --rojo-txt:#E08A72;
+  --rojo-txt:#FFD0C3;
   /* El verde de «todo bien» tenía 1,87 de contraste sobre fondo claro:
      el estado que más se mira era el que peor se leía al sol. */
-  --ok-txt:#5BC8B4;
-  --aviso-txt:#E0B25A;
+  --ok-txt:#8EF0D2;
+  --aviso-txt:#FFDA7A;
   /* El acento de la portada. Escrito a mano daba 1,87 sobre fondo
      claro: el mismo fallo que ya se corrigió en --ok-txt. Se llama
      --marca y no --acento porque ese ya lo usa cada tarjeta de viaje
      con el color del suyo. */
-  --marca:#5BC8B4;
+  --marca:#67E5D7;
   --soca:#4FC3B8;   /* Eslovenia */
   --prau:#7FB069;   /* Asturias */
   --mono:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,monospace;
   --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",sans-serif;
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{margin:0;background:var(--fondo);color:var(--tinta);font-family:var(--sans);
+body{margin:0;position:relative;isolation:isolate;background:var(--fondo);color:var(--tinta);font-family:var(--sans);
   line-height:1.5;-webkit-font-smoothing:antialiased;min-height:100vh}
+/* Paisaje de toda la portada, guardado localmente; sin paralaje ni animación. */
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:linear-gradient(180deg,rgba(5,35,55,.48),rgba(5,35,55,.34) 48%,rgba(5,35,55,.64))}
 header{padding:calc(34px + env(safe-area-inset-top)) 22px 10px;max-width:640px;margin:0 auto}
 .eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.24em;text-transform:uppercase;
   color:var(--tinta-dim);margin:0 0 6px}
@@ -41,30 +46,30 @@ header{padding:calc(34px + env(safe-area-inset-top)) 22px 10px;max-width:640px;m
    dónde estabas. Mismo anillo que las tres apps de viaje. */
 :focus-visible{outline:3px solid var(--aviso-txt);outline-offset:3px}
 h1{font-size:34px;line-height:1.08;letter-spacing:-.03em;font-weight:800;margin:0}
-main{padding:14px 22px calc(40px + env(safe-area-inset-bottom));max-width:640px;margin:0 auto}
+main{padding:18px 22px calc(40px + env(safe-area-inset-bottom));max-width:640px;margin:0 auto}
 
 .viaje{display:block;position:relative;overflow:hidden;text-decoration:none;color:inherit;
   background:var(--fondo-2);border:1px solid var(--linea);border-radius:18px;
   padding:0;margin:0 0 14px}
 .viaje .art{display:block;width:100%;height:150px;object-fit:cover;background:#0E2A28}
-.viaje .cuerpo{padding:15px 17px 17px}
+.viaje .cuerpo{display:block;padding:18px 19px 20px}
 .viaje h2{margin:0;font-size:21px;letter-spacing:-.02em}
 .viaje .fechas{font-family:var(--mono);font-size:12px;letter-spacing:.05em;
   color:var(--tinta-dim);margin:5px 0 0}
 .viaje .estado{display:inline-flex;align-items:center;gap:7px;margin-top:11px;
   font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase}
 .punto{width:7px;height:7px;border-radius:50%;background:currentColor}
-.viaje.curso .estado{color:var(--acento)}
+.viaje.curso .estado{color:var(--marca)}
 .viaje.futuro .estado,.viaje.hecho .estado{color:var(--tinta-dim)}
-.viaje.hecho{opacity:.62}
-.viaje .flecha{position:absolute;right:17px;bottom:17px;font-size:20px;color:var(--acento)}
+.viaje.hecho{opacity:1}
+.viaje .flecha{position:absolute;right:17px;bottom:17px;font-size:20px;color:var(--marca)}
 .nota{font-size:13.5px;color:var(--tinta-dim);line-height:1.6;margin:22px 2px 0}
-.mantenimiento{margin:34px 0 0;padding:18px;border:1px solid var(--linea);border-radius:16px;
+.mantenimiento{margin:34px 0 0;padding:18px;border:1px solid var(--linea);border-radius:18px;
   background:var(--fondo-2)}
 .ver{font-family:var(--mono);font-size:11px;letter-spacing:.14em;color:var(--tinta-dim);margin:0 0 11px}
 .btn-act{display:flex;align-items:center;justify-content:center;width:100%;
   min-height:48px;padding:12px 16px;border-radius:999px;border:0;
-  background:var(--tinta);color:var(--fondo);
+  background:var(--activo-fondo);color:var(--activo-tinta);
   font-family:var(--sans);font-size:15px;font-weight:700;cursor:pointer}
 .btn-act.ligero{background:transparent;color:var(--tinta);border:1px solid var(--linea);
   font-weight:600;margin-top:8px}
@@ -87,23 +92,25 @@ main{padding:14px 22px calc(40px + env(safe-area-inset-bottom));max-width:640px;
 .op small{display:block;font-size:11px;color:var(--tinta-dim);margin-top:2px;line-height:1.3}
 .op.on{border-color:var(--marca);background:rgba(91,200,180,.12)}
 .op.on b{color:var(--marca)}
-.crear{display:flex;align-items:center;gap:13px;padding:16px;margin:0 0 14px;
-  border:1px dashed var(--linea);border-radius:18px;color:inherit;text-decoration:none}
-.crear .mas{flex:0 0 auto;width:34px;height:34px;border-radius:50%;background:var(--fondo-2);
-  border:1px solid var(--linea);color:var(--marca);font-size:20px;display:grid;place-items:center}
-.crear b{display:block;font-size:15.5px}
-.crear small{display:block;font-size:12.5px;color:var(--tinta-dim);margin-top:2px}
+.crear{display:flex;align-items:center;gap:14px;padding:18px;margin:0 0 16px;
+  border:1px solid var(--crear-fondo);border-radius:18px;background:var(--crear-fondo);color:var(--crear-tinta);text-decoration:none}
+.crear .mas{flex:0 0 auto;width:40px;height:40px;border-radius:50%;background:var(--crear-tinta);
+  color:var(--crear-fondo);font-size:26px;display:grid;place-items:center}
+.crear b{display:block;font-size:17px}
+.crear small{display:block;font-size:13px;color:var(--crear-secundaria);margin-top:3px}
  .filtros-viajes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:22px}
 .filtro-viajes{min-height:54px;padding:12px 8px;border:1px solid var(--linea);border-radius:14px;
   background:var(--fondo-2);color:var(--tinta);font:inherit;font-size:14px;font-weight:600;cursor:pointer}
-.filtro-viajes[aria-pressed="true"]{border:2px solid var(--marca);color:var(--marca)}
-.titulo-lista{font-size:20px;margin:0 0 14px}
+.filtro-viajes[aria-pressed="true"]{border:2px solid var(--activo-fondo);background:var(--activo-fondo);color:var(--activo-tinta)}
+.titulo-lista{font-size:22px;margin:0 0 14px;color:var(--titulo-foto)}
 .viaje-propio{margin-bottom:18px}
 .viaje-propio .viaje{margin-bottom:6px}
 .borrar-propio{min-height:44px;padding:8px 14px;border:1px solid var(--rojo-txt);
-  border-radius:12px;background:transparent;color:var(--rojo-txt);font:inherit;cursor:pointer}
+  border-radius:12px;background:var(--fondo-2);color:var(--rojo-txt);font:inherit;cursor:pointer}
 .aviso-portada{margin:0 0 14px;color:var(--tinta);font-size:14px;overflow-wrap:anywhere}
+.aviso-portada:not(:empty){background:var(--fondo-2);border-radius:12px;padding:12px}
 .aviso-portada:empty{display:none}
+#lista > .nota,main > .nota,#pie > .nota{background:var(--fondo-2);padding:14px;border-radius:14px}
 .confirmar-borrado[hidden]{display:none}
 .confirmar-borrado{position:fixed;inset:0;z-index:100;display:grid;place-items:center;
   padding:18px;background:rgba(0,0,0,.65);overflow:auto}
@@ -140,27 +147,28 @@ main{padding:14px 22px calc(40px + env(safe-area-inset-bottom));max-width:640px;
 .est-detalle .v{text-align:right}
 
 /* ── Modo claro: se activa con la clase, o solo si el sistema está en claro ── */
-body.claro{--fondo:#F4F6F7;--fondo-2:#FFFFFF;--fondo-3:#EEF1F2;
-  --tinta:#111A1F;--tinta-dim:#4E626C;--linea:rgba(17,26,31,.15);
+body.claro{--fondo:#E8F4F8;--fondo-2:#F5FBFF;--fondo-3:#E4F0F6;
+  --tinta:#0B314D;--tinta-dim:#426174;--linea:rgba(11,49,77,.24);
   --rojo-txt:#A93226;--ok-txt:#0F6B5C;--aviso-txt:#7A5510;--marca:#0F7A69;}
 @media (prefers-color-scheme: light){
-  body.auto{--fondo:#F4F6F7;--fondo-2:#FFFFFF;--fondo-3:#EEF1F2;
-  --tinta:#111A1F;--tinta-dim:#4E626C;--linea:rgba(17,26,31,.15);
+  body.auto{--fondo:#E8F4F8;--fondo-2:#F5FBFF;--fondo-3:#E4F0F6;
+  --tinta:#0B314D;--tinta-dim:#426174;--linea:rgba(11,49,77,.24);
   --rojo-txt:#A93226;--ok-txt:#0F6B5C;--aviso-txt:#7A5510;--marca:#0F7A69;}
 }
 
-/* Selector de color, arriba a la derecha */
-header{position:relative}
-.cabecera-viajes{--foto-tinta:#F6FAFB;isolation:isolate;overflow:hidden;
-  width:calc(100% - 44px);max-width:596px;min-height:250px;margin:18px auto 0;
-  padding:78px 22px 24px;border-radius:22px;display:flex;flex-direction:column;justify-content:flex-end;
-  color:var(--foto-tinta);background:var(--fondo-2)}
-.foto-portada{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;z-index:-2}
-.cabecera-viajes::after{content:"";position:absolute;inset:0;z-index:-1;
-  background:linear-gradient(180deg,rgba(5,15,20,.12),rgba(5,15,20,.78))}
-.cabecera-viajes .eyebrow{color:var(--foto-tinta)}
-.cabecera-viajes .tema-mini{color:var(--foto-tinta);background:rgba(5,15,20,.45)}
-@media (min-width:600px){.cabecera-viajes{min-height:300px}.cabecera-viajes h1{font-size:42px}}
+/* La cabecera comparte el paisaje del conjunto; los paneles protegen la lectura. */
+.cabecera-viajes{--foto-tinta:#F4FBFF;position:relative;
+  width:100%;max-width:640px;min-height:248px;margin:0 auto;
+  padding:88px 24px 24px;display:flex;flex-direction:column;justify-content:flex-end;
+  color:var(--foto-tinta);background:transparent}
+.cabecera-viajes h1{font-size:46px;line-height:1.02;letter-spacing:-.045em;
+  text-shadow:0 2px 18px rgba(2,27,42,.35)}
+.cabecera-viajes .eyebrow{font-family:var(--sans);font-size:15px;font-weight:700;
+  letter-spacing:.03em;text-transform:none;color:var(--foto-tinta);margin-bottom:10px}
+.foto-portada{position:fixed;inset:0;width:100%;height:100vh;height:100lvh;object-fit:cover;
+  object-position:64% center;z-index:-2;pointer-events:none;filter:saturate(1.18)}
+.cabecera-viajes .tema-mini{color:var(--foto-tinta);background:rgba(5,35,55,.86)}
+@media (min-width:600px){.cabecera-viajes{min-height:292px}.cabecera-viajes h1{font-size:54px}}
 
 .tema-mini{position:absolute;top:calc(12px + env(safe-area-inset-top));right:18px;
   display:flex;gap:2px;padding:2px;border-radius:999px;z-index:2}
@@ -183,8 +191,8 @@ header{position:relative}
 </style>
 </head>
 <body>
-<header class="cabecera-viajes">
   <img class="foto-portada" src="img/portada-viajes.webp" alt="" aria-hidden="true" decoding="async" fetchpriority="high">
+<header class="cabecera-viajes">
   <div id="tema-zona"></div>
   <p class="eyebrow" id="saludo">Viajes</p>
   <h1>¿A dónde<br>vamos?</h1>
@@ -240,7 +248,7 @@ const TEMA = {
     if (!m.dataset.oscuro) m.dataset.oscuro = oscuro;
     const claroDeVerdad = v === "claro" ||
       (v === "auto" && window.matchMedia && matchMedia("(prefers-color-scheme: light)").matches);
-    m.setAttribute("content", claroDeVerdad ? "#F4F6F7" : m.dataset.oscuro);
+    m.setAttribute("content", claroDeVerdad ? "#E8F4F8" : m.dataset.oscuro);
   },
   mini(){
     const v = this.valor;
@@ -277,7 +285,7 @@ const VIAJES = [
         <path d="M250 104h60l-40-13h62"/></g></svg>` }
 ];
 
-const VERSION = "v114 · 11/12/2026";
+const VERSION = "v115 · 12/12/2026";
 let preparandoSinCobertura = false;
 const MESES = ["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic"];
 const hoy = (() => { const n = new Date();

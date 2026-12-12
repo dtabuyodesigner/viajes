@@ -1,0 +1,23 @@
+{
+  "fase": "frio",
+  "pruebas": [
+    {
+      "nombre": "Arranque en proceso nuevo con servidor detenido",
+      "ok": true
+    },
+    {
+      "nombre": "Icono Apple180 servido sin servidor",
+      "ok": true
+    },
+    {
+      "nombre": "Viaje ficticio releído sin servidor",
+      "ok": true
+    },
+    {
+      "nombre": "Sin excepciones de JavaScript",
+      "ok": true,
+      "detalle": []
+    }
+  ],
+  "errores": []
+}

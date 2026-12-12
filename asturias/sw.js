@@ -2,8 +2,8 @@
    Abre primero la copia instalada; las actualizaciones llegan con un SW nuevo.
    Sin red: sirve lo último que se guardó en el móvil. */
 
-const CACHE = "asturias26-v27";
-const ARCHIVOS = ["../manifest.json", "../img/icono-viajes-192.png", "../img/icono-viajes-512.png", "../img/portada-viajes.webp", "./", "./index.html", "./datos.js", "../sync.js", "../assets/app.js"];
+const CACHE = "asturias26-v28";
+const ARCHIVOS = ["../img/icono-viajes-180.png", "../manifest.json", "../img/icono-viajes-192.png", "../img/icono-viajes-512.png", "../img/portada-viajes.webp", "./", "./index.html", "./datos.js", "../sync.js", "../assets/app.js"];
 
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(ARCHIVOS)).then(() => self.skipWaiting()));

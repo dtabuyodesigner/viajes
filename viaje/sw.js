@@ -1,7 +1,7 @@
 /* Visor de viajes propios — funcionamiento sin cobertura */
 
-const CACHE = "generico-v22";
-const ARCHIVOS = ["../manifest.json", "../img/icono-viajes-192.png", "../img/icono-viajes-512.png", "../img/portada-viajes.webp", "./", "./index.html", "../sync.js", "../assets/app.js"];
+const CACHE = "generico-v23";
+const ARCHIVOS = ["../img/icono-viajes-180.png", "../manifest.json", "../img/icono-viajes-192.png", "../img/icono-viajes-512.png", "../img/portada-viajes.webp", "./", "./index.html", "../sync.js", "../assets/app.js"];
 
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(ARCHIVOS)).then(() => self.skipWaiting()));

@@ -1,0 +1,98 @@
+{
+  "comprobaciones": 109,
+  "fallos": 0,
+  "iconos": [
+    {
+      "archivo": "img/icono-viajes-180.png",
+      "lado": 180,
+      "opaco": true,
+      "borde": "fondo completo"
+    },
+    {
+      "archivo": "img/icono-viajes-192.png",
+      "lado": 192,
+      "opaco": true,
+      "borde": "fondo completo"
+    },
+    {
+      "archivo": "img/icono-viajes-512.png",
+      "lado": 512,
+      "opaco": true,
+      "borde": "fondo completo"
+    },
+    {
+      "archivo": "outputs/visual-2026-12-12/icono-viajes-azul-48.png",
+      "lado": 48,
+      "opaco": true,
+      "borde": "fondo completo"
+    },
+    {
+      "archivo": "outputs/visual-2026-12-12/icono-viajes-azul-64.png",
+      "lado": 64,
+      "opaco": true,
+      "borde": "fondo completo"
+    },
+    {
+      "archivo": "outputs/visual-2026-12-12/icono-viajes-azul-128.png",
+      "lado": 128,
+      "opaco": true,
+      "borde": "fondo completo"
+    },
+    {
+      "archivo": "outputs/visual-2026-12-12/icono-viajes-azul-180.png",
+      "lado": 180,
+      "opaco": true,
+      "borde": "fondo completo"
+    },
+    {
+      "archivo": "outputs/visual-2026-12-12/icono-viajes-azul-192.png",
+      "lado": 192,
+      "opaco": true,
+      "borde": "fondo completo"
+    },
+    {
+      "archivo": "outputs/visual-2026-12-12/icono-viajes-azul-512.png",
+      "lado": 512,
+      "opaco": true,
+      "borde": "fondo completo"
+    },
+    {
+      "archivo": "outputs/visual-2026-12-12/icono-viajes-turquesa-48.png",
+      "lado": 48,
+      "opaco": true,
+      "borde": "fondo completo"
+    },
+    {
+      "archivo": "outputs/visual-2026-12-12/icono-viajes-turquesa-64.png",
+      "lado": 64,
+      "opaco": true,
+      "borde": "fondo completo"
+    },
+    {
+      "archivo": "outputs/visual-2026-12-12/icono-viajes-turquesa-128.png",
+      "lado": 128,
+      "opaco": true,
+      "borde": "fondo completo"
+    },
+    {
+      "archivo": "outputs/visual-2026-12-12/icono-viajes-turquesa-180.png",
+      "lado": 180,
+      "opaco": true,
+      "borde": "fondo completo"
+    },
+    {
+      "archivo": "outputs/visual-2026-12-12/icono-viajes-turquesa-192.png",
+      "lado": 192,
+      "opaco": true,
+      "borde": "fondo completo"
+    },
+    {
+      "archivo": "outputs/visual-2026-12-12/icono-viajes-turquesa-512.png",
+      "lado": 512,
+      "opaco": true,
+      "borde": "fondo completo"
+    }
+  ],
+  "inspeccion_visual": "V reconocible en la comparativa local a128,64y48px; no es prueba de instalación en iPhone",
+  "publicacion": "ninguna"
+}

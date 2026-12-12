@@ -1491,7 +1491,7 @@ function cachesDeMentira(guardado = {}){
 }
 
 const TODAS_GUARDADAS = {
-  "portada-v13":     ["index.html", "sync.js", "manifest.json", "img/icono-viajes-192.png", "img/icono-viajes-512.png", "img/eslovenia-portada.svg", "img/portada-viajes.webp"].map(a => "https://x/"+a),
+  "portada-v13":     ["index.html", "sync.js", "manifest.json", "img/icono-viajes-180.png", "img/icono-viajes-192.png", "img/icono-viajes-512.png", "img/eslovenia-portada.svg", "img/portada-viajes.webp"].map(a => "https://x/"+a),
   "eslovenia26-v15": ["eslovenia/index.html", "eslovenia/datos.js", "sync.js", "assets/app.js"].map(a => "https://x/"+a),
   "asturias26-v14":  ["asturias/index.html", "asturias/datos.js", "sync.js", "assets/app.js"].map(a => "https://x/"+a),
   "generico-v9":     ["viaje/index.html", "sync.js", "assets/app.js"].map(a => "https://x/"+a),

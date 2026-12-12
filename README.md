@@ -25,7 +25,7 @@ Los informes anteriores conservan el estado de cada fase. La entrega vigente est
 /assets/app.js        motor común: lo que comparten las apps de viaje
 /sync.js              nube, diario, fotos y documentos
 /sql/                 SQL de las tablas, para pegar en Supabase
-/tests/               788 comprobaciones + fotografías de comportamiento
+/tests/               794 comprobaciones + fotografías de comportamiento
 ```
 
 Cada carpeta es una app sin compilar y sin dependencias en producción. Los dos
@@ -71,7 +71,7 @@ Todo va a `dev`. A `main` solo lo que esté probado y cuando se pida.
 
 ```bash
 npm install            # jsdom y fake-indexeddb, solo para las pruebas
-node tests/probar.js   # las 788 en verde
+node tests/probar.js   # las 794 en verde
 node tests/foto.js comparar
 ```
 
@@ -414,7 +414,7 @@ Ninguno necesita clave.
 
 ## Las pruebas
 
-**`node tests/probar.js`** — 788 comprobaciones: que cada app carga y pinta, que
+**`node tests/probar.js`** — 794 comprobaciones: que cada app carga y pinta, que
 no hay funciones sin definir, que el tema claro no rompe nada, que cada vista
 tiene sus ids, que la ubicación vale en sus dos formatos, que **lo que carga una
 app está en su service worker**, que **la nube no borra bloques del viaje**, que
@@ -473,3 +473,18 @@ los guardan y contestan a la comprobación local. «Preparar sin cobertura» reg
 activa y comprueba portada, visor y editor desde el mismo navegador/icono.
 «Buscar actualización» conserva las copias existentes y comunica fallos parciales.
 Ver [preparación y diagnóstico](PREPARACION_IPHONE_2026-12-11.md).
+
+
+### Propuesta visual v115 · local, pendiente de revisión
+
+Paisaje genérico de fondo en toda la portada, paleta azul/turquesa/amarillo y
+paneles opacos para proteger el texto. «Crear un viaje» mantiene la primera
+posición y las preferencias de tema se conservan. Icono V blanco sobre azul,
+PNG180 para apple-touch-icon y PNG192/512 en manifiesto. Nueva dependencia180
+incluida en cinco cachés y catálogo offline; identidad/arranque/alcance intactos.
+
+[Documento visual autocontenido](outputs/visual-2026-12-12/propuesta-visual.html),
+[captura móvil](outputs/visual-2026-12-12/portada-movil-390.png),
+[comparativa de iconos](outputs/visual-2026-12-12/comparativa-iconos.png) e
+[informe de comprobación](outputs/visual-2026-12-12/LEEME_PREVIEW.md).
+No se ha publicado: main conserva v114.
