@@ -230,6 +230,14 @@ header{position:relative}
   <div id="dias"></div>
   <div class="btns"><button class="btn" id="add-dia">+ Añadir día</button></div>
 
+  <section aria-labelledby="titulo-excursiones-editor">
+    <h2 class="sec" id="titulo-excursiones-editor">Excursiones sugeridas</h2>
+    <p class="nota" id="ayuda-excursiones">Opciones para elegir sobre la marcha, sin asignarlas a un día. Escribe el título en la primera línea y el recorrido debajo. Separa cada excursión con una línea en blanco.</p>
+    <label class="campo"><span>Ideas y recorridos opcionales</span>
+      <textarea id="excursiones-sugeridas" rows="12" maxlength="24000" style="overflow:auto;resize:vertical;min-height:240px" aria-describedby="ayuda-excursiones" placeholder="Un paseo junto al río&#10;Recorrido, duración aproximada y alternativa si hace malo."></textarea>
+    </label>
+  </section>
+
   <p class="sec">Reservas</p>
   <p class="nota" style="margin:0 0 12px">Lo que quieras tener a mano sin buscar en el correo.</p>
   <div id="reservas"></div>
@@ -364,6 +372,13 @@ document.getElementById("nombre").value = viaje.nombre;
 document.getElementById("desde").value  = viaje.desde;
 document.getElementById("hasta").value  = viaje.hasta;
 document.getElementById("salida").value = viaje.salida;
+document.getElementById("excursiones-sugeridas").value =
+  typeof viaje.excursionesSugeridas === "string" ? viaje.excursionesSugeridas : "";
+document.getElementById("excursiones-sugeridas").addEventListener("input", e => {
+  viaje.excursionesSugeridas = e.target.value;
+  sucio();
+});
+
 
 /* ---- Días y paradas ---- */
 function pintaReservas(){

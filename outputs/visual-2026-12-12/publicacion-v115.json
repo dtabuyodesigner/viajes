@@ -1,0 +1,35 @@
+{
+  "version": "v115",
+  "aprobacion": "Dani el12/12/2026, portada y V azul #1464D2, autorización transmitida por Argos",
+  "candidata": "4932471",
+  "integracion": "449ef58e14cf451173b0f0a9f1fc9cd63c7f3b20",
+  "main_publicado": "0e623a1824967a55b3ed4beb66099daa3942536a",
+  "pr": "https://github.com/dtabuyodesigner/viajes/pull/15",
+  "url": "https://dtabuyodesigner.github.io/viajes/",
+  "pages_workflow": {
+    "run": 48960115216,
+    "build": "completed success",
+    "deploy": "completed success",
+    "report_build_status": "completed success"
+  },
+  "pages_api": {
+    "status": "no accesible por API pública",
+    "motivo": "HTTPError"
+  },
+  "recursos": "publicado-v115/recursos-servidos.json",
+  "verificacion_render": "publicado-v115/verificacion-caliente.json",
+  "verificacion_arranque_frio": "publicado-v115/verificacion-frio.json",
+  "suite_previa_valida": {
+    "comando": "node tests/probar.js",
+    "resultado": "código0,794 comprobaciones",
+    "log": "suite-final.log"
+  },
+  "datos_reales": "no importados, modificados ni consultados en la prueba aislada; ninguna petición a Supabase",
+  "iphone_v115": "pendiente icono y reapertura de Jaca; no borrar icono, copia o sesión",
+  "siguiente_accion": "Dani: wifi, abrir icono actual, comprobar v115 y la V azul, Preparar sin cobertura; modo avión+wifi apagado, cierre completo y reabrir Jaca",
+  "fecha_prueba_fisica": "no confirmada",
+  "nas_v2": {
+    "enviado": false,
+    "motivo": "No consta vínculo task_id/scope legítimo para la actuación"
+  }
+}

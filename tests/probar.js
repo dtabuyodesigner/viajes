@@ -3576,6 +3576,7 @@ async function laPortadaYElEditor(){
   await require("./portada-fijas.js")(comprobar, abrir, esperar);
   await require("./editor-foto-portada.js")(comprobar, abrir, esperar);
   await require("./credito-informacion.js")(comprobar, abrir, esperar);
+  await require("./excursiones-sugeridas.js")(comprobar, abrir, esperar);
   await require("./instalacion-offline.js")(comprobar, abrir, esperar);
   await require("./manifest-y-sondeo.js")(comprobar);
   await require("./sw-arranque.js")(comprobar);

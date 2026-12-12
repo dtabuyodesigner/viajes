@@ -1,0 +1,132 @@
+{
+  "raiz_http": 200,
+  "version": "v115",
+  "recursos": [
+    {
+      "archivo": "index.html",
+      "http": 200,
+      "tipo": "text/html",
+      "sha256": "039d97eef61f4501fb3d3172672f32e6ae2cd8bcf9c4dd4ead57893da2e988e8",
+      "identico_al_repo": true,
+      "bytes": 45869
+    },
+    {
+      "archivo": "manifest.json",
+      "http": 200,
+      "tipo": "application/json",
+      "sha256": "75327ca4156ab757722669b9ecde28edbaad10745076da251bf2ec1ef60c528b",
+      "identico_al_repo": true,
+      "bytes": 444
+    },
+    {
+      "archivo": "img/icono-viajes-180.png",
+      "http": 200,
+      "tipo": "image/png",
+      "sha256": "119fefe5bd26905b37c2473dfea9519cc8617c3338d742680e7ad8f912b41a25",
+      "identico_al_repo": true,
+      "bytes": 2363,
+      "tamano": [
+        180,
+        180
+      ],
+      "modo": "RGB",
+      "fondo": [
+        20,
+        100,
+        210
+      ]
+    },
+    {
+      "archivo": "img/icono-viajes-192.png",
+      "http": 200,
+      "tipo": "image/png",
+      "sha256": "c79226433f4ee346c9662e0e8745e446c1059f6f4953583d8290c19e114d0ee3",
+      "identico_al_repo": true,
+      "bytes": 2216,
+      "tamano": [
+        192,
+        192
+      ],
+      "modo": "RGB",
+      "fondo": [
+        20,
+        100,
+        210
+      ]
+    },
+    {
+      "archivo": "img/icono-viajes-512.png",
+      "http": 200,
+      "tipo": "image/png",
+      "sha256": "0fc9f2c824d01757ccd7645dfbd73afe57eb4f16a17099998226c3e08e2ae53a",
+      "identico_al_repo": true,
+      "bytes": 6904,
+      "tamano": [
+        512,
+        512
+      ],
+      "modo": "RGB",
+      "fondo": [
+        20,
+        100,
+        210
+      ]
+    },
+    {
+      "archivo": "img/portada-viajes.webp",
+      "http": 200,
+      "tipo": "image/webp",
+      "sha256": "72382aa67b4eba8e711fdade68b5f7ba408322551b3062c83a0124e4459e2b11",
+      "identico_al_repo": true,
+      "bytes": 57100
+    },
+    {
+      "archivo": "sync.js",
+      "http": 200,
+      "tipo": "application/javascript",
+      "sha256": "f06cf8fb9de1e86398aaed6d080eca183ee2bd78d6b0ff2147de840dee01112d",
+      "identico_al_repo": true,
+      "bytes": 71442
+    },
+    {
+      "archivo": "sw.js",
+      "http": 200,
+      "tipo": "application/javascript",
+      "sha256": "7bb62282bbde8d5b48f9022efda97d014f3404c98962af39bc2a43b94438c2f1",
+      "identico_al_repo": true,
+      "bytes": 3097
+    },
+    {
+      "archivo": "viaje/sw.js",
+      "http": 200,
+      "tipo": "application/javascript",
+      "sha256": "c8f81e96de74578d9d7e0e0b38180951d381a1b05e2a32e59644ea4c73c65ceb",
+      "identico_al_repo": true,
+      "bytes": 3100
+    },
+    {
+      "archivo": "crear/sw.js",
+      "http": 200,
+      "tipo": "application/javascript",
+      "sha256": "70150cded546bd98c52ffe0f08f0c1a822cbff7769ad0bd001eb750cedba8528",
+      "identico_al_repo": true,
+      "bytes": 3069
+    },
+    {
+      "archivo": "asturias/sw.js",
+      "http": 200,
+      "tipo": "application/javascript",
+      "sha256": "1a2df8597e4df53c1508428e30be8d665403ebe06538d2331ead4a20ebd25406",
+      "identico_al_repo": true,
+      "bytes": 3253
+    },
+    {
+      "archivo": "eslovenia/sw.js",
+      "http": 200,
+      "tipo": "application/javascript",
+      "sha256": "d39110e01ecfb8500d2c306dd07c7229ecfd3db9a8e807358f4f44ce1b0d43c7",
+      "identico_al_repo": true,
+      "bytes": 3313
+    }
+  ]
+}

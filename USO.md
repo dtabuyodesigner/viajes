@@ -431,3 +431,14 @@ Para revisar sin tocar tu cuenta: abrir
 outputs/visual-2026-12-12/propuesta-visual.html. Contiene capturas con datos
 ficticios y no necesita conexión. La vista interactiva usa solo datos ficticios
 en localhost18772; no sincroniza ni modifica viajes reales.
+
+
+### Excursiones sugeridas (preparado en dev v116)
+
+En cada viaje, Info → Excursiones sugeridas reúne opciones sin día asignado.
+Toca el título para desplegar cada una. Se editan en Info → Editar → Ideas
+y recorridos opcionales: título en primera línea, descripción debajo y una línea
+en blanco antes de la siguiente. Guardar usa el mismo viaje y la sincronización
+habitual; no requiere importarlo otra vez. El texto se consulta sin cobertura
+tras descargarlo; los enlaces y servicios externos siguen necesitando conexión.
+Esta entrega todavía requiere integración/publicación para aparecer en el sitio.

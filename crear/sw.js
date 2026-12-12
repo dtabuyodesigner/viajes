@@ -1,6 +1,6 @@
 /* Editor de viajes — funcionamiento sin cobertura */
 
-const CACHE = "editor-v21";
+const CACHE = "editor-v22";
 const ARCHIVOS = ["../img/icono-viajes-180.png", "../manifest.json", "../img/icono-viajes-192.png", "../img/icono-viajes-512.png", "../img/portada-viajes.webp", "./", "./index.html", "../sync.js"];
 
 self.addEventListener("install", e => {
