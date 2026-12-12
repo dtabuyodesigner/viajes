@@ -1,7 +1,9 @@
 # Propuesta visual VIAJES · v115 · 12/12/2026
 
-Estado: preparada localmente en dev, sin publicar ni subir a main. La aplicación
-pública continúa en v114. Pendiente revisión de Dani; no hay fecha confirmada.
+Estado durante la revisión: preparada localmente, sin publicar. Dani aprobó
+portada y V azul el12/12/2026 y autorizó publicar. Este informe y las capturas
+conservan la evidencia de la revisión. Estado de entrega posterior:
+../../PUBLICACION_V115_2026-12-12.md.
 
 ## Material para revisar
 
@@ -73,8 +75,8 @@ frontend-design instalado (paleta, jerarquía, propuesta/critica). No fue necesa
 una búsqueda en Find Skills ni instalación. CodeGraph disponible: índice31JS;
 consulta de contexto no cubría el CSS inline, por lo que se leyó ese CSS literal.
 
-Siguiente acción de Dani: revisar propuesta y decidir color antes de autorizar
-publicación. Sin fecha confirmada. Después, comprobar icono y arranque en cada
+Acción de revisión completada: Dani aprobó portada y V azul. Siguiente acción
+tras publicar: comprobar icono y arranque en cada
 iPhone; prueba Chrome no sustituye dispositivos físicos. No borrar datos/iconos
 por suposición. NASv2: no consta vínculo task_id/scope legítimo para esta
 actuación; comunicar bloqueo al coordinador, sin inventar ficha/evento/recibo.

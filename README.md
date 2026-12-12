@@ -475,7 +475,7 @@ activa y comprueba portada, visor y editor desde el mismo navegador/icono.
 Ver [preparación y diagnóstico](PREPARACION_IPHONE_2026-12-11.md).
 
 
-### Propuesta visual v115 · local, pendiente de revisión
+### Visual v115 · aprobada para publicación
 
 Paisaje genérico de fondo en toda la portada, paleta azul/turquesa/amarillo y
 paneles opacos para proteger el texto. «Crear un viaje» mantiene la primera
@@ -487,4 +487,5 @@ incluida en cinco cachés y catálogo offline; identidad/arranque/alcance intact
 [captura móvil](outputs/visual-2026-12-12/portada-movil-390.png),
 [comparativa de iconos](outputs/visual-2026-12-12/comparativa-iconos.png) e
 [informe de comprobación](outputs/visual-2026-12-12/LEEME_PREVIEW.md).
-No se ha publicado: main conserva v114.
+Dani aprobó la portada y la V azul el12/12/2026 y autorizó su publicación.
+Registro de integración, despliegue y comprobación: PUBLICACION_V115_2026-12-12.md.
