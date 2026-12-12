@@ -1,0 +1,34 @@
+{
+  "fase": "frio",
+  "pruebas": [
+    {
+      "nombre": "Versión115 renderizada con fondo completo",
+      "ok": true
+    },
+    {
+      "nombre": "Viaje ficticio aislado y sin sesión real",
+      "ok": true
+    },
+    {
+      "nombre": "Arranque frío con red bloqueada",
+      "ok": true
+    },
+    {
+      "nombre": "Icono Apple180 disponible sin red",
+      "ok": true
+    },
+    {
+      "nombre": "Itinerario y alojamiento ficticios legibles sin red",
+      "ok": true
+    },
+    {
+      "nombre": "Sin peticiones a Supabase",
+      "ok": true
+    },
+    {
+      "nombre": "Sin excepciones JavaScript",
+      "ok": true
+    }
+  ],
+  "errores": []
+}

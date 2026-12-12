@@ -30,3 +30,27 @@ instalado y el ensayo físico v115 no están certificados por una prueba Chrome.
 
 NASv2: solo devolver mediante una ficha e identidad/scope legítimos. Sin ese
 vínculo, comunicar bloqueo al coordinador; no crear fichas, IDs o recibos falsos.
+
+
+## Entrega verificada
+
+Publicada por PR15: main0e623a1824967a55b3ed4beb66099daa3942536a. Pages
+run48960115216: build/deploy/report-build-status completed success. Fuente
+renderizada v115 y12 recursos200 cotejados por SHA256 con el repositorio,
+incluidos manifiesto, fondo, código común y cinco SW. Iconos180/192/512 RGB
+opacos con fondo#1464D2; Apple180 enlazado desde la portada.
+
+Prueba técnica posterior al despliegue, perfil nuevo de Chrome159 aislado y
+un único viaje ficticio: v115 visible, preparación de3SW confirmada y cero
+peticiones a Supabase. Se cierra el proceso completo; proceso nuevo, red
+bloqueada antes de navegar: portada/fondo, icono Apple180, itinerario/17:00 y
+alojamiento legibles. Cero excepciones JavaScript. No se consultaron o
+escribieron fichas reales; no se importó el viaje privado.
+
+Recibo y capturas técnicas en outputs/visual-2026-12-12/publicacion-v115.json
+y publicado-v115/. Esta prueba no verifica el iPhone: queda la siguiente
+comprobación física indicada arriba. El icono de iOS puede conservar su aspecto
+anterior; comprobarlo sin eliminarlo ni borrar la copia o sesión.
+
+Se devuelve resultado al coordinador. NASv2 sin vínculo legítimo: no enviado,
+sin afirmar aplicado/proyectado ni inventar ficha/evento.

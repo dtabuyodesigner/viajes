@@ -1,0 +1,27 @@
+{
+  "fase": "caliente",
+  "pruebas": [
+    {
+      "nombre": "Versión115 renderizada con fondo completo",
+      "ok": true
+    },
+    {
+      "nombre": "Viaje ficticio aislado y sin sesión real",
+      "ok": true
+    },
+    {
+      "nombre": "Preparación pública de los tres SW",
+      "ok": true
+    },
+    {
+      "nombre": "Sin peticiones a Supabase",
+      "ok": true
+    },
+    {
+      "nombre": "Sin excepciones JavaScript",
+      "ok": true
+    }
+  ],
+  "errores": [],
+  "preparacion": "Copia local comprobada. Viaje ficticio de comprobación. Navegador · /viajes/index.html · controlador activo · portada-v28, generico-v23, editor-v21. Falta comprobar cerrar y abrir en modo avión."
+}

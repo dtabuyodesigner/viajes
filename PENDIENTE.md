@@ -677,3 +677,9 @@ Pendiente comprobar después del despliegue el icono y reapertura de un viaje en
 el iPhone físico de Dani. Conservar icono, copia y sesión; no forzar borrados.
 No atribuir la prueba de v114 a esta nueva versión. Sin fecha confirmada para
 el ensayo físico. Registro de entrega en PUBLICACION_V115_2026-12-12.md.
+
+
+V115 publicada por PR15/main0e623a1; Pages48960115216 todo success. Relectura
+pública, recursos/hash e iconos correctos; nuevo proceso con red bloqueada
+abre app/viaje ficticio. Pendiente comprobar V azul y Jaca en el iPhone real
+de Dani; sin fecha confirmada. Conservar icono/copia/sesión.

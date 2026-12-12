@@ -487,5 +487,5 @@ incluida en cinco cachés y catálogo offline; identidad/arranque/alcance intact
 [captura móvil](outputs/visual-2026-12-12/portada-movil-390.png),
 [comparativa de iconos](outputs/visual-2026-12-12/comparativa-iconos.png) e
 [informe de comprobación](outputs/visual-2026-12-12/LEEME_PREVIEW.md).
-Dani aprobó la portada y la V azul el12/12/2026 y autorizó su publicación.
-Registro de integración, despliegue y comprobación: PUBLICACION_V115_2026-12-12.md.
+V115 publicada y comprobada el12/12/2026 por PR15 (Pages48960115216).
+Registro de integración, despliegue y límites físicos: PUBLICACION_V115_2026-12-12.md.
