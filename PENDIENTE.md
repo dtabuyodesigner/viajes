@@ -683,3 +683,11 @@ V115 publicada por PR15/main0e623a1; Pages48960115216 todo success. Relectura
 pública, recursos/hash e iconos correctos; nuevo proceso con red bloqueada
 abre app/viaje ficticio. Pendiente comprobar V azul y Jaca en el iPhone real
 de Dani; sin fecha confirmada. Conservar icono/copia/sesión.
+
+
+## Excursiones opcionales · 12/12/2026
+
+Preparado en dev v116 un apartado editable de sugerencias en Info, sin alterar
+el itinerario. Ver EXCURSIONES_SUGERIDAS_2026-12-12.md para comprobaciones y
+estado de publicación. La incorporación a un viaje real debe editar el mismo
+id por el flujo normal y comprobar recepción; no importar una segunda ficha.

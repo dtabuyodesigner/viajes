@@ -1011,6 +1011,9 @@ function vistaInfo(){
     `<button class="op${val === act ? " on" : ""}" data-${g}="${val}"><b>${t}</b><small>${sub}</small></button>`;
   const f0 = fechaDe(0), fn = fechaDe(VIAJE.dias.length - 1);
   const creditoFoto = typeof VIAJE.fotoPortadaCredito === "string" ? VIAJE.fotoPortadaCredito : "";
+  const sugeridas = typeof VIAJE.excursionesSugeridas === "string"
+    ? VIAJE.excursionesSugeridas.trim().split(/\n\s*\n/).filter(Boolean) : [];
+
   document.getElementById("v-info").innerHTML = bloqueEstado() + `
     <div class="sec"><span class="label">El viaje</span><h2>${esc(VIAJE.nombre)}</h2></div>
     <div class="card">
@@ -1024,6 +1027,16 @@ function vistaInfo(){
       <summary>Crédito de la foto</summary>
       <p class="note texto-credito">${esc(creditoFoto)}</p>
     </details>` : ""}
+    ${sugeridas.length ? `
+      <section aria-labelledby="titulo-excursiones">
+        <div class="sec"><span class="label">Para elegir sobre la marcha</span><h2 id="titulo-excursiones">Excursiones sugeridas</h2></div>
+        <p class="note">Son opciones, sin día asignado. Elige según las ganas y las condiciones.</p>
+        ${sugeridas.map(bloque => {
+          const [titulo, ...lineas] = bloque.split("\n");
+          return `<details class="card excursion-sugerida"><summary>${esc(titulo)}</summary>
+            <p class="note" style="white-space:pre-wrap;overflow-wrap:anywhere">${esc(lineas.join("\n"))}</p></details>`;
+        }).join("")}
+      </section>` : ""}
     ${(VIAJE.normas || []).length ? `
       <div class="sec"><span class="label">Antes de conducir</span><h2>Normas del país</h2></div>
       <div class="card">

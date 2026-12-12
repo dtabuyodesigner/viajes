@@ -489,3 +489,13 @@ incluida en cinco cachés y catálogo offline; identidad/arranque/alcance intact
 [informe de comprobación](outputs/visual-2026-12-12/LEEME_PREVIEW.md).
 V115 publicada y comprobada el12/12/2026 por PR15 (Pages48960115216).
 Registro de integración, despliegue y límites físicos: PUBLICACION_V115_2026-12-12.md.
+
+
+### Excursiones opcionales (dev v116)
+
+El campo opcional `excursionesSugeridas` es texto: un bloque por opción,
+con título en la primera línea y detalle debajo; una línea vacía separa opciones.
+El editor permite cambiarlo y el visor lo muestra plegado en Info. Viaja dentro
+de `extra` por la sincronización existente y dentro del JSON/copia de seguridad.
+Los viajes anteriores no muestran un apartado vacío. No asigna fechas ni cambia
+reservas. Los datos personales de viajes se mantienen fuera del repositorio.
