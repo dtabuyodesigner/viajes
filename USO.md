@@ -417,3 +417,17 @@ de otro navegador no certifica el arranque del iPhone.
 
 El crédito de la foto ya no ocupa la tarjeta. Se consulta dentro del viaje en
 Info → Crédito de la foto, plegado inicialmente. La fuente/licencia se conservan.
+
+
+### Propuesta visual local v115 (12/12/2026)
+
+El paisaje pasa de la cabecera al fondo completo. La acción Crear un viaje
+destaca en amarillo; selección y acciones principales usan turquesa. Los paneles
+protegen los textos tanto en claro como en oscuro. No cambian los recorridos de
+cuenta, preparación sin cobertura ni viajes. El icono propuesto cambia a una V
+blanca sobre azul. Esta versión está preparada para revisión y no publicada.
+
+Para revisar sin tocar tu cuenta: abrir
+outputs/visual-2026-12-12/propuesta-visual.html. Contiene capturas con datos
+ficticios y no necesita conexión. La vista interactiva usa solo datos ficticios
+en localhost18772; no sincroniza ni modifica viajes reales.

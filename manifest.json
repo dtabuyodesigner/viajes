@@ -6,8 +6,8 @@
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#12181C",
-  "theme_color": "#12181C",
+  "background_color": "#0B314D",
+  "theme_color": "#0B314D",
   "icons": [
     {
       "src": "img/icono-viajes-192.png",

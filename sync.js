@@ -118,7 +118,7 @@ function raizDelSitio(){
    entero: los nombres llevan versión y cambian en cada publicación. */
 const APPS_GUARDABLES = [
   { nombre:"la portada", prefijo:"portada-", pagina:"index.html",
-    archivos:["index.html", "sync.js", "manifest.json", "img/icono-viajes-192.png", "img/icono-viajes-512.png", "img/eslovenia-portada.svg", "img/portada-viajes.webp"] },
+    archivos:["index.html", "sync.js", "manifest.json", "img/icono-viajes-180.png", "img/icono-viajes-192.png", "img/icono-viajes-512.png", "img/eslovenia-portada.svg", "img/portada-viajes.webp"] },
   { nombre:"Eslovenia", prefijo:"eslovenia26-", pagina:"eslovenia/index.html",
     archivos:["eslovenia/index.html", "eslovenia/datos.js", "sync.js", "assets/app.js"] },
   { nombre:"Asturias", prefijo:"asturias26-", pagina:"asturias/index.html",

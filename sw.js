@@ -1,7 +1,7 @@
 /* Portada de viajes — funcionamiento sin cobertura */
 
-const CACHE = "portada-v27";
-const ARCHIVOS = ["./manifest.json", "./img/icono-viajes-192.png", "./img/icono-viajes-512.png", "./", "./index.html", "./sync.js", "./img/eslovenia-portada.svg", "./img/portada-viajes.webp"];
+const CACHE = "portada-v28";
+const ARCHIVOS = ["./img/icono-viajes-180.png", "./manifest.json", "./img/icono-viajes-192.png", "./img/icono-viajes-512.png", "./", "./index.html", "./sync.js", "./img/eslovenia-portada.svg", "./img/portada-viajes.webp"];
 
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(ARCHIVOS)).then(() => self.skipWaiting()));

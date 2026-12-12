@@ -1,0 +1,887 @@
+
+[90m════════════════════════════════════════════════════[0m
+  Pruebas de las apps de viajes
+[90m════════════════════════════════════════════════════[0m
+
+[90m──[0m Portada
+  [32m✓[0m carga sin errores de JavaScript
+  [32m✓[0m la página tiene contenido
+  [32m✓[0m no hay enlaces con esquema desconocido
+
+[90m──[0m Eslovenia
+  [32m✓[0m carga sin errores de JavaScript
+  [32m✓[0m la pestaña «Hoy» tiene contenido
+  [32m✓[0m la pestaña «Días» tiene contenido
+  [32m✓[0m la pestaña «Reservas» tiene contenido
+  [32m✓[0m la pestaña «Guía» tiene contenido
+  [32m✓[0m la pestaña «Info» tiene contenido
+  [32m✓[0m no hay enlaces con esquema desconocido
+
+[90m──[0m Asturias
+  [32m✓[0m carga sin errores de JavaScript
+  [32m✓[0m la pestaña «Hoy» tiene contenido
+  [32m✓[0m la pestaña «Días» tiene contenido
+  [32m✓[0m la pestaña «Guía» tiene contenido
+  [32m✓[0m la pestaña «Info» tiene contenido
+  [32m✓[0m no hay enlaces con esquema desconocido
+
+[90m──[0m Visor
+  [32m✓[0m carga sin errores de JavaScript
+  [32m✓[0m la pestaña «Hoy» tiene contenido
+  [32m✓[0m la pestaña «Días» tiene contenido
+  [32m✓[0m la pestaña «Reservas» tiene contenido
+  [32m✓[0m la pestaña «Cerca» tiene contenido
+  [32m✓[0m la pestaña «Info» tiene contenido
+  [32m✓[0m no hay enlaces con esquema desconocido
+
+[90m──[0m Editor
+  [32m✓[0m carga sin errores de JavaScript
+  [32m✓[0m la página tiene contenido
+  [32m✓[0m no hay enlaces con esquema desconocido
+
+[90m──[0m Editor: guardar, importar, exportar
+  [32m✓[0m el título sigue al nombre
+  [32m✓[0m se puede añadir un día
+  [32m✓[0m el viaje se guarda en el móvil
+  [32m✓[0m lee un itinerario en Markdown
+  [32m✓[0m recoge los kilómetros del día
+  [32m✓[0m recoge el imprescindible
+  [32m✓[0m recoge el plan B de lluvia
+  [32m✓[0m recoge el destino del GPS
+  [32m✓[0m lo que exporta lo vuelve a leer igual
+  [32m✓[0m el editor no dio errores
+
+[90m──[0m Sincronización: sin sesión y sin conexión
+  [32m✓[0m sin sesión: la portada resuelve el estado
+  [32m✓[0m sin sesión: la lista sigue usable
+  [32m✓[0m sin conexión: la portada resuelve el estado
+  [32m✓[0m sin conexión: la lista sigue usable
+
+[90m──[0m La portada no se queda en «comprobando…»
+  [32m✓[0m resuelve al arrancar
+  [32m✓[0m sobrevive al cambiar de tema
+  [32m✓[0m el botón de actualizar sigue ahí
+  [32m✓[0m y al volver a cambiarlo
+
+[90m──[0m No se usa ninguna función sin definir
+  [32m✓[0m index.html: todas definidas
+  [32m✓[0m crear/index.html: todas definidas
+  [32m✓[0m viaje/index.html: todas definidas
+  [32m✓[0m eslovenia/index.html: todas definidas
+  [32m✓[0m asturias/index.html: todas definidas
+
+[90m──[0m Nada se queda oscuro en modo claro
+  [32m✓[0m index.html: barra, cabecera y tarjetas siguen el tema
+  [32m✓[0m index.html: define el modo claro
+  [32m✓[0m crear/index.html: barra, cabecera y tarjetas siguen el tema
+  [32m✓[0m crear/index.html: define el modo claro
+  [32m✓[0m viaje/index.html: barra, cabecera y tarjetas siguen el tema
+  [32m✓[0m viaje/index.html: define el modo claro
+  [32m✓[0m eslovenia/index.html: barra, cabecera y tarjetas siguen el tema
+  [32m✓[0m eslovenia/index.html: define el modo claro
+  [32m✓[0m asturias/index.html: barra, cabecera y tarjetas siguen el tema
+  [32m✓[0m asturias/index.html: define el modo claro
+
+[90m──[0m Cada vista tiene sus propios identificadores
+  [32m✓[0m viaje/index.html: los ids de día llevan contexto
+  [32m✓[0m viaje/index.html: «portada-hoy» aparece una vez
+  [32m✓[0m viaje/index.html: «portada-det» aparece una vez
+  [32m✓[0m eslovenia/index.html: los ids de día llevan contexto
+  [32m✓[0m eslovenia/index.html: «portada-hoy» aparece una vez
+  [32m✓[0m eslovenia/index.html: «portada-det» aparece una vez
+  [32m✓[0m asturias/index.html: los ids de día llevan contexto
+  [32m✓[0m asturias/index.html: «portada-hoy» aparece una vez
+  [32m✓[0m asturias/index.html: «portada-det» aparece una vez
+
+[90m──[0m Ningún identificador se repite en la página
+  [32m✓[0m portada: ningún id repetido en ninguna pestaña
+  [32m✓[0m editor: ningún id repetido en ninguna pestaña
+  [32m✓[0m visor: ningún id repetido en ninguna pestaña
+  [32m✓[0m Eslovenia: ningún id repetido en ninguna pestaña
+  [32m✓[0m Asturias: ningún id repetido en ninguna pestaña
+
+[90m──[0m La ubicación vale como texto y como lista
+  [32m✓[0m lista [lat, lon]: 4 puntos
+  [32m✓[0m texto «lat,lon»: 4 puntos
+  [32m✓[0m sin ubicación: 3 puntos
+  [32m✓[0m valores no válidos: 3 puntos
+
+[90m──[0m Nada se pierde al sincronizar
+  [32m✓[0m las reservas siguen ahí
+  [32m✓[0m las normas siguen ahí
+  [32m✓[0m la guía sigue ahí
+  [32m✓[0m un campo futuro desconocido sigue ahí
+  [32m✓[0m con la base de datos antigua, el viaje se sube igual
+  [32m✓[0m con la base de datos antigua, las reservas siguen ahí
+  [32m✓[0m un fallo del servidor no sube el viaje
+  [32m✓[0m y no se confunde con «la columna extra no existe»
+  [32m✓[0m cuando el servidor vuelve, los bloques del viaje suben con él
+  [32m✓[0m si la columna no existe de verdad, se sube sin ella
+  [32m✓[0m y se recuerda para no repetir el intento
+  [32m✓[0m gana el más reciente en lo que la nube sí lleva
+  [32m✓[0m y aun así no se lleva por delante las reservas
+
+[90m──[0m Lo que la app carga, su service worker lo guarda
+  [32m✓[0m portada: sync.js está en su sw.js
+  [32m✓[0m portada: ./manifest.json existe
+  [32m✓[0m portada: ./img/icono-viajes-192.png existe
+  [32m✓[0m portada: ./img/icono-viajes-512.png existe
+  [32m✓[0m portada: ./index.html existe
+  [32m✓[0m portada: ./sync.js existe
+  [32m✓[0m portada: ./img/eslovenia-portada.svg existe
+  [32m✓[0m portada: ./img/portada-viajes.webp existe
+  [32m✓[0m editor: ../sync.js está en su sw.js
+  [32m✓[0m editor: ../manifest.json existe
+  [32m✓[0m editor: ../img/icono-viajes-192.png existe
+  [32m✓[0m editor: ../img/icono-viajes-512.png existe
+  [32m✓[0m editor: ../img/portada-viajes.webp existe
+  [32m✓[0m editor: ./index.html existe
+  [32m✓[0m editor: ../sync.js existe
+  [32m✓[0m visor: ../sync.js está en su sw.js
+  [32m✓[0m visor: ../assets/app.js está en su sw.js
+  [32m✓[0m visor: ../manifest.json existe
+  [32m✓[0m visor: ../img/icono-viajes-192.png existe
+  [32m✓[0m visor: ../img/icono-viajes-512.png existe
+  [32m✓[0m visor: ../img/portada-viajes.webp existe
+  [32m✓[0m visor: ./index.html existe
+  [32m✓[0m visor: ../sync.js existe
+  [32m✓[0m visor: ../assets/app.js existe
+  [32m✓[0m Eslovenia: ../sync.js está en su sw.js
+  [32m✓[0m Eslovenia: ../assets/app.js está en su sw.js
+  [32m✓[0m Eslovenia: ./datos.js está en su sw.js
+  [32m✓[0m Eslovenia: ../manifest.json existe
+  [32m✓[0m Eslovenia: ../img/icono-viajes-192.png existe
+  [32m✓[0m Eslovenia: ../img/icono-viajes-512.png existe
+  [32m✓[0m Eslovenia: ../img/portada-viajes.webp existe
+  [32m✓[0m Eslovenia: ./index.html existe
+  [32m✓[0m Eslovenia: ./datos.js existe
+  [32m✓[0m Eslovenia: ../sync.js existe
+  [32m✓[0m Eslovenia: ../assets/app.js existe
+  [32m✓[0m Eslovenia: ./fotos/bled-osojnica.jpg existe
+  [32m✓[0m Eslovenia: ../img/eslovenia-ilustrado.jpg existe
+  [32m✓[0m Asturias: ../sync.js está en su sw.js
+  [32m✓[0m Asturias: ../assets/app.js está en su sw.js
+  [32m✓[0m Asturias: ./datos.js está en su sw.js
+  [32m✓[0m Asturias: ../manifest.json existe
+  [32m✓[0m Asturias: ../img/icono-viajes-192.png existe
+  [32m✓[0m Asturias: ../img/icono-viajes-512.png existe
+  [32m✓[0m Asturias: ../img/portada-viajes.webp existe
+  [32m✓[0m Asturias: ./index.html existe
+  [32m✓[0m Asturias: ./datos.js existe
+  [32m✓[0m Asturias: ../sync.js existe
+  [32m✓[0m Asturias: ../assets/app.js existe
+
+[90m──[0m El editor no pierde lo que no sabe editar
+  [32m✓[0m abrir y guardar sin tocar nada conserva el viaje entero
+  [32m✓[0m el editor no dio errores al abrirlo
+  [32m✓[0m importar conserva la guía de lugares
+  [32m✓[0m importar conserva los datos propios de la parada
+  [32m✓[0m importar conserva lo propio del día
+  [32m✓[0m importar conserva vuelos, coche y seguros
+  [32m✓[0m importar sigue dando un id nuevo
+  [32m✓[0m importar sigue normalizando lo que sí conoce
+
+[90m──[0m Eslovenia y Asturias se pueden editar
+  [32m✓[0m Asturias: datos.js se sostiene solo
+  [32m✓[0m Asturias: sin copia guardada pinta el viaje del archivo
+  [32m✓[0m Asturias: la pestaña Info ofrece editar el viaje
+  [32m✓[0m Asturias: al editar, deja el viaje para el editor con su id de siempre
+  [32m✓[0m Asturias: lo que deja es el viaje entero
+  [32m✓[0m Asturias: lleva la guía de lugares
+  [32m✓[0m Asturias: sin errores al ofrecer la edición
+  [32m✓[0m Asturias: con copia guardada, manda la copia
+  [32m✓[0m Asturias: editado, sigue pintando sin errores
+  [32m✓[0m Asturias: editado, ofrece volver al viaje original
+  [32m✓[0m Asturias: volver al original quita solo su copia
+  [32m✓[0m Asturias: sin editar, no se ofrece volver al original
+  [32m✓[0m Asturias: una copia sin días no deja la app sin viaje
+  [32m✓[0m Eslovenia: datos.js se sostiene solo
+  [32m✓[0m Eslovenia: sin copia guardada pinta el viaje del archivo
+  [32m✓[0m Eslovenia: la pestaña Info ofrece editar el viaje
+  [32m✓[0m Eslovenia: al editar, deja el viaje para el editor con su id de siempre
+  [32m✓[0m Eslovenia: lo que deja es el viaje entero
+  [32m✓[0m Eslovenia: lleva la guía de lugares
+  [32m✓[0m Eslovenia: sin errores al ofrecer la edición
+  [32m✓[0m Eslovenia: con copia guardada, manda la copia
+  [32m✓[0m Eslovenia: editado, sigue pintando sin errores
+  [32m✓[0m Eslovenia: editado, ofrece volver al viaje original
+  [32m✓[0m Eslovenia: volver al original quita solo su copia
+  [32m✓[0m Eslovenia: sin editar, no se ofrece volver al original
+  [32m✓[0m Eslovenia: una copia sin días no deja la app sin viaje
+
+[90m──[0m La portada no repite viajes
+  [32m✓[0m Eslovenia aparece una sola vez
+  [32m✓[0m y sigue llevando a su propia app
+  [32m✓[0m los viajes creados siguen apareciendo
+  [32m✓[0m la portada no dio errores
+
+[90m──[0m Una copia incompleta no borra los bloques del archivo
+  [32m✓[0m Asturias: el registro de la base antigua no trae guía
+  [32m✓[0m Asturias: la guía sigue enseñando sus 27 fichas
+  [32m✓[0m Asturias: la pestaña Guía sigue con contenido
+  [32m✓[0m Asturias: sin errores con el registro incompleto
+  [32m✓[0m Eslovenia: el registro de la base antigua no trae guía
+  [32m✓[0m Eslovenia: la guía sigue enseñando sus 40 fichas
+  [32m✓[0m Eslovenia: la pestaña Guía sigue con contenido
+  [32m✓[0m Eslovenia: sin errores con el registro incompleto
+  [32m✓[0m Eslovenia: el localizador del vuelo sigue ahí
+  [32m✓[0m Eslovenia: los seguros siguen ahí
+  [32m✓[0m Asturias: lo editado sigue mandando sobre el archivo
+RESULTADO_BLOQUE {"bloque":"1","pruebas":187,"fallos":0}
+
+[90m────────────────────────────────────────────────────[0m
+  [32mTodo correcto[0m · 187 comprobaciones
+
+
+
+[90m════════════════════════════════════════════════════[0m
+  Pruebas de las apps de viajes
+[90m════════════════════════════════════════════════════[0m
+
+[90m──[0m Ningún botón se queda esperando para siempre
+  [32m✓[0m la portada tiene botón de actualizar
+  [32m✓[0m mientras busca actualización, el botón se desactiva
+  [32m✓[0m y dice lo que está haciendo a un lector de pantalla
+  [32m✓[0m con el service worker colgado, el botón permite reintentar
+  [32m✓[0m y explica qué apps no se pudieron comprobar sin recargar
+  [32m✓[0m una actualización colgada no retira workers ni borra cachés
+  [32m✓[0m la portada no dio errores
+  [32m✓[0m una petición que nunca responde termina por tope
+  [32m✓[0m la petición lleva señal de aborto
+  [32m✓[0m y se aborta de verdad
+  [32m✓[0m el motivo se explica en castellano
+  [32m✓[0m sin cobertura se avisa enseguida, sin agotar el tope
+  [32m✓[0m y dice que es por cobertura
+  [32m✓[0m el botón de la foto se desactiva mientras baja
+  [32m✓[0m dos pulsaciones no lanzan dos descargas
+  [32m✓[0m al terminar, el botón vuelve a su texto
+  [32m✓[0m si falla, el botón dice el motivo
+  [32m✓[0m y se puede reintentar en el acto
+  [32m✓[0m y después vuelve a su texto de siempre
+  [32m✓[0m «Estoy aquí» está en el día
+  [32m✓[0m mientras localiza, el botón se desactiva
+  [32m✓[0m dos toques no lanzan dos veces la operación
+  [32m✓[0m y queda una sola visita guardada
+  [32m✓[0m y el botón vuelve a su sitio
+  [32m✓[0m sin errores al apuntar dónde estamos
+  [32m✓[0m una promesa que no termina se corta por tope
+  [32m✓[0m y devuelve el fallo con motivo, no un cuelgue
+  [32m✓[0m ninguna llamada a Supabase se hace sin tope
+  [32m✓[0m y las que hay van todas envueltas
+  [32m✓[0m sin cobertura dice que está guardado en el móvil
+  [32m✓[0m y NO dice que esté sincronizado
+  [32m✓[0m y avisa de que subirá cuando haya conexión
+  [32m✓[0m pero el viaje sí está guardado de verdad en el móvil
+  [32m✓[0m actualizar registra las cinco apps por sus rutas
+  [32m✓[0m pide actualizar y aplicar las cinco versiones en espera
+  [32m✓[0m actualizar conserva las cachés y los workers existentes
+  [32m✓[0m una versión en espera se comunica sin fingir que ya se aplicó
+  [32m✓[0m actualizar espera si se está preparando la copia sin conexión
+  [32m✓[0m actualización parcial identifica la app y el motivo
+  [32m✓[0m actualización parcial conserva copia y permite reintentar
+  [32m✓[0m actualizar no toca los viajes ni la sesión guardados
+  [32m✓[0m solo recarga al comprobar las cinco apps sin preparación en curso
+
+[90m──[0m Cómo está el viaje, en un solo sitio
+  [32m✓[0m con las colas vacías, el resumen es verde
+  [32m✓[0m y nombra SOLO lo que se puede comprobar
+  [32m✓[0m no da una garantía que incluya el diario
+  [32m✓[0m y no ofrece ninguna acción, porque no hay nada que hacer
+  [32m✓[0m con viajes pendientes, lo cuenta
+  [32m✓[0m y no se le llama al día
+  [32m✓[0m y ofrece reintentar
+  [32m✓[0m sin cobertura, lo dice sin alarmar y cuenta lo que falta
+  [32m✓[0m y no ofrece reintentar, porque no serviría de nada
+  [32m✓[0m sin sesión, invita a entrar
+  [32m✓[0m si el móvil no deja guardar, eso manda sobre todo lo demás
+  [32m✓[0m si la nube no responde, se puede reintentar
+  [32m✓[0m el nivel nunca viene solo como color: siempre trae glifo
+  [32m✓[0m sin Cache API, no se inventa: se dice que no se sabe
+  [32m✓[0m con las cinco guardadas, dice que está listo
+  [32m✓[0m si falta una app, no dice que esté listo
+  [32m✓[0m y dice cuál falta, por su nombre
+  [32m✓[0m una caché vacía no cuenta como guardada
+  [32m✓[0m no se abre ninguna caché que no estuviera ya
+
+[90m──[0m El centro de estado
+  [32m✓[0m el estado está en la portada
+  [32m✓[0m y nunca se queda en «comprobando…»
+  [32m✓[0m sin cobertura lo dice
+  [32m✓[0m y NO dice que esté sincronizado
+  [32m✓[0m y sin cobertura acota lo que afirma
+  [32m✓[0m avisa a un lector de pantalla cuando cambia
+  [32m✓[0m el glifo no se lee en voz alta: el texto ya lo dice
+  [32m✓[0m no distingue solo por color: trae glifo y nivel
+  [32m✓[0m la portada no dio errores
+  [32m✓[0m sin sesión, el resumen lo dice
+  [32m✓[0m el detalle empieza cerrado
+  [32m✓[0m al tocarlo se abre el detalle
+  [32m✓[0m y se anuncia que está abierto
+  [32m✓[0m el detalle dice «En este móvil»
+  [32m✓[0m el detalle dice «Viajes y fotos»
+  [32m✓[0m el detalle dice «Diario»
+  [32m✓[0m el detalle dice «La nube»
+  [32m✓[0m el detalle dice «Sin cobertura»
+  [32m✓[0m sin sesión, ofrece entrar
+  [32m✓[0m el detalle no enseña «supabase»
+  [32m✓[0m el detalle no enseña «PGRST»
+  [32m✓[0m el detalle no enseña «viaje_diario»
+  [32m✓[0m el detalle no enseña «localStorage»
+  [32m✓[0m el detalle no enseña «undefined»
+  [32m✓[0m y se vuelve a cerrar tocándolo otra vez
+  [32m✓[0m editor: enseña el resumen de estado
+  [32m✓[0m editor: y no se queda en «comprobando…»
+  [32m✓[0m editor: dice lo mismo que la portada, sin cobertura
+  [32m✓[0m editor: avisa al lector de pantalla
+  [32m✓[0m editor: se puede abrir el detalle
+  [32m✓[0m editor: sin errores con el estado
+  [32m✓[0m visor: enseña el resumen de estado
+  [32m✓[0m visor: y no se queda en «comprobando…»
+  [32m✓[0m visor: dice lo mismo que la portada, sin cobertura
+  [32m✓[0m visor: avisa al lector de pantalla
+  [32m✓[0m visor: se puede abrir el detalle
+  [32m✓[0m visor: sin errores con el estado
+  [32m✓[0m Eslovenia: enseña el resumen de estado
+  [32m✓[0m Eslovenia: y no se queda en «comprobando…»
+  [32m✓[0m Eslovenia: dice lo mismo que la portada, sin cobertura
+  [32m✓[0m Eslovenia: avisa al lector de pantalla
+  [32m✓[0m Eslovenia: se puede abrir el detalle
+  [32m✓[0m Eslovenia: sin errores con el estado
+  [32m✓[0m Asturias: enseña el resumen de estado
+  [32m✓[0m Asturias: y no se queda en «comprobando…»
+  [32m✓[0m Asturias: dice lo mismo que la portada, sin cobertura
+  [32m✓[0m Asturias: avisa al lector de pantalla
+  [32m✓[0m Asturias: se puede abrir el detalle
+  [32m✓[0m Asturias: sin errores con el estado
+  [32m✓[0m con un viaje pendiente, lo cuenta
+  [32m✓[0m y sin cobertura no ofrece reintentar en vano
+  [32m✓[0m pero explica que suben solos
+
+[90m──[0m Entrar y salir, colgados y a dos toques
+  [32m✓[0m se puede abrir el formulario de entrar
+  [32m✓[0m mientras entra, el botón se desactiva
+  [32m✓[0m y se anuncia que está trabajando
+  [32m✓[0m dos toques no lanzan dos intentos de entrar
+  [32m✓[0m la portada no dio errores al entrar
+  [32m✓[0m si la contraseña está mal, se puede reintentar en el acto
+  [32m✓[0m y se dice el motivo, no una frase amable
+  [32m✓[0m con sesión, se ofrece salir
+  [32m✓[0m mientras sale, el botón se desactiva
+  [32m✓[0m dos toques no lanzan dos cierres de sesión
+  [32m✓[0m con el servidor colgado, salir termina igualmente
+  [32m✓[0m y no se queda en «saliendo…» para siempre
+  [32m✓[0m la portada no dio errores al salir
+
+[90m──[0m Nada promete por lo que no se puede comprobar
+  [32m✓[0m el resumen verde no promete de más
+  [32m✓[0m y dice exactamente qué cubre
+  [32m✓[0m el detalle tampoco promete de más
+  [32m✓[0m el detalle nombra el diario
+  [32m✓[0m y explica que de él no se puede confirmar nada
+  [32m✓[0m portada: nada en pantalla promete por el diario
+  [32m✓[0m editor: nada en pantalla promete por el diario
+  [32m✓[0m visor: nada en pantalla promete por el diario
+  [32m✓[0m Eslovenia: nada en pantalla promete por el diario
+  [32m✓[0m Asturias: nada en pantalla promete por el diario
+  [32m✓[0m dos viajes pendientes siguen dando aviso
+  [32m✓[0m cinco fotos pendientes siguen dando aviso
+  [32m✓[0m un borrado pendiente sigue dando aviso
+
+[90m──[0m El motor de búsqueda: plazo y cancelación
+  [32m✓[0m si el primer servidor responde, no se prueban los demás
+  [32m✓[0m si el primero falla, se usa el segundo
+  [32m✓[0m el plazo total manda sobre el tope de cada intento
+  [32m✓[0m y cambiar de servidor NO reinicia el reloj
+  [32m✓[0m con los tres colgados se prueban los tres
+  [32m✓[0m y se dice que fallaron, no que se acabó el tiempo
+  [32m✓[0m no se empieza un intento sin plazo para terminarlo
+  [32m✓[0m y se dice que se acabó el tiempo
+  [32m✓[0m cancelar durante el primer servidor corta al momento
+  [32m✓[0m y aborta la petición de verdad
+  [32m✓[0m cancelar en el segundo servidor también corta
+  [32m✓[0m y aborta el intento en curso
+  [32m✓[0m sin llegar al tercero
+  [32m✓[0m un toque nuevo cancela el anterior
+  [32m✓[0m y nunca hay dos peticiones en vuelo a la vez
+  [32m✓[0m la vieja no puede repintar: su generación ya no vale
+  [32m✓[0m una respuesta que llega tarde se descarta
+
+[90m──[0m Buscar desde la pantalla
+  [32m✓[0m hay chips de categoría para buscar
+  [32m✓[0m «de camino hoy» pide la posición una sola vez
+  [32m✓[0m mientras localiza se ofrece cancelar
+  [32m✓[0m cancelar durante el GPS lo dice, y no como un fallo
+  [32m✓[0m un GPS que llega tarde no repinta la pantalla
+  [32m✓[0m mientras busca se ofrece cancelar
+  [32m✓[0m cancelar durante la búsqueda aborta la petición
+  [32m✓[0m y corta al momento, sin esperar al plazo
+  [32m✓[0m y lo dice sin llamarlo error
+  [32m✓[0m sin errores de JavaScript al cancelar
+  [32m✓[0m manda el último toque, no el primero
+  [32m✓[0m y el primero no repinta cuando llega tarde
+  [32m✓[0m sin cobertura se responde enseguida
+  [32m✓[0m y se dice que es por cobertura
+  [32m✓[0m si no hay nada, se dice sin llamarlo fallo
+  [32m✓[0m el visor pide la ubicación antes de buscar
+  [32m✓[0m el visor ofrece buscar
+  [32m✓[0m el visor también deja cancelar, con su único servidor
+  [32m✓[0m y aborta su petición de verdad
+  [32m✓[0m y lo dice sin llamarlo error
+  [32m✓[0m el visor no dio errores al cancelar
+  [32m✓[0m los resultados se pintan antes de calcular los tiempos
+  [32m✓[0m cancelar durante los tiempos por carretera los aborta
+  [32m✓[0m y los resultados que ya estaban NO se borran
+  [32m✓[0m ni se sustituyen por un mensaje de cancelación
+  [32m✓[0m si los tiempos por carretera fallan, los resultados siguen ahí
+  [32m✓[0m y no se sustituyen por un mensaje de error
+  [32m✓[0m se explica que las distancias son en línea recta
+RESULTADO_BLOQUE {"bloque":"2","pruebas":184,"fallos":0}
+
+[90m────────────────────────────────────────────────────[0m
+  [32mTodo correcto[0m · 184 comprobaciones
+
+
+
+[90m════════════════════════════════════════════════════[0m
+  Pruebas de las apps de viajes
+[90m════════════════════════════════════════════════════[0m
+
+[90m──[0m Cámara y documentos: una tanda cada vez
+  [32m✓[0m la cámara tiene su selector de archivos
+  [32m✓[0m mientras procesa, el control se marca ocupado
+  [32m✓[0m dos selecciones seguidas no lanzan dos tandas
+  [32m✓[0m al terminar, el control queda libre
+  [32m✓[0m y el selector se vacía para poder elegir otra vez
+  [32m✓[0m después se puede procesar otra foto
+  [32m✓[0m la cámara no dio errores
+  [32m✓[0m si falla, el control vuelve a quedar libre
+  [32m✓[0m y la etiqueta recupera su texto
+  [32m✓[0m y después del fallo se puede volver a intentar
+  [32m✓[0m cancelar el selector no procesa nada
+  [32m✓[0m y no deja el control bloqueado
+  [32m✓[0m las tarjetas de embarque tienen su selector
+  [32m✓[0m mientras guarda el documento, el control se marca ocupado
+  [32m✓[0m dos selecciones no guardan el documento dos veces
+  [32m✓[0m al terminar, el control de documentos queda libre
+  [32m✓[0m después se puede guardar otro documento
+  [32m✓[0m los documentos no dieron errores
+  [32m✓[0m si falla el documento, el control vuelve a quedar libre
+  [32m✓[0m y la etiqueta recupera su texto
+  [32m✓[0m y después se puede volver a intentar
+
+[90m──[0m El traspaso al editor comprueba que ha llegado
+  [32m✓[0m Asturias: al pulsar editar deja un traspaso
+  [32m✓[0m Asturias: con el almacén compartido, el editor abre el viaje
+  [32m✓[0m Asturias: y deja acuse de recibo
+  [32m✓[0m Asturias: el traspaso se consume, no se queda ahí
+  [32m✓[0m Asturias: el editor no dio errores
+  [32m✓[0m Asturias: con los almacenes separados, el editor lo dice
+  [32m✓[0m Asturias: y no finge que el viaje esté ahí
+  [32m✓[0m Asturias: sin acuse de recibo
+  [32m✓[0m Asturias: el editor no dio errores al avisar
+  [32m✓[0m Asturias: al volver, la app ofrece copiar el viaje
+  [32m✓[0m Asturias: y lo explica en vez de callarse
+  [32m✓[0m Eslovenia: al pulsar editar deja un traspaso
+  [32m✓[0m Eslovenia: con el almacén compartido, el editor abre el viaje
+  [32m✓[0m Eslovenia: y deja acuse de recibo
+  [32m✓[0m Eslovenia: el traspaso se consume, no se queda ahí
+  [32m✓[0m Eslovenia: el editor no dio errores
+  [32m✓[0m Eslovenia: con los almacenes separados, el editor lo dice
+  [32m✓[0m Eslovenia: y no finge que el viaje esté ahí
+  [32m✓[0m Eslovenia: sin acuse de recibo
+  [32m✓[0m Eslovenia: el editor no dio errores al avisar
+  [32m✓[0m Eslovenia: al volver, la app ofrece copiar el viaje
+  [32m✓[0m Eslovenia: y lo explica en vez de callarse
+  [32m✓[0m Asturias: con el camino ya comprobado, no se avisa de un fallo que no hubo
+  [32m✓[0m pedir un viaje que no está: el editor lo dice
+  [32m✓[0m sin parámetros, el editor sigue siendo un viaje nuevo
+
+[90m──[0m Un viaje borrado no resucita
+  [32m✓[0m con cobertura, el borrado se aplica
+  [32m✓[0m y no queda apuntado como pendiente
+  [32m✓[0m tras sincronizar, el viaje no vuelve
+  [32m✓[0m el otro viaje sigue intacto
+  [32m✓[0m el diario no se toca
+  [32m✓[0m sin cobertura, el borrado no se pierde: queda apuntado
+  [32m✓[0m sin cobertura, la fila remota sigue viva todavía
+  [32m✓[0m el diario sigue sin tocarse
+  [32m✓[0m al volver la conexión, el borrado se aplica
+  [32m✓[0m y el viaje no vuelve al móvil
+  [32m✓[0m la lápida se retira cuando ya no hace falta
+  [32m✓[0m el otro viaje sigue intacto
+  [32m✓[0m si el servidor falla, el borrado queda apuntado
+  [32m✓[0m y sigue apuntado mientras el servidor siga fallando
+  [32m✓[0m el viaje tampoco vuelve mientras tanto
+  [32m✓[0m cuando el servidor vuelve, el borrado se aplica
+  [32m✓[0m y la lápida se retira
+  [32m✓[0m si el borrado no se aplica, el viaje no vuelve al móvil igualmente
+  [32m✓[0m y el borrado sigue apuntado para más tarde
+  [32m✓[0m el otro viaje no se ve afectado
+  [32m✓[0m y cuando se puede, se aplica
+  [32m✓[0m el cambio sin cobertura queda pendiente de subir
+  [32m✓[0m borrar manda sobre el cambio pendiente: no lo resucita
+  [32m✓[0m y deja de estar pendiente de subir
+
+[90m──[0m Modo conducción
+  [32m✓[0m Eslovenia: el botón «Modo conducción» está en Hoy
+  [32m✓[0m Eslovenia: al abrirlo aparece la pantalla de conducción
+  [32m✓[0m Eslovenia: enseña una parada, no una pantalla vacía
+  [32m✓[0m Eslovenia: el foco entra en la pantalla
+  [32m✓[0m Eslovenia: Escape cierra el modo conducción
+  [32m✓[0m Eslovenia: al salir se vuelve a la vista normal
+  [32m✓[0m Eslovenia: y el foco vuelve al botón de entrada
+  [32m✓[0m Eslovenia: «Salir del modo conducción» también cierra
+  [32m✓[0m Eslovenia: usarlo no deja errores de JavaScript
+  [32m✓[0m Asturias: el botón «Modo conducción» está en Hoy
+  [32m✓[0m Asturias: al abrirlo aparece la pantalla de conducción
+  [32m✓[0m Asturias: enseña una parada, no una pantalla vacía
+  [32m✓[0m Asturias: el foco entra en la pantalla
+  [32m✓[0m Asturias: Escape cierra el modo conducción
+  [32m✓[0m Asturias: al salir se vuelve a la vista normal
+  [32m✓[0m Asturias: y el foco vuelve al botón de entrada
+  [32m✓[0m Asturias: «Salir del modo conducción» también cierra
+  [32m✓[0m Asturias: usarlo no deja errores de JavaScript
+  [32m✓[0m visor: el botón «Modo conducción» está en Hoy
+  [32m✓[0m visor: al abrirlo aparece la pantalla de conducción
+  [32m✓[0m visor: enseña una parada, no una pantalla vacía
+  [32m✓[0m visor: el foco entra en la pantalla
+  [32m✓[0m visor: Escape cierra el modo conducción
+  [32m✓[0m visor: al salir se vuelve a la vista normal
+  [32m✓[0m visor: y el foco vuelve al botón de entrada
+  [32m✓[0m visor: «Salir del modo conducción» también cierra
+  [32m✓[0m visor: usarlo no deja errores de JavaScript
+  [32m✓[0m con el diario vacío empieza por la primera parada
+  [32m✓[0m las paradas ya hechas se omiten
+  [32m✓[0m sin diario disponible empieza por la primera parada
+  [32m✓[0m y aun así el modo conducción funciona
+  [32m✓[0m con todas las paradas hechas avisa de que no queda ninguna
+  [32m✓[0m «Siguiente» recorre las paradas en el orden del día, sin reordenar
+  [32m✓[0m al llegar al final dice que no quedan más paradas
+  [32m✓[0m en el final ya no se ofrece «Siguiente»
+  [32m✓[0m «Siguiente» no escribe nada en el almacenamiento
+  [32m✓[0m y no marca ninguna parada como hecha
+  [32m✓[0m recorrerlo entero no deja errores
+  [32m✓[0m «Ir» lleva al destino real de la parada
+  [32m✓[0m «Ir» dice a dónde va y con qué aplicación
+  [32m✓[0m una parada sin ubicación lo dice
+  [32m✓[0m y no se inventa ninguna navegación para ella
+  [32m✓[0m pero la parada se sigue viendo
+  [32m✓[0m sin cobertura el modo conducción abre igual
+  [32m✓[0m y enseña la parada
+  [32m✓[0m sin cobertura «Ir» sigue teniendo un enlace de navegación válido
+  [32m✓[0m el modo conducción no pide la ubicación en ningún momento
+  [32m✓[0m sin cobertura tampoco hay errores
+  [32m✓[0m visor: «Ir» usa el destino escrito en el viaje
+  [32m✓[0m visor: enseña la nota de la parada
+  [32m✓[0m visor: la parada sin sitio no genera navegación
+  [32m✓[0m el modo conducción enseña lo mismo en claro y en oscuro
+  [32m✓[0m Eslovenia: el modo conducción no escribe colores a mano
+  [32m✓[0m Asturias: el modo conducción no escribe colores a mano
+  [32m✓[0m visor: el modo conducción no escribe colores a mano
+
+[90m──[0m Copia de seguridad
+  [32m✓[0m la portada tiene una sección «Copia de seguridad»
+  [32m✓[0m con botón para descargar
+  [32m✓[0m y botón para restaurar
+  [32m✓[0m la portada sigue cargando sin errores
+  [32m✓[0m sin cobertura la copia se hace igual
+  [32m✓[0m la copia dice a qué app pertenece
+  [32m✓[0m y lleva versión de formato y fecha
+  [32m✓[0m la copia lleva todos los tipos de datos del inventario
+  [32m✓[0m lleva las fotos y los documentos
+  [32m✓[0m no se lleva la sesión, la contraseña ni el traspaso
+  [32m✓[0m y el archivo no contiene el token ni la contraseña en ningún sitio
+  [32m✓[0m el resumen cuenta lo que hay de verdad
+  [32m✓[0m el nombre del archivo lleva la fecha
+  [32m✓[0m se rechaza un archivo que no es JSON
+  [32m✓[0m   …y no cambia ni un dato guardado
+  [32m✓[0m se rechaza un archivo vacío
+  [32m✓[0m   …y no cambia ni un dato guardado
+  [32m✓[0m se rechaza un JSON que no es un objeto
+  [32m✓[0m   …y no cambia ni un dato guardado
+  [32m✓[0m se rechaza una copia de otra aplicación
+  [32m✓[0m   …y no cambia ni un dato guardado
+  [32m✓[0m se rechaza una copia sin identidad
+  [32m✓[0m   …y no cambia ni un dato guardado
+  [32m✓[0m se rechaza una copia de otro formato
+  [32m✓[0m   …y no cambia ni un dato guardado
+  [32m✓[0m se rechaza una copia sin el bloque de datos
+  [32m✓[0m   …y no cambia ni un dato guardado
+  [32m✓[0m se rechaza una copia sin la lista de fotos
+  [32m✓[0m   …y no cambia ni un dato guardado
+  [32m✓[0m se rechaza una copia con una foto sin contenido
+  [32m✓[0m   …y no cambia ni un dato guardado
+  [32m✓[0m se rechaza una copia con un viaje sin identificador
+  [32m✓[0m   …y no cambia ni un dato guardado
+  [32m✓[0m se rechaza una copia con un bloque corrupto
+  [32m✓[0m   …y no cambia ni un dato guardado
+  [32m✓[0m una copia exportada se puede restaurar en un móvil vacío
+  [32m✓[0m vuelve el viaje
+  [32m✓[0m vuelve el diario con sus marcas, notas y visitas
+  [32m✓[0m vuelven las operaciones pendientes
+  [32m✓[0m vuelve la lápida del viaje borrado
+  [32m✓[0m vuelven los ajustes que importan
+  [32m✓[0m vuelven la foto y el documento
+  [32m✓[0m la foto conserva exactamente su contenido
+  [32m✓[0m el documento conserva su contenido y su nombre
+  [32m✓[0m restaurar la misma copia otra vez sale bien
+  [32m✓[0m y no duplica nada
+  [32m✓[0m restaurar una copia vieja sale bien
+  [32m✓[0m un viaje más nuevo aquí no lo pisa la copia vieja
+  [32m✓[0m el diario se funde: se queda lo de aquí y se suma lo de la copia
+  [32m✓[0m los ajustes de este móvil no se cambian
+  [32m✓[0m restaurar con lápidas sale bien
+  [32m✓[0m un viaje borrado aquí no resucita al restaurar
+  [32m✓[0m y la restauración lo dice
+  [32m✓[0m un viaje vivo aquí no lo mata una lápida de la copia
+  [32m✓[0m esa lápida de la copia se descarta
+  [32m✓[0m la lápida de aquí se conserva
+  [32m✓[0m un pendiente de un viaje que no está no se queda colgado
+  [32m✓[0m si el móvil no deja escribir, la restauración falla
+  [32m✓[0m y lo dice sin quedarse a medias en silencio
+  [32m✓[0m se deshace todo lo escrito
+  [32m✓[0m y se sacan las fotos que había metido
+  [32m✓[0m y dice que ha podido deshacerlo del todo
+  [32m✓[0m si no se puede leer una clave, no se hace copia
+  [32m✓[0m y dice cuál no ha podido leer
+  [32m✓[0m no devuelve una copia a medias
+  [32m✓[0m si el almacén entero falla, tampoco se hace copia
+  [32m✓[0m la portada lo explica en vez de ofrecer el archivo
+  [32m✓[0m y no aparece ningún botón de guardar el archivo
+  [32m✓[0m no deja errores de JavaScript por el camino
+
+[90m──[0m Cómo se ven las tres apps de viaje
+  [32m✓[0m Eslovenia: los botones tienen 44 px de alto
+  [32m✓[0m Eslovenia: los chips de navegación llegan a 44 px
+  [32m✓[0m Eslovenia: el atajo «ver» del chip es pulsable, no un adorno
+  [32m✓[0m Eslovenia: marcar una parada tiene 44 px de zona pulsable
+  [32m✓[0m Eslovenia: el foco se ve (3 px o más)
+  [32m✓[0m Eslovenia: enfocar un botón no le cambia la forma
+  [32m✓[0m Eslovenia: nada de esto rompe la carga
+  [32m✓[0m Eslovenia: hay una parada marcada para mirarla
+  [32m✓[0m Eslovenia: una parada hecha no se atenúa hasta no leerse
+  [32m✓[0m Eslovenia: su color sale del tema, no escrito a mano
+  [32m✓[0m Eslovenia: se sabe que está hecha sin mirar el color
+  [32m✓[0m Eslovenia: en Hoy siguen estando todas las acciones
+  [32m✓[0m Eslovenia: el modo conducción tiene su propio bloque separado
+  [32m✓[0m Eslovenia: las 5 pestañas siguen pintando
+  [32m✓[0m Eslovenia: recorrerlas no da errores
+  [32m✓[0m Eslovenia: Hoy enseña lo mismo en claro y en oscuro
+  [32m✓[0m Eslovenia: el modo conducción sigue enseñando una sola parada
+  [32m✓[0m Eslovenia: y conserva sus mismos botones
+  [32m✓[0m Asturias: los botones tienen 44 px de alto
+  [32m✓[0m Asturias: los chips de navegación llegan a 44 px
+  [32m✓[0m Asturias: el atajo «ver» del chip es pulsable, no un adorno
+  [32m✓[0m Asturias: marcar una parada tiene 44 px de zona pulsable
+  [32m✓[0m Asturias: el foco se ve (3 px o más)
+  [32m✓[0m Asturias: enfocar un botón no le cambia la forma
+  [32m✓[0m Asturias: nada de esto rompe la carga
+  [32m✓[0m Asturias: hay una parada marcada para mirarla
+  [32m✓[0m Asturias: una parada hecha no se atenúa hasta no leerse
+  [32m✓[0m Asturias: su color sale del tema, no escrito a mano
+  [32m✓[0m Asturias: se sabe que está hecha sin mirar el color
+  [32m✓[0m Asturias: en Hoy siguen estando todas las acciones
+  [32m✓[0m Asturias: el modo conducción tiene su propio bloque separado
+  [32m✓[0m Asturias: las 4 pestañas siguen pintando
+  [32m✓[0m Asturias: recorrerlas no da errores
+  [32m✓[0m Asturias: Hoy enseña lo mismo en claro y en oscuro
+  [32m✓[0m Asturias: el modo conducción sigue enseñando una sola parada
+  [32m✓[0m Asturias: y conserva sus mismos botones
+  [32m✓[0m visor: los botones tienen 44 px de alto
+  [32m✓[0m visor: los chips de navegación llegan a 44 px
+  [32m✓[0m visor: el atajo «ver» del chip es pulsable, no un adorno
+  [32m✓[0m visor: marcar una parada tiene 44 px de zona pulsable
+  [32m✓[0m visor: el foco se ve (3 px o más)
+  [32m✓[0m visor: enfocar un botón no le cambia la forma
+  [32m✓[0m visor: nada de esto rompe la carga
+  [32m✓[0m visor: hay una parada marcada para mirarla
+  [32m✓[0m visor: una parada hecha no se atenúa hasta no leerse
+  [32m✓[0m visor: su color sale del tema, no escrito a mano
+  [32m✓[0m visor: se sabe que está hecha sin mirar el color
+  [32m✓[0m visor: en Hoy siguen estando todas las acciones
+  [32m✓[0m visor: el modo conducción tiene su propio bloque separado
+  [32m✓[0m visor: las 5 pestañas siguen pintando
+  [32m✓[0m visor: recorrerlas no da errores
+  [32m✓[0m visor: Hoy enseña lo mismo en claro y en oscuro
+  [32m✓[0m visor: el modo conducción sigue enseñando una sola parada
+  [32m✓[0m visor: y conserva sus mismos botones
+
+[90m──[0m Cómo se ven la portada y el editor
+  [32m✓[0m portada: el foco se ve
+  [32m✓[0m portada: y enfocar no le cambia la forma al control
+  [32m✓[0m portada: «.lnk» saca su color del tema
+  [32m✓[0m portada: «.op.on b» saca su color del tema
+  [32m✓[0m portada: «.crear .mas» saca su color del tema
+  [32m✓[0m portada: «.aviso-nueva» saca su color del tema
+  [32m✓[0m portada: los botones grandes llegan a 48 px
+  [32m✓[0m portada: el centro de estado es pulsable de verdad
+  [32m✓[0m portada: el estado y la copia siguen a la vista, sin menús
+  [32m✓[0m portada: sigue cargando sin errores
+  [32m✓[0m portada: claro y oscuro enseñan lo mismo
+  [32m✓[0m editor: enfocar un botón no lo deja cuadrado
+  [32m✓[0m editor: los campos se pintan con su etiqueta
+  [32m✓[0m editor: tocar una etiqueta lleva a su campo
+  [32m✓[0m editor: ya no queda ningún campo sin etiqueta asociada
+  [32m✓[0m editor: lo principal va relleno y lo secundario con filete
+  [32m✓[0m editor: borrar se nota sin depender del color
+  [32m✓[0m editor: los botones llegan a 44 px
+  [32m✓[0m editor: los campos son cómodos de tocar
+  [32m✓[0m editor: guardar, importar, exportar y lo demás siguen ahí
+  [32m✓[0m editor: sigue cargando sin errores
+  [32m✓[0m editor: guardar sigue guardando
+  [32m✓[0m editor: y no pierde los días ni las reservas
+  [32m✓[0m editor: editar no deja errores
+  [32m✓[0m editor: claro y oscuro enseñan lo mismo
+
+── Regresiones del editor y cachés independientes
+  [32m✓[0m sw.js: elimina su versión anterior
+  [32m✓[0m sw.js: conserva su caché actual y las de otras apps
+  [32m✓[0m crear/sw.js: elimina su versión anterior
+  [32m✓[0m crear/sw.js: conserva su caché actual y las de otras apps
+  [32m✓[0m viaje/sw.js: elimina su versión anterior
+  [32m✓[0m viaje/sw.js: conserva su caché actual y las de otras apps
+  [32m✓[0m asturias/sw.js: elimina su versión anterior
+  [32m✓[0m asturias/sw.js: conserva su caché actual y las de otras apps
+  [32m✓[0m eslovenia/sw.js: elimina su versión anterior
+  [32m✓[0m eslovenia/sw.js: conserva su caché actual y las de otras apps
+  [32m✓[0m Eliminar: borra local, solicita borrado remoto y vuelve sin error
+  [32m✓[0m Eliminar: si no puede guardar el borrado, avisa y conserva la nube
+  [32m✓[0m Importar: si no puede guardar, avisa sin subir ni navegar
+  [32m✓[0m Importar: con almacenamiento disponible guarda, sube y abre el viaje
+  [32m✓[0m Sin red: una app cacheada no inventa viajes descargados
+  [32m✓[0m Sin red: HTML sin datos no se anuncia como viaje listo
+  [32m✓[0m Sin red: se lee el itinerario real del almacén
+  [32m✓[0m Sin red: visor y datos guardados permiten afirmar lectura local
+  [32m✓[0m Sin red: fotos y documentos no se dan por descargados completos
+  [32m✓[0m Sin red: los mapas se distinguen de los itinerarios
+  [32m✓[0m Sin red: HTML presente sin motor no es un visor preparado
+  [32m✓[0m Sin red: un viaje incorporado necesita su archivo de datos
+  [32m✓[0m Sin red: un almacén inaccesible se distingue de vacío
+  [32m✓[0m Sin red: contenido corrupto o incompleto no se anuncia listo
+  [32m✓[0m Sin red: contenido corrupto o incompleto no se anuncia listo
+  [32m✓[0m Sin red: contenido corrupto o incompleto no se anuncia listo
+  [32m✓[0m Sin red: otro viaje guardado no acredita el ID solicitado
+  [32m✓[0m Sin red: otros borradores incompletos no bloquean el viaje actual válido
+  [32m✓[0m Portada: acceso de cuenta con aspecto de acción principal
+  [32m✓[0m Portada: entrar lleva el foco al correo del formulario
+  [32m✓[0m Portada: campos de acceso con etiquetas visibles
+  [32m✓[0m Portada: volver a pulsar el acceso conserva lo escrito
+  [32m✓[0m Portada: refrescar estado no borra el formulario abierto
+  [32m✓[0m Portada: foto local decorativa en la cabecera
+  [32m✓[0m Portada: oscuro inicial sin sobrescribir preferencias
+  [32m✓[0m Portada: la preferencia clara guardada sigue funcionando
+  [32m✓[0m Portada: Crear es la primera acción del contenido
+  [32m✓[0m Portada: Crear aparece una sola vez
+  [32m✓[0m Portada: Por viajar está seleccionado al abrir
+  [32m✓[0m Portada: Por viajar muestra futuro y sin fechas, separa terminados
+  [32m✓[0m Portada: Viajes pasados conserva estado Terminado
+  [32m✓[0m Portada: las fichas fijas pasadas no tienen borrado
+  [32m✓[0m Portada: volver a Por viajar conserva el estado del viaje propio
+  [32m✓[0m Portada: solo el viaje propio ofrece borrar
+  [32m✓[0m Portada: borrar está fuera del enlace de navegación
+  [32m✓[0m Portada: confirmación visible con el nombre exacto
+  [32m✓[0m Portada: pedir confirmación no borra ni navega
+  [32m✓[0m Portada: cancelar conserva el viaje y cierra
+  [32m✓[0m Portada: confirmar quita solo el propio y solicita el borrado seguro
+  [32m✓[0m Portada: Asturias occidental no reaparece al borrar el propio
+  [32m✓[0m Portada: ficha fija pasada intacta tras borrar
+  [32m✓[0m Portada: se comunica la confirmación de nube sin afirmar lectura
+  [32m✓[0m Portada: flujo sin errores de JavaScript
+  [32m✓[0m Portada: fallo de almacenamiento conserva datos y no toca nube
+  [32m✓[0m Portada: fallo de almacenamiento explica el problema
+  [32m✓[0m Portada: sin confirmación remota conserva una lápida pendiente
+  [32m✓[0m Fijas: Asturias occidental sale de portada por defecto
+  [32m✓[0m Fijas: se conserva su ID para deduplicar la app original
+  [32m✓[0m Fijas: Asturias en furgo propia conserva su ficha
+  [32m✓[0m Fotos: la foto de portada independiente se usa en la tarjeta
+  [32m✓[0m Fotos: una fuente manipulada no entra como imagen
+  [32m✓[0m Fotos: una foto del día no se convierte en portada
+  [32m✓[0m Fotos: la tarjeta conserva foto y oculta el crédito largo
+  [32m✓[0m Fijas: ofrecen quitar fuera del enlace
+  [32m✓[0m Fijas: confirmación con nombre y alcance de este navegador
+  [32m✓[0m Fijas: abrir confirmación no guarda ni llama nube
+  [32m✓[0m Fijas: cancelar conserva la tarjeta
+  [32m✓[0m Fijas: confirmar oculta la tarjeta y persiste su ID
+  [32m✓[0m Fijas: quitar no cambia viajes propios ni llama nube
+  [32m✓[0m Fijas: el resultado explica el alcance local
+  [32m✓[0m Fijas: no reaparece al reabrir la portada
+  [32m✓[0m Fijas: fallo local conserva la tarjeta y explica el motivo
+  [32m✓[0m Fijas: fallo local tampoco llama nube
+  [32m✓[0m Fijas: recorrido sin errores de JavaScript
+  [32m✓[0m Editor portada: sección y crédito independientes de los días
+  [32m✓[0m Editor portada: la foto del día no se usa como portada
+  [32m✓[0m Editor portada: comprime la foto y muestra su vista previa
+  [32m✓[0m Editor portada: subir no altera días ni guarda antes de pulsar Guardar
+  [32m✓[0m Editor portada: foto y crédito marcan cambios sin guardar
+  [32m✓[0m Editor portada: guardar conserva foto, crédito y foto del día
+  [32m✓[0m Editor portada: el viaje enviado lleva los campos de portada
+  [32m✓[0m Editor portada: copia exportable incluye foto y crédito
+  [32m✓[0m Editor portada: reapertura conserva vista previa y crédito
+  [32m✓[0m Editor portada: archivo no admitido conserva la foto y explica el error
+  [32m✓[0m Editor portada: quitar solo retira portada y crédito, conserva días
+  [32m✓[0m Editor portada: quitar marca cambios sin guardar
+  [32m✓[0m Editor portada: recorrido sin errores de JavaScript
+  [32m✓[0m Crédito: Información incluye bloque plegable con título claro
+  [32m✓[0m Crédito: empieza cerrado y conserva el texto íntegro
+  [32m✓[0m Crédito: el marcado importado se muestra como texto sin eventos
+  [32m✓[0m Crédito: no convierte la fuente en enlace sin verificar
+  [32m✓[0m Crédito: se despliega con el control nativo
+  [32m✓[0m Crédito: consultar Información no altera el dato guardado
+  [32m✓[0m Crédito: recorrido sin errores de JavaScript
+  [32m✓[0m Crédito: sin crédito no aparece un bloque vacío
+  [32m✓[0m Preparación: existe el recorrido explícito en el móvil
+  [32m✓[0m Preparación: verifica portada, visor y editor mediante respuesta del SW
+  [32m✓[0m Preparación: usa URL y alcance del propio sitio
+  [32m✓[0m Preparación: informa viaje descargado y controlador de esta ventana
+  [32m✓[0m Preparación: no modifica los itinerarios ni inicia sesión
+  [32m✓[0m Preparación: no declara listo un SW incompleta
+  [32m✓[0m Preparación: no declara listo un SW ajena
+  [32m✓[0m Preparación: no declara listo un SW redundante
+  [32m✓[0m Preparación: una app instalada sin viajes no inventa una descarga
+  [32m✓[0m Preparación: copia sin controlador activo no acredita arranque
+  [32m✓[0m Preparación: API ausente explica el bloqueo
+  [32m✓[0m Instalación: manifiesto enlazado y entrada local sin consulta
+  [32m✓[0m Instalación: identidad, alcance y modo del icono explícitos
+  [32m✓[0m Instalación: iconos locales completos de192 y512 píxeles
+  [32m✓[0m portada/: el propio SW responde qué versión está guardada
+  [32m✓[0m portada/: el sondeo detecta HTML ausente
+  [32m✓[0m portada/: instalación guarda manifiesto e iconos
+  [32m✓[0m viaje/: el propio SW responde qué versión está guardada
+  [32m✓[0m viaje/: el sondeo detecta HTML ausente
+  [32m✓[0m viaje/: instalación guarda manifiesto e iconos
+  [32m✓[0m crear/: el propio SW responde qué versión está guardada
+  [32m✓[0m crear/: el sondeo detecta HTML ausente
+  [32m✓[0m crear/: instalación guarda manifiesto e iconos
+  [32m✓[0m eslovenia/: el propio SW responde qué versión está guardada
+  [32m✓[0m eslovenia/: el sondeo detecta HTML ausente
+  [32m✓[0m eslovenia/: instalación guarda manifiesto e iconos
+  [32m✓[0m asturias/: el propio SW responde qué versión está guardada
+  [32m✓[0m asturias/: el sondeo detecta HTML ausente
+  [32m✓[0m asturias/: instalación guarda manifiesto e iconos
+  [32m✓[0m portada/: arranque con copia local aunque la red se atasque
+  [32m✓[0m portada/: código guardado sin esperar una red atascada
+  [32m✓[0m portada/: archivo ausente tiene tope y no recibe HTML
+  [32m✓[0m portada/: sin copia de la app muestra cómo recuperarla
+  [32m✓[0m viaje/: arranque con copia local aunque la red se atasque
+  [32m✓[0m viaje/: código guardado sin esperar una red atascada
+  [32m✓[0m viaje/: archivo ausente tiene tope y no recibe HTML
+  [32m✓[0m viaje/: sin copia de la app muestra cómo recuperarla
+  [32m✓[0m crear/: arranque con copia local aunque la red se atasque
+  [32m✓[0m crear/: código guardado sin esperar una red atascada
+  [32m✓[0m crear/: archivo ausente tiene tope y no recibe HTML
+  [32m✓[0m crear/: sin copia de la app muestra cómo recuperarla
+  [32m✓[0m eslovenia/: arranque con copia local aunque la red se atasque
+  [32m✓[0m eslovenia/: código guardado sin esperar una red atascada
+  [32m✓[0m eslovenia/: archivo ausente tiene tope y no recibe HTML
+  [32m✓[0m eslovenia/: sin copia de la app muestra cómo recuperarla
+  [32m✓[0m asturias/: arranque con copia local aunque la red se atasque
+  [32m✓[0m asturias/: código guardado sin esperar una red atascada
+  [32m✓[0m asturias/: archivo ausente tiene tope y no recibe HTML
+  [32m✓[0m asturias/: sin copia de la app muestra cómo recuperarla
+RESULTADO_BLOQUE {"bloque":"3","pruebas":417,"fallos":0}
+
+[90m────────────────────────────────────────────────────[0m
+  [32mTodo correcto[0m · 417 comprobaciones
+
+
+Todo correcto · 788 comprobaciones · 3 bloques aislados

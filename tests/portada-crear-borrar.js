@@ -25,7 +25,7 @@ module.exports=async function verificar(comprobar,abrir,esperar){
  comprobar('Portada: volver a pulsar el acceso conserva lo escrito',t.d.getElementById('correo').value==='persona@example.invalid');
  t.w.ponEstado({ok:false,login:true,txt:'Sin sesión'});
  comprobar('Portada: refrescar estado no borra el formulario abierto',!!t.d.getElementById('correo'));
- comprobar('Portada: foto local decorativa en la cabecera',t.d.querySelector('header img')?.getAttribute('src')==='img/portada-viajes.webp');
+ comprobar('Portada: foto decorativa local del conjunto',t.d.querySelector('body > img.foto-portada')?.getAttribute('src')==='img/portada-viajes.webp' && t.d.querySelector('body > img.foto-portada')?.getAttribute('aria-hidden')==='true');
  comprobar('Portada: oscuro inicial sin sobrescribir preferencias',t.w.eval('TEMA.valor')==='oscuro');
  t.w.localStorage.setItem('tema_viajes','claro');t.w.eval('TEMA.aplica()');
  comprobar('Portada: la preferencia clara guardada sigue funcionando',t.w.eval('TEMA.valor')==='claro' && t.d.body.classList.contains('claro'));

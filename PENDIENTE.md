@@ -655,3 +655,25 @@ no se sustituye por pruebas de escritorio.
 - Pendiente real: repetir arranque físico del icono iPhone tras «Preparar sin
   cobertura». v113 no superó esa prueba, aunque el ensayo de navegador sí. No se
   da por resuelto el fallo del teléfono ni por verificados ambos dispositivos.
+
+
+### Propuesta visual v115 · 12/12/2026
+
+Preparada y probada localmente: fondo de conjunto, más color, contraste de
+paneles, V sobre azul con alternativa turquesa, tamaños180/192/512 y cachés.
+Dani debe revisar portada y color del icono antes de publicar; sin fecha
+confirmada. El icono real instalado y arranque de esta propuesta en cada iPhone
+quedan pendientes de publicación autorizada y comprobación física. La prueba
+física de v114 en el iPhone de Dani permanece confirmada, sin atribuirla a v115;
+la de Pilar sigue pendiente. No borrar iconos o datos para forzar una vista.
+
+
+### Aprobación y publicación visual v115 · 12/12/2026
+
+Dani aprueba la portada y elige V blanca sobre azul#1464D2. Publicación autorizada
+por su encargo transmitido por Argos. Se reutilizan las794 comprobaciones y el
+ensayo aislado de arranque en frío de la candidata4932471, sin cambios de lógica.
+Pendiente comprobar después del despliegue el icono y reapertura de un viaje en
+el iPhone físico de Dani. Conservar icono, copia y sesión; no forzar borrados.
+No atribuir la prueba de v114 a esta nueva versión. Sin fecha confirmada para
+el ensayo físico. Registro de entrega en PUBLICACION_V115_2026-12-12.md.

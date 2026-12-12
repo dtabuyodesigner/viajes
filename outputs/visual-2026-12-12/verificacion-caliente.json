@@ -1,0 +1,140 @@
+{
+  "fase": "caliente",
+  "pruebas": [
+    {
+      "nombre": "Vista 390 sin desbordamiento y fondo de pantalla",
+      "ok": true,
+      "detalle": {
+        "ancho": 390,
+        "contenido": 390,
+        "fondo": "fixed",
+        "primera": "+\n    Crear un viajeDías, paradas y navegación, montado por ti",
+        "imagen": 1440
+      }
+    },
+    {
+      "nombre": "Vista 320 sin desbordamiento y fondo de pantalla",
+      "ok": true,
+      "detalle": {
+        "ancho": 320,
+        "contenido": 320,
+        "fondo": "fixed",
+        "primera": "+\n    Crear un viajeDías, paradas y navegación, montado por ti",
+        "imagen": 1440
+      }
+    },
+    {
+      "nombre": "Vista 1280 sin desbordamiento y fondo de pantalla",
+      "ok": true,
+      "detalle": {
+        "ancho": 1280,
+        "contenido": 1265,
+        "fondo": "fixed",
+        "primera": "+\n    Crear un viajeDías, paradas y navegación, montado por ti",
+        "imagen": 1440
+      }
+    },
+    {
+      "nombre": "Textos de paneles claros con contraste mínimo4.5",
+      "ok": true,
+      "detalle": [
+        {
+          "texto": ".crear b",
+          "ratio": 9.74914555420634
+        },
+        {
+          "texto": ".crear small",
+          "ratio": 6.462732603265315
+        },
+        {
+          "texto": ".filtro-viajes[aria-pressed=true]",
+          "ratio": 8.023512809414303
+        },
+        {
+          "texto": ".viaje .fechas",
+          "ratio": 6.301546785491472
+        },
+        {
+          "texto": ".borrar-propio",
+          "ratio": 6.346229514123779
+        },
+        {
+          "texto": ".estado-linea",
+          "ratio": 6.301546785491472
+        }
+      ]
+    },
+    {
+      "nombre": "Fondo también presente al bajar",
+      "ok": true
+    },
+    {
+      "nombre": "Preparación confirma los tres SW y viajes ficticios",
+      "ok": true
+    },
+    {
+      "nombre": "Filtro de viajes pasados responde",
+      "ok": true
+    },
+    {
+      "nombre": "Confirmación de borrado ficticio sin acción involuntaria",
+      "ok": true
+    },
+    {
+      "nombre": "Sin excepciones de JavaScript",
+      "ok": true,
+      "detalle": []
+    }
+  ],
+  "errores": [],
+  "preparacion": "Copia local comprobada. Escapada a la montaña · Unos días junto al mar · El viaje del verano. Navegador · /index.html · controlador activo · portada-v28, generico-v23, editor-v21. Falta comprobar cerrar y abrir en modo avión.",
+  "medidas": [
+    {
+      "ancho": 390,
+      "contenido": 390,
+      "fondo": "fixed",
+      "primera": "+\n    Crear un viajeDías, paradas y navegación, montado por ti",
+      "imagen": 1440
+    },
+    {
+      "ancho": 320,
+      "contenido": 320,
+      "fondo": "fixed",
+      "primera": "+\n    Crear un viajeDías, paradas y navegación, montado por ti",
+      "imagen": 1440
+    },
+    {
+      "ancho": 1280,
+      "contenido": 1265,
+      "fondo": "fixed",
+      "primera": "+\n    Crear un viajeDías, paradas y navegación, montado por ti",
+      "imagen": 1440
+    }
+  ],
+  "contrasteClaro": [
+    {
+      "texto": ".crear b",
+      "ratio": 9.74914555420634
+    },
+    {
+      "texto": ".crear small",
+      "ratio": 6.462732603265315
+    },
+    {
+      "texto": ".filtro-viajes[aria-pressed=true]",
+      "ratio": 8.023512809414303
+    },
+    {
+      "texto": ".viaje .fechas",
+      "ratio": 6.301546785491472
+    },
+    {
+      "texto": ".borrar-propio",
+      "ratio": 6.346229514123779
+    },
+    {
+      "texto": ".estado-linea",
+      "ratio": 6.301546785491472
+    }
+  ]
+}
